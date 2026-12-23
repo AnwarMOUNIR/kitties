@@ -1,0 +1,4 @@
+#!/bin/bash
+# Stop a running copy before upgrading in place.
+/usr/bin/pkill -x KittenTower 2>/dev/null || true
+exit 0

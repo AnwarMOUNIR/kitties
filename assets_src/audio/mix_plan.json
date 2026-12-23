@@ -1,0 +1,120 @@
+{
+  "schema": "kitten-tower.audio-mix-plan.v1",
+  "notes": [
+    "Godot bus layout: Master -> Music / Ambience / Contact / SFX / Voice / UI (all children of Master).",
+    "Add a limiter/soft-clip on Master as a safety net; the source assets already peak <= -2 dBFS (WAV) / <= -1 dBFS decoded OGG.",
+    "Assets are mastered as a coherent family: music ~ -16 LUFS, ambience ~ -22 LUFS, contact crisp transients peaking at -2 dBFS with 50 ms loudness <= -11.5 dBFS, meows ~ -9.5 dBFS 50 ms loudness, UI quiet at -6 dBFS peak.",
+    "Recommended start gains below keep ASMR contact cues in the foreground and music/ambience as a gentle bed; tune by owner listening."
+  ],
+  "buses": [
+    {
+      "name": "Master",
+      "parent": null,
+      "recommended_db": 0.0,
+      "limiter": true
+    },
+    {
+      "name": "Music",
+      "parent": "Master",
+      "recommended_db": -3.0,
+      "polyphony": 1,
+      "note": "One music loop at a time; crossfade 0.6-1.2 s between title/lounge/chase."
+    },
+    {
+      "name": "Ambience",
+      "parent": "Master",
+      "recommended_db": -4.0,
+      "polyphony": 1,
+      "note": "Theme bed while climbing; crossfade 0.8-1.5 s on theme change."
+    },
+    {
+      "name": "Contact",
+      "parent": "Master",
+      "recommended_db": 0.0,
+      "polyphony": 8,
+      "note": "Prop contact cues; round-robin variants; debounce per foot/part; no machine-gunning."
+    },
+    {
+      "name": "SFX",
+      "parent": "Master",
+      "recommended_db": -2.0,
+      "polyphony": 8,
+      "note": "Jump/land/footsteps/economy/doors/flow loops; footsteps may be routed here or Contact."
+    },
+    {
+      "name": "Voice",
+      "parent": "Master",
+      "recommended_db": 0.0,
+      "polyphony": 2,
+      "note": "Meows and emote voices; 1 active meow per cat, 2 max globally."
+    },
+    {
+      "name": "UI",
+      "parent": "Master",
+      "recommended_db": -2.0,
+      "polyphony": 2,
+      "note": "Hover/click/back/error/success/toggle/pause; never masks contact cues."
+    }
+  ],
+  "round_robin": {
+    "policy": "Cycle variants in numeric order per event; avoid immediate repeat of the same variant if the previous one is still audible.",
+    "pitch_jitter": "Optional +/-2-4% random pitch for footsteps/contact on repeated triggers; files already vary in pitch/timbre.",
+    "crackle_warning": "heart-chocolate-crack: play creak for hairline cracks, warn for telegraphed wider gaps with grace; snap for the actual break; cap repeated warns to once per 300 ms."
+  },
+  "polyphony": {
+    "Music": 1,
+    "Ambience": 1,
+    "Contact": 8,
+    "SFX": 8,
+    "Voice": 2,
+    "UI": 2
+  },
+  "ducking": {
+    "music_under_contact": "Optional: -2 dB dip on Music for 120 ms on snap/warn/crackle-class cues and safepad chime.",
+    "music_under_meow": "Optional: -1.5 dB dip on Music for 200 ms when a meow starts."
+  },
+  "reduced_effects": {
+    "sparkle": "Boba-jelly sparkle and UI success shimmer may be skipped or lowered in reduced-effects audio mode; keep material/pop/click cues.",
+    "buzzing": "bee-jellies buzz is already soft; no change required for reduced audio."
+  },
+  "latency": {
+    "target_ms": 50,
+    "source_onsets": "Contact files start at t=0 with <= 12 ms to 10% of peak envelope (max measured ~12 ms); trigger contact audio in the same frame as the visual contact response.",
+    "recommended": "Preload/cache contact banks per section; use AudioStreamPlayer pools (no per-trigger file I/O)."
+  },
+  "loops": {
+    "music": "All 6 loops are exact-period (circular event wrap + circular convolution reverb); connect loop=true; no crossfade needed at loop point.",
+    "ambience": "All 8 theme beds exact-period 20.0 s loops; connect loop=true.",
+    "sfx_loops": "lava-loop (10 s), steam-loop (8 s), purr-loop (6 s) exact-period; connect loop=true."
+  },
+  "triggers": {
+    "footsteps": {
+      "default_soft": "footstep-soft-01..03",
+      "wood_planks_discs_shell_crayon_core": "footstep-wood-01..03",
+      "wrapper_paper_crayon_sleeve_butter": "footstep-paper-01..03",
+      "gummy_boba_jelly": "footstep-jelly-01..03",
+      "honeycomb_sticky": "footstep-honey-01..03",
+      "boiler_steel_plates": "footstep-metal-01..03"
+    },
+    "jump": "jump-01..02",
+    "land": "land-01..03",
+    "checkpoint": "safepad.wav",
+    "economy": "coin-01..02 on pickup; purchase.wav on buy success; deny.wav on insufficient/blocked; treat.wav on eat/feed",
+    "flow": "respawn.wav on checkpoint respawn; door.wav on lounge door; whoosh.wav on section/menu transition",
+    "chase": "lava-loop.ogg while lava is active; steam-loop.ogg in boiler stretches/lounge steam; purr-loop.ogg for cozy cat idle/purr moments",
+    "ui": {
+      "hover": "hover.wav",
+      "press": "click.wav",
+      "back": "back.wav",
+      "error": "error.wav",
+      "success": "success.wav",
+      "toggle": "toggle.wav",
+      "pause": "pause.wav"
+    },
+    "contact": "See audio/audio_manifest.json mappings.families[].events for exact family/event -> files and triggers.",
+    "meows": "See mappings.cats: tigrou=meow-01, mochi=meow-02, flocon=meow-03, button=meow-04, citron=meow-05, ombre=meow-06, miette=meow-07, pistache=meow-08, msemen-kitty=meow-09, couscous-cat=meow-10, microwave-kitty=meow-11, boba-cat=meow-12, boiler-cat=meow-13 (optional), companion=meow-01.",
+    "emotes": "One file per emote id: audio/emotes/emote-<id>.wav; play with the emote animation; cancel on move/jump as per emote rules.",
+    "music": "title.ogg at Home; lounge-<lounge>.ogg in the 4 lounges; chase.ogg during Larry Chase.",
+    "ambience": "theme-<theme>.ogg while climbing the corresponding theme."
+  }
+}

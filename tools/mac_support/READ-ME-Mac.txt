@@ -1,0 +1,95 @@
+KITTEN TOWER 1.0.0 — macOS (Universal: Apple Silicon + Intel)
+=============================================================
+
+Two ways to install. Both install the same app to /Applications.
+
+OPTION A — the .pkg installer (recommended, one file)
+-----------------------------------------------------
+1. Double-click KittenTower-1.0.0-macOS-universal.pkg.
+2. If macOS says the package is from an unidentified developer:
+   • Control-click (right-click) the .pkg in Finder and choose Open, then Open again;
+   • or open  System Settings → Privacy & Security  and click "Open Anyway";
+   • or run this in Terminal:
+       sudo installer -pkg ~/Downloads/KittenTower-1.0.0-macOS-universal.pkg -target /
+   (macOS 15 Sequoia or newer removed the old right-click bypass for some downloads;
+    the System Settings → Privacy & Security → Open Anyway path always works.)
+3. The installer copies KittenTower.app to /Applications, clears the download
+   quarantine flag and re-applies a local signature, then you can launch
+   Kitten Tower from Applications, Launchpad or Spotlight.
+
+OPTION B — the .zip (no installer dialogs)
+------------------------------------------
+1. Unzip KittenTower-1.0.0-macOS-universal.zip with Archive Utility (double-click).
+2. Double-click "Install KittenTower.command". If macOS blocks it, Control-click
+   it in Finder → Open (or System Settings → Privacy & Security → Open Anyway).
+   It copies the app to /Applications, clears the quarantine flag, re-signs it
+   locally and opens it. If you prefer to do it by hand in Terminal:
+       cd ~/Downloads
+       xattr -dr com.apple.quarantine KittenTower.app
+       cp -R KittenTower.app /Applications/
+       xattr -dr com.apple.quarantine /Applications/KittenTower.app
+       codesign --force --deep --sign - /Applications/KittenTower.app
+       open /Applications/KittenTower.app
+
+WHY THE WARNING?
+----------------
+This is an independent, offline, self-published game. It is ad-hoc signed and NOT
+signed with a paid Apple Developer ID nor notarized by Apple, so Gatekeeper asks
+for your approval the first time. The steps above are the normal macOS approval
+for an unsigned/self-signed app; nothing else needs to be installed (no runtime,
+no libraries, no Terminal tools). The app is a self-contained Universal 2 bundle.
+
+REQUIREMENTS
+------------
+• Apple Silicon Mac: macOS 11 Big Sur or newer
+• Intel Mac: macOS 10.15 Catalina or newer
+• A Vulkan-capable GPU via MoltenVK (any Apple Silicon Mac; Intel Macs from ~2015+)
+• About 500 MB free disk space; 1920x1080-capable display or Retina equivalent
+• Offline play only; local co-op rooms use loopback networking on one Mac
+
+CONTROLS
+--------
+WASD or arrow keys — move (camera-relative)     Space or K — jump (hold for a higher jump)
+Mouse — look around (captured automatically in the climb; Esc releases it)
+Shift — sprint     Ctrl or C — crouch / edge guard     E or F — interact (lounge door)
+Q — meow     R — emote wheel     V — recenter camera     Esc or P — pause
+F9 — photo mode
+The game also shows these in Pause → How to play; Settings cover camera
+sensitivity/invert, reduced effects/motion, text size, fullscreen, mute and volumes.
+Mac trackpads and controllers work too (controller: A jump, B crouch, X interact,
+LB emote, RB meow, Start pause, right stick camera).
+
+WHERE ARE MY SAVES?
+-------------------
+~/Library/Application Support/Godot/app_userdata/Kitten Tower/
+(profile.json, settings.cfg; photos in the same folder under "photos").
+Deleting the app does not delete your saves. The .pkg installs only the app bundle;
+uninstall by dragging /Applications/KittenTower.app to the Trash.
+
+TROUBLESHOOTING
+----------------
+• "Kitten Tower is damaged and can't be opened" — the quarantine flag wasn't removed.
+  Open Terminal and run:  xattr -dr com.apple.quarantine /Applications/KittenTower.app
+  then try again.
+• "Kitten Tower can’t be opened because Apple cannot check it for malicious software"
+  — System Settings → Privacy & Security → Open Anyway, or run the codesign command
+  above. On macOS 15+, the Open Anyway button is the reliable route.
+• Rosetta is NOT required for either Apple Silicon or Intel — the app is a
+  Universal 2 binary (arm64 + x86_64).
+• If launching from Terminal instead of Finder, run the binary directly:
+  /Applications/KittenTower.app/Contents/MacOS/KittenTower
+
+Kitten Tower is a complete offline game: one continuous endless lava climb across
+8 themed tower zones, 14 cats, 18 tactile prop families (pop-its that flip, soft
+butter/gummies that squish, chocolate & wafers that really break), four walkable
+lounges, wardrobe, co-op rooms on local loopback, EN/FR. No telemetry, no account.
+
+PLEASE NOTE: this app is built from the same 1.0.0 source with the official Godot
+4.7.2 Universal 2 template and ad-hoc signed. The public 1.0.0 downloads were
+cross-built on Windows and have not yet been launched on a real Mac in that build
+environment, so runtime on macOS is still being verified. If anything misbehaves,
+report the exact message + your macOS version (sw_vers) and whether the Mac is
+Apple Silicon (arm64) or Intel (x86_64). If you have Xcode Command Line Tools,
+you can also rebuild + sign + package natively on your Mac from a clone:
+`python3 tools/dev.py run` to play from source, or
+`python3 tools/macos_package_native.py` to produce a locally signed app/DMG/pkg.

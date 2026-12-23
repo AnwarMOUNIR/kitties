@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+# Kitten Tower — tracked vs local-only
+# Commit: game source, tests, tools, docs, assets, audio, source art, *.import, *.uid
+# Never commit: editor caches, local build outputs/releases, historical archives, secrets
+# ---------------------------------------------------------------------------
+
+# Godot editor cache (rebuilt by `godot --headless --import` or opening the editor)
+.godot/
+
+# Local build / release outputs (published via GitHub Releases, not in Git)
+dist/
+builds/
+*.pck
+*.exe
+export_credentials.cfg
+
+# Local-only historical / reference material on the maintainer's machine
+# (old pre-redo game, visual references, AI-redo scratch kit, audit evidence & logs)
+_legacy/
+inspirations/
+redo-kit/
+redo-state/
+test-results/
+userdata/
+
+# Local engines / vendor binaries (download Godot 4.7.2 yourself, or use GODOT_BIN)
+tools/engine/
+Godot_v*.exe
+Godot_v*.zip
+*.tpz
+
+# Secrets & signing material — never commit
+.env
+.env.*
+secrets.json
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+
+# Python / tooling caches
+__pycache__/
+*.pyc
+
+# Logs, temp files, backups
+*.log
+*.tmp
+*.bak
+*.blend1
+*.orig
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

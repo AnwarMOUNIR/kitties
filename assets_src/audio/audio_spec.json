@@ -1,0 +1,1435 @@
+{
+  "schema": "kitten-tower.audio-spec.v1",
+  "project": "Kitten Tower (total redo)",
+  "generated_at": "2026-12-16T16:03:03+00:00",
+  "generator": "tools/build_audio.py",
+  "originality": "All sounds synthesized from scratch by tools/build_audio.py using NumPy oscillators, additive/modal synthesis, formant synthesis and shaped noise. No recorded, reference, legacy, library or meme audio is read or sampled.",
+  "sample_rate": 48000,
+  "formats": {
+    "wav": "48 kHz 16-bit PCM mono (contact, meows, emotes, sfx one-shots, UI)",
+    "ogg": "48 kHz stereo Ogg Vorbis (music q7, ambience/sfx loops q6)"
+  },
+  "targets": {
+    "peak_ceiling_dbfs": {
+      "music": -2.0,
+      "ambience": -2.0,
+      "loop": -3.0,
+      "meow": -1.5,
+      "emote": -2.0,
+      "contact": -2.0,
+      "sfx": -2.0,
+      "ui": -6.0
+    },
+    "rms_target_dbfs": {
+      "music": {
+        "title": -18.6,
+        "lounge-warm-laundry": -18.6,
+        "lounge-rooftop-cafe": -18.4,
+        "lounge-aquarium": -18.8,
+        "lounge-piano-den": -18.6,
+        "chase": -18.0
+      },
+      "ambience": -24.5,
+      "sfx_loops": {
+        "lava-loop": -19.5,
+        "steam-loop": -24.0,
+        "purr-loop": -21.0
+      }
+    },
+    "contact_density_cap_win50_dbfs": -11.5
+  },
+  "seeds": {
+    "music": {
+      "title": 21000,
+      "lounge-warm-laundry": 22000,
+      "lounge-rooftop-cafe": 23000,
+      "lounge-aquarium": 24000,
+      "lounge-piano-den": 25000,
+      "chase": 26000
+    },
+    "ambience": {
+      "butter-bakery": 31000,
+      "candy-factory": 31521,
+      "piano-loft": 32042,
+      "toy-cupboard": 32563,
+      "kiwi-boba": 33084,
+      "honey-keyboard": 33605,
+      "midnight-kitchen": 34126,
+      "larrys-boiler": 34647
+    },
+    "sfx_loops": {
+      "lava-loop": 41000,
+      "steam-loop": 41733,
+      "purr-loop": 42466
+    },
+    "contact": "1000 + family_index*100 + sum(ord(c) for c in event) + variant*37",
+    "meows": "5000 + meow_number*131 (+3 for room IR seed)",
+    "emotes": "7000 + emote_index*173 (+3 for room IR seed)",
+    "sfx_wav": "9000 + sfx_index*197 (+5 for room IR seed)",
+    "ui": "11000 + ui_index*149 (+5 for room IR seed)"
+  },
+  "themes": [
+    {
+      "id": "butter-bakery",
+      "name": "Butter Bakery",
+      "ambience": "audio/ambience/theme-butter-bakery.ogg",
+      "device": "Ambience"
+    },
+    {
+      "id": "candy-factory",
+      "name": "Candy Factory",
+      "ambience": "audio/ambience/theme-candy-factory.ogg",
+      "device": "Ambience"
+    },
+    {
+      "id": "piano-loft",
+      "name": "Piano Loft",
+      "ambience": "audio/ambience/theme-piano-loft.ogg",
+      "device": "Ambience"
+    },
+    {
+      "id": "toy-cupboard",
+      "name": "Toy Cupboard",
+      "ambience": "audio/ambience/theme-toy-cupboard.ogg",
+      "device": "Ambience"
+    },
+    {
+      "id": "kiwi-boba",
+      "name": "Kiwi & Boba",
+      "ambience": "audio/ambience/theme-kiwi-boba.ogg",
+      "device": "Ambience"
+    },
+    {
+      "id": "honey-keyboard",
+      "name": "Honey Keyboard",
+      "ambience": "audio/ambience/theme-honey-keyboard.ogg",
+      "device": "Ambience"
+    },
+    {
+      "id": "midnight-kitchen",
+      "name": "Midnight Kitchen",
+      "ambience": "audio/ambience/theme-midnight-kitchen.ogg",
+      "device": "Ambience"
+    },
+    {
+      "id": "larrys-boiler",
+      "name": "Larry's Boiler",
+      "ambience": "audio/ambience/theme-larrys-boiler.ogg",
+      "device": "Ambience"
+    }
+  ],
+  "music": [
+    {
+      "id": "title",
+      "file": "audio/music/title.ogg",
+      "slot": "title",
+      "name": "Kitten Tower (Main Theme)",
+      "bpm": 96,
+      "bars": 16,
+      "beats_per_bar": 4,
+      "duration_s": 40.0,
+      "key": "F major",
+      "mood": "warm toy-piano + kalimba lullaby, hopeful and cozy",
+      "instruments": "toy piano, kalimba, marimba, warm pad, soft bass, glockenspiel, shaker, soft kick",
+      "recipe": "96 BPM, 16 bars 4/4, 40.0 s, F major. Form: Intro (4) → A (4) → B (4) → A' (4). Harmony: Fmaj9 | Dm9 | Bbmaj9 | Cadd9 || F | Dm7 | Bbmaj7 | C || Dm7 | Bb | F | C || F | Dm7 | Bbmaj7 | C. Lead: toy piano (felt-piano harmonic stack + kalimba tine blend + 2.76/5.4 rod partials) with glockenspiel octave doubling and delayed kalimba echoes in A'; B section marimba lead doubled by vibraphone. Kalimba 8th-note arpeggios, warm additive-saw pad, round bass, music-box intro motif, sparkle glock, soft kick/woodblock/shaker/brush. Loop: circular event wrap + circular convolution reverb (RT60 2.0 s, wet 0.24), exact 1,920,000 samples."
+    },
+    {
+      "id": "lounge-warm-laundry",
+      "file": "audio/music/lounge-warm-laundry.ogg",
+      "slot": "lounge:warm-laundry",
+      "name": "Warm Laundry",
+      "bpm": 90,
+      "bars": 12,
+      "beats_per_bar": 4,
+      "duration_s": 32.0,
+      "key": "C major",
+      "mood": "fluffy mallet bossa, drowsy and warm",
+      "instruments": "kalimba, felt piano, vibraphone, warm pad, round bass, brush shaker, soft kick",
+      "recipe": "90 BPM, 12 bars 4/4, 32.0 s, C major. Form: Intro (2) → A (4) → B (4) → A' (2). Harmony: Cmaj7 | Am7 | Cmaj7 | Am7 || Fmaj7 | G7sus→G7 | Fmaj7 | Em7 || Dm7 | G7sus→G7 | Fmaj7 | G7sus→G7. Drowsy bossa: felt-piano melody (A/A'), vibraphone + kalimba lead (B), kalimba 8th arps, soft felt comping, round bass, brush snare, shaker, soft kick, rim/woodblock, glock sparkles. Circular wrap + circular reverb (RT60 1.8 s, wet 0.22), exact 1,536,000 samples."
+    },
+    {
+      "id": "lounge-rooftop-cafe",
+      "file": "audio/music/lounge-rooftop-cafe.ogg",
+      "slot": "lounge:rooftop-cafe",
+      "name": "Rooftop Café",
+      "bpm": 100,
+      "bars": 14,
+      "beats_per_bar": 4,
+      "duration_s": 33.6,
+      "key": "G major",
+      "mood": "sunset café nylon plucks, toy-piano lead, easy sway",
+      "instruments": "nylon pluck, toy piano, vibraphone, warm pad, upright bass, shaker, brushed snare, glock",
+      "recipe": "100 BPM, 14 bars 4/4, 33.6 s, G major. Form: Intro (2) → A (4) → B (4) → A' (4, bar 14 C→D7). Harmony: Gmaj7 | Em7 | Cmaj7 | D7 | Gmaj7 | Em7 | Am7 | D7 | Bm7 | Em7 | Cmaj7 | D7 | Gmaj7 | Cmaj7→D7. Sunset café: additive nylon plucks in 8th arps + quarter strums, toy-piano lead, vibraphone + marimba B melody, upright plucked bass, warm pad, shaker, brushed snare, soft kick, woodblock, light claps in B/A', glock sparkles. Circular wrap + circular reverb (RT60 1.7 s, wet 0.21), exact 1,612,800 samples."
+    },
+    {
+      "id": "lounge-aquarium",
+      "file": "audio/music/lounge-aquarium.ogg",
+      "slot": "lounge:aquarium",
+      "name": "Aquarium",
+      "bpm": 80,
+      "bars": 12,
+      "beats_per_bar": 4,
+      "duration_s": 36.0,
+      "key": "E major (add9 colour)",
+      "mood": "calm underwater dream-pop with bubble plinks and celesta",
+      "instruments": "lush pad, celesta/kalimba arps, soft flute lead, sub bass, bubble plinks, bell shimmer",
+      "recipe": "80 BPM, 12 bars 4/4, 36.0 s, E major (add9 colour). Form: Intro (2) → A (4) → B (4) → A' (2, bar 12 C#m7→B). Harmony: Emaj9 | C#m7 | Amaj7 | B7sus→B | Emaj9 | C#m7 | F#m7 | G#m7 | Amaj7 | B7sus→B | Emaj9 | C#m7→B. Dream-pop: lush add9 pad + airy high pad, celesta/kalimba arps with rests, soft breathy flute lead (A/A'), kalimba + glock + flute B melody, sub bass, tuned bubble plinks (E-major pentatonic), soft heartbeat kick, gentle shaker/brush, continuous circular water bed. Circular reverb (RT60 2.4 s, wet 0.31), exact 1,728,000 samples."
+    },
+    {
+      "id": "lounge-piano-den",
+      "file": "audio/music/lounge-piano-den.ogg",
+      "slot": "lounge:piano-den",
+      "name": "Piano Den",
+      "bpm": 96,
+      "bars": 12,
+      "beats_per_bar": 4,
+      "duration_s": 30.0,
+      "key": "Bb major",
+      "mood": "late-night felt-piano jazz with walking bass and brushes",
+      "instruments": "felt piano lead + comping, vibraphone, upright walking bass, brushes, soft kick, warm pad, light vinyl warmth",
+      "recipe": "96 BPM, 12 bars 4/4, 30.0 s, Bb major. Form: Intro (2) → A (4) → B (4) → A' (2). Harmony: Bbmaj7 | Gm7 | Cm7 | F7 | Bbmaj7 | Ebmaj7 | Cm7 | F7 | Dm7 | G7 | Cm7 | F7. Late-night jazz: felt-piano melody + rootless comping (3 hits/bar), felt walking upright bass (quarter-note lines), brushes, soft kick, ride ticks, vibraphone lead + comping (B), warm string pad, glock sparkles, quiet circular vinyl crackle layer. Circular reverb (RT60 1.7 s, wet 0.23), exact 1,440,000 samples."
+    },
+    {
+      "id": "chase",
+      "file": "audio/music/chase.ogg",
+      "slot": "chase",
+      "name": "Larry Chase",
+      "bpm": 120,
+      "bars": 14,
+      "beats_per_bar": 4,
+      "duration_s": 28.0,
+      "key": "D minor",
+      "mood": "bouncy, fair, toy-tower pursuit: driving bass, marimba ostinato, bright lead",
+      "instruments": "bouncy pluck bass, marimba ostinato, toy-piano/brass lead, pad, soft kick, clap, shaker, toms, woodblock",
+      "recipe": "120 BPM, 14 bars 4/4, 28.0 s, D minor. Form: Intro riff (2) → A (4) → B (4) → A' (4). Harmony: Dm | Bb | Dm | Bb | F | C | Bb | C | Dm | A7 | Dm | Bb | F | C. Bouncy, fair pursuit: marimba 8th ostinato, bouncy pluck bass (8ths, root/fifth/octave), toy-piano + warm brass lead (brass lead in B), brass stabs in B/A', pad, kick pattern (0/1.5/2.5), soft claps, brushes, shaker, 8th hats, woodblocks, tom fills at bars 5/9/13, glock sparkles. Circular reverb (RT60 1.4 s, wet 0.18), exact 1,344,000 samples."
+    }
+  ],
+  "ambience": [
+    {
+      "id": "butter-bakery",
+      "name": "Butter Bakery",
+      "file": "audio/ambience/theme-butter-bakery.ogg",
+      "duration_s": 20.0,
+      "mood": "warm oven hum, wrapper flutter, music-box motif, tray ticks",
+      "recipe": "F major, 20.0 s. Fmaj9→Bbmaj9→Fmaj9→C9sus warm additive-saw pads; 55/110/165 Hz oven hum + circular low noise; music-box glock+kalimba motif (C5 F5 A5 F5 / D5 G5 Bb5 G5 / C5 F5 A5 C6 / A5 F5 D5 C5); 14 wrapper-flutter paper grains; 8 tray/wood ticks; soft shaker pulses."
+    },
+    {
+      "id": "candy-factory",
+      "name": "Candy Factory",
+      "file": "audio/ambience/theme-candy-factory.ogg",
+      "duration_s": 20.0,
+      "mood": "bouncy marimba arps, sugar sparkles, conveyor ticks",
+      "recipe": "C major, 20.0 s, 96 BPM 8 bars. Cmaj7–Am7–Fmaj7–G7sus pads; bouncy marimba 8th arps; sugar-shimmer circular high noise; shaker 8ths; soft kick/woodblock pulse; four ascending glock sparkle glisses; 10 tuned candy bubbles."
+    },
+    {
+      "id": "piano-loft",
+      "name": "Piano Loft",
+      "file": "audio/ambience/theme-piano-loft.ogg",
+      "duration_s": 20.0,
+      "mood": "sparse felt piano, room tone, vinyl warmth, vibraphone",
+      "recipe": "D major, 20.0 s. Dmaj7–Bm7–Gmaj7–A6 low pad; sparse felt-piano 4-note arps + 12-note gentle top melody; two soft vibraphone clusters; circular room tone; quiet vinyl crackle layer."
+    },
+    {
+      "id": "toy-cupboard",
+      "name": "Toy Cupboard",
+      "file": "audio/ambience/theme-toy-cupboard.ogg",
+      "duration_s": 20.0,
+      "mood": "music-box lullaby fragments, wooden ticks, soft toy drum",
+      "recipe": "G major, 20.0 s, 80 BPM: 6 full 3 s bars + a 2-beat Gmaj7 turnaround that fills the final 2 s and leads back into the loop. Gmaj7–Em7–Cmaj7–D7–Gmaj7–Cmaj7→D7–Gmaj7 pads; plucked 8th arps; 54-note music-box kalimba/glock lullaby; soft toy kick, woodblock ticks, shaker 8ths, 7 paper rustles."
+    },
+    {
+      "id": "kiwi-boba",
+      "name": "Kiwi & Boba",
+      "file": "audio/ambience/theme-kiwi-boba.ogg",
+      "duration_s": 20.0,
+      "mood": "airy pad, water bubbles, marimba droplets, gel wobble",
+      "recipe": "E major, 20.0 s. Emaj9–C#m7–Amaj7–B7sus pads + airy high pad; 8 sparse kalimba arp phrases; sub bass roots; 20 tuned E-major bubble plinks; four gel-wobble low swells; water noise bed; soft shaker; glock sparkles."
+    },
+    {
+      "id": "honey-keyboard",
+      "name": "Honey Keyboard",
+      "file": "audio/ambience/theme-honey-keyboard.ogg",
+      "duration_s": 20.0,
+      "mood": "golden pad, honey marimba motif, gentle bee hum, drips",
+      "recipe": "A major, 20.0 s. Amaj9–F#m7–Dmaj7–E7sus pads; four 8-note honey marimba motifs with glock accents; four low bee-buzz swells (138 Hz additive saw + 31 Hz flutter); 8 descending honey drips; round bass; soft shaker and kick pulse."
+    },
+    {
+      "id": "midnight-kitchen",
+      "name": "Midnight Kitchen",
+      "file": "audio/ambience/theme-midnight-kitchen.ogg",
+      "duration_s": 20.0,
+      "mood": "fridge hum, sparse celesta, clock ticks, plum-warm pad",
+      "recipe": "D minor, 20.0 s. Fridge hum 55/110/165 Hz + circular low noise; Dm9–Bbmaj7–Gm7–A7sus plum-warm pads; four sparse celesta/kalimba 4-note phrases; tick/tock clock every 1 s; soft counter knocks; low 73.4 Hz pulses; quiet vinyl layer; two distant glock pings."
+    },
+    {
+      "id": "larrys-boiler",
+      "name": "Larry's Boiler",
+      "file": "audio/ambience/theme-larrys-boiler.ogg",
+      "duration_s": 20.0,
+      "mood": "furnace drone, steam pulses, piston pump, distant metal pings",
+      "recipe": "D minor, 20.0 s. Furnace drone 36.7/55/73.4/110 Hz + circular low/mid noise; Dm–Bb–Gm–A pads; piston pump every 2.5 s (low kick + tick + small steam puff); four larger steam releases; distant inharmonic metal pings; sparse felt low motif and glock pings."
+    }
+  ],
+  "cats": [
+    {
+      "cat_id": "tigrou",
+      "name": "Tigrou",
+      "meow_id": "meow-01",
+      "meow_type": "chirp",
+      "file": "audio/meows/meow-01.wav",
+      "role": "original / hero"
+    },
+    {
+      "cat_id": "mochi",
+      "name": "Mochi",
+      "meow_id": "meow-02",
+      "meow_type": "squeak",
+      "file": "audio/meows/meow-02.wav",
+      "role": "original"
+    },
+    {
+      "cat_id": "flocon",
+      "name": "Flocon",
+      "meow_id": "meow-03",
+      "meow_type": "purr",
+      "file": "audio/meows/meow-03.wav",
+      "role": "original"
+    },
+    {
+      "cat_id": "button",
+      "name": "Button",
+      "meow_id": "meow-04",
+      "meow_type": "mew",
+      "file": "audio/meows/meow-04.wav",
+      "role": "original"
+    },
+    {
+      "cat_id": "citron",
+      "name": "Citron",
+      "meow_id": "meow-05",
+      "meow_type": "yowl",
+      "file": "audio/meows/meow-05.wav",
+      "role": "original"
+    },
+    {
+      "cat_id": "ombre",
+      "name": "Ombre",
+      "meow_id": "meow-06",
+      "meow_type": "trill",
+      "file": "audio/meows/meow-06.wav",
+      "role": "original"
+    },
+    {
+      "cat_id": "miette",
+      "name": "Miette",
+      "meow_id": "meow-07",
+      "meow_type": "cluck",
+      "file": "audio/meows/meow-07.wav",
+      "role": "original"
+    },
+    {
+      "cat_id": "pistache",
+      "name": "Pistache",
+      "meow_id": "meow-08",
+      "meow_type": "gurgle",
+      "file": "audio/meows/meow-08.wav",
+      "role": "original"
+    },
+    {
+      "cat_id": "msemen-kitty",
+      "name": "Msemen Kitty",
+      "meow_id": "meow-09",
+      "meow_type": "hum",
+      "file": "audio/meows/meow-09.wav",
+      "role": "bonus original"
+    },
+    {
+      "cat_id": "couscous-cat",
+      "name": "Couscous Cat",
+      "meow_id": "meow-10",
+      "meow_type": "happy",
+      "file": "audio/meows/meow-10.wav",
+      "role": "bonus original"
+    },
+    {
+      "cat_id": "microwave-kitty",
+      "name": "Microwave Kitty",
+      "meow_id": "meow-11",
+      "meow_type": "beep",
+      "file": "audio/meows/meow-11.wav",
+      "role": "bonus original"
+    },
+    {
+      "cat_id": "boba-cat",
+      "name": "Boba Cat",
+      "meow_id": "meow-12",
+      "meow_type": "grumble",
+      "file": "audio/meows/meow-12.wav",
+      "role": "bonus original"
+    },
+    {
+      "cat_id": "boiler-cat",
+      "name": "Boiler Cat",
+      "meow_id": "meow-13",
+      "meow_type": "gruff",
+      "file": "audio/meows/meow-13.wav",
+      "role": "antagonist (optional meow-13 bonus)",
+      "optional": true,
+      "note": "Optional 13th meow beyond the 12 required; Boiler Cat antagonist voice."
+    }
+  ],
+  "companion": {
+    "meow_id": "meow-01",
+    "file": "audio/meows/meow-01.wav",
+    "note": "Companion uses the starter/Tigrou meow (01) unless the runtime selects another owned cat's voice."
+  },
+  "meow_types": {
+    "meow-01": "chirp - short curious rising mrr-ip",
+    "meow-02": "squeak - tiny high kitten squeak-mew",
+    "meow-03": "purr - contented purr with a soft mrrp",
+    "meow-04": "mew - polite soft single mew",
+    "meow-05": "yowl - theatrical long meoooow (cute, not distressed)",
+    "meow-06": "trill - brrrp trilled mew with spooky-cute wobble",
+    "meow-07": "cluck - dainty m-clk m-clk then a little mew",
+    "meow-08": "gurgle - wobbly playful gurgle-mew",
+    "meow-09": "hum - closed-mouth warm mmmm hum",
+    "meow-10": "happy - bouncy two-syllable mew-mew",
+    "meow-11": "beep - original cute electronic mew-beep chirps",
+    "meow-12": "grumble - sleepy low mrrrow grumble",
+    "meow-13": "gruff - optional deeper Boiler Cat mrrrow (bonus, not part of the 12)"
+  },
+  "meow_recipes": {
+    "meow-01": "chirp (Tigrou): f0 540→850→800→640→540 Hz, vowels m→i→e→i→e, formant scale 1.16, vibrato 6.2 Hz/16¢, breath 0.14, 0.36 s + small room.",
+    "meow-02": "squeak (Mochi): f0 760→1080→990→860→740 Hz, m→i→e→i, formant scale 1.28, vibrato 8 Hz/18¢, breath 0.18, 0.34 s — highest kitten voice.",
+    "meow-03": "purr (Flocon): 26.5 Hz pulse-modulated body/rattle/breath purr with 0.62 Hz breath sway + 0.46 s contented mrrp overlay (f0 350→505→470→395→345 Hz, m→r→u→o), 1.55 s + room.",
+    "meow-04": "mew (Button): f0 480→655→625→560→465 Hz, m→i→e→u, formant scale 1.16, vibrato 5.4 Hz/13¢, breath 0.12, 0.55 s — polite single mew.",
+    "meow-05": "yowl (Citron): f0 420→690→830→770→640→520 Hz, m→a→a→o→o→u, formant scale 1.16, vibrato 5.2 Hz/24¢, breath 0.15, 1.15 s — theatrical 'meoooow', not distressed.",
+    "meow-06": "trill (Ombre): f0 560→770→720→600 Hz with 21 Hz trill (±13%) and amplitude trill, m→r→i→e→i, formant scale 1.20, 0.66 s — spooky-cute brrrp.",
+    "meow-07": "cluck (Miette): two nasal m-cluck syllables (55 ms vocal + 36 ms 600–2600 Hz resonant click) at 0 and 0.13 s, then a 0.24 s dainty mew (690→860→800→720→680 Hz, m→i→e→i), 0.57 s.",
+    "meow-08": "gurgle (Pistache): f0 380→465→420→485→390 Hz with 32 Hz roughness (AM + pitch jitter) and 16 Hz jitter, m→o→u→a→o→u, formant scale 1.14, 0.72 s.",
+    "meow-09": "hum (Msemen Kitty): closed-mouth f0 250→300→322→290→250 Hz, m→m→u→m, formant scale 1.06, tilt 1.42, vibrato 5 Hz/14¢, breath 0.11, 0.78 s.",
+    "meow-10": "happy (Couscous Cat): two bouncy syllables, 0.25 s (540→770→700→680 Hz, m→i→e→i) + 0.28 s at 0.305 s (640→920→840→780 Hz, m→e→i→e), 0.62 s.",
+    "meow-11": "beep (Microwave Kitty): original cute electronic 'mew-beep': 0.13 s nasal mew onset (500→760→640 Hz) + two rising FM/blip chirps 880→1175 Hz (D6) and 988→1319 Hz (E6) + soft 1760 Hz bell ding; 0.56 s. Pure synth, no sample.",
+    "meow-12": "grumble (Boba Cat): low f0 300→365→340→300→258 Hz, 26 Hz roughness, 12 Hz jitter, m→u→o→u→m, formant scale 1.05, tilt 1.34, 0.82 s — sleepy grumble.",
+    "meow-13": "gruff (Boiler Cat, optional bonus): deeper f0 190→270→300→250→190 Hz, rough 0.16, m→o→a→o→u, formant scale 0.95, breath 0.16, 0.95 s — larger antagonist meow."
+  },
+  "emotes": [
+    {
+      "id": "wave",
+      "file": "audio/emotes/emote-wave.wav",
+      "animation": "wave / invite",
+      "description": "paw-invite wave: airy swish + rising mew + two soft kalimba notes",
+      "recipe": "0.28 s airy paw swish + rising mew (560→820→790→620 Hz, m→i→e→i) + two kalimba notes E5/A5."
+    },
+    {
+      "id": "spin",
+      "file": "audio/emotes/emote-spin.wav",
+      "animation": "spin",
+      "description": "quick spin: upward whoosh + ascending kalimba arp + sparkle",
+      "recipe": "0.55 s rising-falling airy whoosh + ascending kalimba arp C5-E5-G5-C6-E6 + C6/G6 bell sparkle."
+    },
+    {
+      "id": "sit",
+      "file": "audio/emotes/emote-sit.wav",
+      "animation": "sit",
+      "description": "sit down: cushion thump + contented mrrp",
+      "recipe": "120→66 Hz cushion thump + soft puff + contented mrrp (470→610→560→420 Hz, m→r→u)."
+    },
+    {
+      "id": "clap",
+      "file": "audio/emotes/emote-clap.wav",
+      "animation": "clap",
+      "description": "slow paw clap: three soft claps + happy chirp",
+      "recipe": "three soft papery paw claps (0/0.13/0.26 s) + happy chirp (640→905→840→760 Hz) + light bell."
+    },
+    {
+      "id": "keys",
+      "file": "audio/emotes/emote-keys.wav",
+      "animation": "keys",
+      "description": "play keys: four-note toy-piano arp + happy mew",
+      "recipe": "four-note toy piano arp C5-E5-G5-C6 (90 ms apart) + happy mew (580→780→730→600 Hz)."
+    },
+    {
+      "id": "pose",
+      "file": "audio/emotes/emote-pose.wav",
+      "animation": "pose",
+      "description": "photo pose: shutter click + bright mew + chime sparkle",
+      "recipe": "two camera shutter clicks + bright mew (700→990→900→780 Hz) + E6/B6 chime sparkle."
+    },
+    {
+      "id": "stretch",
+      "file": "audio/emotes/emote-stretch.wav",
+      "animation": "stretch",
+      "description": "stretch: slow rising mrrreeow + soft stretch creak + chime",
+      "recipe": "slow rising mrrreeow (340→500→640→590→470 Hz, m→r→e→a→o→u) + soft stretch airy creak + E6 bell."
+    },
+    {
+      "id": "bow",
+      "file": "audio/emotes/emote-bow.wav",
+      "animation": "bow",
+      "description": "polite bow: descending chime + gentle mew",
+      "recipe": "descending kalimba G5→D5 + paw swish + polite mew (560→680→620→500 Hz, m→i→u)."
+    },
+    {
+      "id": "cheer",
+      "file": "audio/emotes/emote-cheer.wav",
+      "animation": "cheer",
+      "description": "cheer: bright mallet arp + double happy chirp + sparkle",
+      "recipe": "ascending kalimba C5-E5-G5-C6-E6 + two happy chirps (620→940 Hz, 720→1020 Hz) + C6/E6/G6 sparkle."
+    },
+    {
+      "id": "groom",
+      "file": "audio/emotes/emote-groom.wav",
+      "animation": "groom",
+      "description": "groom: four soft lick-smacks + purr snippet + contented hum",
+      "recipe": "four soft lick-smack micro-bursts (650–2400 Hz) + 26.5 Hz purr snippet + contented closed hum (270→320→300→250 Hz)."
+    },
+    {
+      "id": "sleepy",
+      "file": "audio/emotes/emote-sleepy.wav",
+      "animation": "sleepy",
+      "description": "sleepy yawn: descending aaah-oo + warm pad + soft breath",
+      "recipe": "yawn 'aaah-oo' (430→340→270→230 Hz, m→a→o→u, breath 0.28) + warm F3/C4/A4 pad swell + soft C6 bell."
+    },
+    {
+      "id": "meow",
+      "file": "audio/emotes/emote-meow.wav",
+      "animation": "meow",
+      "description": "friendly double mew-meow call + soft kalimba answer",
+      "recipe": "friendly double mew-meow: 0.26 s (560→740→690→640 Hz, m→i→e→i) + 0.44 s at 0.34 s (480→690→610→550→470 Hz, m→e→o→u) + kalimba E5/A5 answer."
+    }
+  ],
+  "contact_families": [
+    {
+      "family_id": "wrapped-butter",
+      "name": "Wrapped Butter Slab",
+      "theme": "butter-bakery",
+      "events": {
+        "crinkle": [
+          "audio/contact/wrapped-butter/crinkle-01.wav",
+          "audio/contact/wrapped-butter/crinkle-02.wav",
+          "audio/contact/wrapped-butter/crinkle-03.wav"
+        ],
+        "flake": [
+          "audio/contact/wrapped-butter/flake-01.wav",
+          "audio/contact/wrapped-butter/flake-02.wav",
+          "audio/contact/wrapped-butter/flake-03.wav"
+        ],
+        "pat": [
+          "audio/contact/wrapped-butter/pat-01.wav",
+          "audio/contact/wrapped-butter/pat-02.wav",
+          "audio/contact/wrapped-butter/pat-03.wav"
+        ]
+      },
+      "triggers": {
+        "crinkle": "footfall on paper wrapper / landing on slab (paper rustle + soft core thump)",
+        "flake": "brittle butter-crust flake chips under paw (granular crackle + low thump)",
+        "pat": "soft pat / core yield on landing (warm low thump + gentle puff)"
+      },
+      "recipes": {
+        "crinkle": "paper_wrap: fluttering 1.5–8.8 kHz band noise + 16–22 irregular grains + 4–7 crackle ticks + 125–170→82 Hz soft thump; 240–285 ms.",
+        "flake": "3 staggered granular crust bursts (1.8–7.5 kHz, 8–22 ms), 2 high ticks (4.2–9 kHz), 145–180→92 Hz thump; 215–255 ms.",
+        "pat": "125–150→80 Hz body thump + 220–2100 Hz damped puff + faint paper rustle; 245–285 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "dough-rolling-pin",
+      "name": "Dough & Rolling Pin",
+      "theme": "butter-bakery",
+      "events": {
+        "crumble": [
+          "audio/contact/dough-rolling-pin/crumble-01.wav",
+          "audio/contact/dough-rolling-pin/crumble-02.wav",
+          "audio/contact/dough-rolling-pin/crumble-03.wav"
+        ],
+        "dough": [
+          "audio/contact/dough-rolling-pin/dough-01.wav",
+          "audio/contact/dough-rolling-pin/dough-02.wav",
+          "audio/contact/dough-rolling-pin/dough-03.wav"
+        ],
+        "wood": [
+          "audio/contact/dough-rolling-pin/wood-01.wav",
+          "audio/contact/dough-rolling-pin/wood-02.wav",
+          "audio/contact/dough-rolling-pin/wood-03.wav"
+        ]
+      },
+      "triggers": {
+        "crumble": "flaky croissant/dough layers crumble under paw",
+        "dough": "soft proofing-dough pad yields and squishes",
+        "wood": "wooden rolling-pin bridge knock / roll contact"
+      },
+      "recipes": {
+        "crumble": "6 soft mid granules (1.1–5.2 kHz, 7–18 ms) + 180–1600 Hz puff + 135–165→88 Hz thump; 225–265 ms.",
+        "dough": "150–175→68 Hz pitch-drop sine + 140–1350 Hz wet puff + 260–320→165 Hz secondary yield; 260–290 ms.",
+        "wood": "rolling-pin modal knock 188–206 Hz (1.78/3.02/4.65 ratios) + mallet click + 360–430 Hz tube resonance; 225–255 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "gummy-wafer-buttons",
+      "name": "Gummy, Wafer & Candy Buttons",
+      "theme": "candy-factory",
+      "events": {
+        "squish": [
+          "audio/contact/gummy-wafer-buttons/squish-01.wav",
+          "audio/contact/gummy-wafer-buttons/squish-02.wav",
+          "audio/contact/gummy-wafer-buttons/squish-03.wav"
+        ],
+        "wafer": [
+          "audio/contact/gummy-wafer-buttons/wafer-01.wav",
+          "audio/contact/gummy-wafer-buttons/wafer-02.wav",
+          "audio/contact/gummy-wafer-buttons/wafer-03.wav"
+        ],
+        "click": [
+          "audio/contact/gummy-wafer-buttons/click-01.wav",
+          "audio/contact/gummy-wafer-buttons/click-02.wav",
+          "audio/contact/gummy-wafer-buttons/click-03.wav"
+        ]
+      },
+      "triggers": {
+        "squish": "gummy pad step / bounce squish with springy wobble",
+        "wafer": "crisp wafer grid slab cracks locally",
+        "click": "oversized candy button pops / clicks"
+      },
+      "recipes": {
+        "squish": "300–360→~140 Hz pitch-drop sine + 180–1700 Hz wet noise + 10 Hz secondary spring wobble; 260–290 ms.",
+        "wafer": "4 crisp grains 2.2–8 kHz (6–16 ms) + 600–1800 Hz wafer crack + 140–170→92 Hz thump; 210–250 ms.",
+        "click": "two transient clicks 1.4–5.2 kHz + 560–660→320–380 Hz pop + 2.6–3.2 kHz candy tick + 165→95 Hz thump; 145–175 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "heart-chocolate-crack",
+      "name": "Heart Chocolate Box & Cracked Pink Bar",
+      "theme": "candy-factory",
+      "events": {
+        "foil": [
+          "audio/contact/heart-chocolate-crack/foil-01.wav",
+          "audio/contact/heart-chocolate-crack/foil-02.wav",
+          "audio/contact/heart-chocolate-crack/foil-03.wav"
+        ],
+        "snap": [
+          "audio/contact/heart-chocolate-crack/snap-01.wav",
+          "audio/contact/heart-chocolate-crack/snap-02.wav",
+          "audio/contact/heart-chocolate-crack/snap-03.wav"
+        ],
+        "creak": [
+          "audio/contact/heart-chocolate-crack/creak-01.wav",
+          "audio/contact/heart-chocolate-crack/creak-02.wav",
+          "audio/contact/heart-chocolate-crack/creak-03.wav"
+        ],
+        "warn": [
+          "audio/contact/heart-chocolate-crack/warn-01.wav",
+          "audio/contact/heart-chocolate-crack/warn-02.wav",
+          "audio/contact/heart-chocolate-crack/warn-03.wav"
+        ]
+      },
+      "triggers": {
+        "foil": "heart-box lid / foil rim rustle on landing",
+        "snap": "chocolate snap + low thunk when the pink bar cracks (crackle-class)",
+        "creak": "hairline crack warning creak (crackle-class)",
+        "warn": "telegraphed wider-gap warning: creak + double low thump + ping (crackle-class)"
+      },
+      "recipes": {
+        "foil": "foil rustle 3.2–11 kHz with 20 grains + 5.2–7.4 kHz metallic shimmer + faint box thud; 270–310 ms.",
+        "snap": "broadband crack 0.7–6.8 kHz + 5 crumb grains + 165–195→92 Hz thunk + 520–640 Hz shell ring; crackle-class 340–396 ms.",
+        "creak": "stick-slip saw 150–285 Hz band-passed 420–2600 Hz with 27–34 Hz roughness + 7 hairline crackle ticks + 150→88 Hz thump; crackle-class 420–500 ms.",
+        "warn": "creak layer + two low thumps (150→84, 135→78 Hz) + double 1.56–2.64 kHz ping + crackle ticks; crackle-class 480–570 ms."
+      },
+      "crackle_class_events": [
+        "creak",
+        "snap",
+        "warn"
+      ]
+    },
+    {
+      "family_id": "playable-piano",
+      "name": "Playable Piano",
+      "theme": "piano-loft",
+      "events": {
+        "note": [
+          "audio/contact/playable-piano/note-01.wav",
+          "audio/contact/playable-piano/note-02.wav",
+          "audio/contact/playable-piano/note-03.wav",
+          "audio/contact/playable-piano/note-04.wav",
+          "audio/contact/playable-piano/note-05.wav",
+          "audio/contact/playable-piano/note-06.wav",
+          "audio/contact/playable-piano/note-07.wav",
+          "audio/contact/playable-piano/note-08.wav",
+          "audio/contact/playable-piano/note-09.wav",
+          "audio/contact/playable-piano/note-10.wav",
+          "audio/contact/playable-piano/note-11.wav",
+          "audio/contact/playable-piano/note-12.wav"
+        ],
+        "click": [
+          "audio/contact/playable-piano/click-01.wav",
+          "audio/contact/playable-piano/click-02.wav",
+          "audio/contact/playable-piano/click-03.wav"
+        ]
+      },
+      "triggers": {
+        "note": "key press note-01..note-12: original ascending C-major scale C4..G5, felt toy-piano timbre",
+        "click": "key-down / key-up mechanical click and felt thump layer"
+      },
+      "recipes": {
+        "note": "felt/toy piano: 14-partial inharmonic harmonic stack (B=0.00035, k^-1.42, per-partial decay) + 7-partial detuned second string + hammer felt noise + key-bottom thump; original ascending C-major scale C4 D4 E4 F4 G4 A4 B4 C5 D5 E5 F5 G5.",
+        "click": "two transient clicks 1.1–4.6 kHz + 200–380 Hz key body + 150→90 Hz felt thump; 160–184 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "giant-keyboard",
+      "name": "Giant Computer Keyboard",
+      "theme": "piano-loft",
+      "events": {
+        "click": [
+          "audio/contact/giant-keyboard/click-01.wav",
+          "audio/contact/giant-keyboard/click-02.wav",
+          "audio/contact/giant-keyboard/click-03.wav"
+        ],
+        "note": [
+          "audio/contact/giant-keyboard/note-01.wav",
+          "audio/contact/giant-keyboard/note-02.wav",
+          "audio/contact/giant-keyboard/note-03.wav",
+          "audio/contact/giant-keyboard/note-04.wav",
+          "audio/contact/giant-keyboard/note-05.wav",
+          "audio/contact/giant-keyboard/note-06.wav"
+        ]
+      },
+      "triggers": {
+        "click": "soft PBT keycap press + thock + spring-back tick",
+        "note": "soft tone layer note-01..note-06: G4 A4 B4 C5 D5 E5"
+      },
+      "recipes": {
+        "click": "PBT keycap click pair 1.1–5.2 kHz + 175–330 Hz thock + 720–820 Hz clack + 140→86 Hz thump; 165–189 ms.",
+        "note": "rounded 5-partial triangle-ish key tone (taus 105/70/50/35/24 ms) + soft click layer + 190/320 Hz body; G4 A4 B4 C5 D5 E5."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "rainbow-xylophone",
+      "name": "Rainbow Xylophone",
+      "theme": "piano-loft",
+      "events": {
+        "bar": [
+          "audio/contact/rainbow-xylophone/bar-01.wav",
+          "audio/contact/rainbow-xylophone/bar-02.wav",
+          "audio/contact/rainbow-xylophone/bar-03.wav",
+          "audio/contact/rainbow-xylophone/bar-04.wav",
+          "audio/contact/rainbow-xylophone/bar-05.wav",
+          "audio/contact/rainbow-xylophone/bar-06.wav",
+          "audio/contact/rainbow-xylophone/bar-07.wav",
+          "audio/contact/rainbow-xylophone/bar-08.wav"
+        ],
+        "thunk": [
+          "audio/contact/rainbow-xylophone/thunk-01.wav",
+          "audio/contact/rainbow-xylophone/thunk-02.wav",
+          "audio/contact/rainbow-xylophone/thunk-03.wav"
+        ]
+      },
+      "triggers": {
+        "bar": "bar-01..bar-08: inharmonic mallet bars C5 D5 E5 F5 G5 A5 B5 C6",
+        "thunk": "timber frame / low body thunk on landing or frame step"
+      },
+      "recipes": {
+        "bar": "inharmonic mallet bar ratios 1 : 3.98 : 9.2 (taus 98/30/10 ms pitch-scaled) + mallet noise 300–1900 Hz + octave 2.0 partial + 170→100 Hz frame thump; C5 D5 E5 F5 G5 A5 B5 C6.",
+        "thunk": "timber frame modal 152–172 Hz (1.78/3.02/4.65) + mallet noise + low thump; 225–261 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "crayon-stair",
+      "name": "Crayon Stair",
+      "theme": "toy-cupboard",
+      "events": {
+        "crinkle": [
+          "audio/contact/crayon-stair/crinkle-01.wav",
+          "audio/contact/crayon-stair/crinkle-02.wav",
+          "audio/contact/crayon-stair/crinkle-03.wav"
+        ],
+        "chip": [
+          "audio/contact/crayon-stair/chip-01.wav",
+          "audio/contact/crayon-stair/chip-02.wav",
+          "audio/contact/crayon-stair/chip-03.wav"
+        ],
+        "wax": [
+          "audio/contact/crayon-stair/wax-01.wav",
+          "audio/contact/crayon-stair/wax-02.wav",
+          "audio/contact/crayon-stair/wax-03.wav"
+        ]
+      },
+      "triggers": {
+        "crinkle": "crayon paper-sleeve rustle under paw",
+        "chip": "brittle wax crust chips / cracks locally",
+        "wax": "soft waxy core yields then recovers"
+      },
+      "recipes": {
+        "crinkle": "paper sleeve wrap: 1.5–8.8 kHz fluttering noise + 15–23 grains + crackle ticks + soft thump; 220–265 ms.",
+        "chip": "2 wax-crust grains 2.4–6.8 kHz + 650–1800 Hz crack + 135–165→88 Hz thump + 1.5–1.9 kHz tick; 190–226 ms.",
+        "wax": "145–170→82 Hz waxy core thump + 240–1150 Hz damped yield + tiny crust tick; 225–265 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "pop-it-panel",
+      "name": "Pop-It Panel",
+      "theme": "toy-cupboard",
+      "events": {
+        "pop": [
+          "audio/contact/pop-it-panel/pop-01.wav",
+          "audio/contact/pop-it-panel/pop-02.wav",
+          "audio/contact/pop-it-panel/pop-03.wav",
+          "audio/contact/pop-it-panel/pop-04.wav",
+          "audio/contact/pop-it-panel/pop-05.wav"
+        ]
+      },
+      "triggers": {
+        "pop": "pop-01..pop-05: soft silicone bubble pitch-drop pops with spring-back tick (5 pitches for round robin)"
+      },
+      "recipes": {
+        "pop": "pop-01..pop-05: silicone bubble pitch-drop sine at 565 / 520 / 488 / 455 / 425 Hz → ~34% over 46 ms + 700–3600 Hz noise puff + spring-back tick at 32 ms + 130→82 Hz thump; 155–195 ms, one pitch per bubble for round robin."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "wooden-close-shell",
+      "name": "Wooden Close-Shell",
+      "theme": "toy-cupboard",
+      "events": {
+        "knock": [
+          "audio/contact/wooden-close-shell/knock-01.wav",
+          "audio/contact/wooden-close-shell/knock-02.wav",
+          "audio/contact/wooden-close-shell/knock-03.wav"
+        ],
+        "creak": [
+          "audio/contact/wooden-close-shell/creak-01.wav",
+          "audio/contact/wooden-close-shell/creak-02.wav",
+          "audio/contact/wooden-close-shell/creak-03.wav"
+        ],
+        "close": [
+          "audio/contact/wooden-close-shell/close-01.wav",
+          "audio/contact/wooden-close-shell/close-02.wav",
+          "audio/contact/wooden-close-shell/close-03.wav"
+        ]
+      },
+      "triggers": {
+        "knock": "hollow scalloped wood shell body knock",
+        "creak": "brass hinge creak as the lid gives",
+        "close": "upper lid settles closed: short creak + hollow thud + latch tick"
+      },
+      "recipes": {
+        "knock": "hollow wood modal 176–204 Hz (1.78/3.02/4.65) + 132–150/265–290 Hz cavity resonance + mallet click; 240–276 ms.",
+        "creak": "hinge stick-slip saw 175–330 Hz through 480–3000 Hz with 26–34 Hz roughness + wood ticks; 268–288 ms.",
+        "close": "short hinge creak + hollow lid thud at 105 ms + 820–940/1550–1750 Hz latch tick + settle air; 278–294 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "rainbow-discs-planks",
+      "name": "Rainbow Wood Discs & Planks",
+      "theme": "toy-cupboard",
+      "events": {
+        "thunk": [
+          "audio/contact/rainbow-discs-planks/thunk-01.wav",
+          "audio/contact/rainbow-discs-planks/thunk-02.wav",
+          "audio/contact/rainbow-discs-planks/thunk-03.wav"
+        ],
+        "knock": [
+          "audio/contact/rainbow-discs-planks/knock-01.wav",
+          "audio/contact/rainbow-discs-planks/knock-02.wav",
+          "audio/contact/rainbow-discs-planks/knock-03.wav"
+        ]
+      },
+      "triggers": {
+        "thunk": "solid round painted-wood disc landing thunk",
+        "knock": "plank stair step / painted wood knock"
+      },
+      "recipes": {
+        "thunk": "painted-wood disc: modal 164–188 Hz (1.78/3.02/4.65) + 108–125 Hz body + thump; 238–270 ms.",
+        "knock": "bright plank modal 218–242 Hz + mallet click; 205–235 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "kiwi-cup",
+      "name": "Kiwi Cup & Slice",
+      "theme": "kiwi-boba",
+      "events": {
+        "flesh": [
+          "audio/contact/kiwi-cup/flesh-01.wav",
+          "audio/contact/kiwi-cup/flesh-02.wav",
+          "audio/contact/kiwi-cup/flesh-03.wav"
+        ],
+        "seeds": [
+          "audio/contact/kiwi-cup/seeds-01.wav",
+          "audio/contact/kiwi-cup/seeds-02.wav",
+          "audio/contact/kiwi-cup/seeds-03.wav"
+        ],
+        "glass": [
+          "audio/contact/kiwi-cup/glass-01.wav",
+          "audio/contact/kiwi-cup/glass-02.wav",
+          "audio/contact/kiwi-cup/glass-03.wav"
+        ]
+      },
+      "triggers": {
+        "flesh": "soft kiwi flesh dimple / squish",
+        "seeds": "black seed rattle in the flesh",
+        "glass": "wet glass cup clink"
+      },
+      "recipes": {
+        "flesh": "145–175→68 Hz flesh dimple + 170–1450 Hz wet puff + 245–290→155 Hz yield; 250–290 ms.",
+        "seeds": "6–8 tiny seed ticks 2.6–6.2 kHz (+1.9× partials) + grain crackle + 140→76 Hz thump; 235–280 ms.",
+        "glass": "wet glass modal 1.78–1.96 kHz (1.67/2.55/3.42/4.3 ratios) + 2–7.2 kHz strike + 155→88 Hz thump; 262–290 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "boba-jelly",
+      "name": "Boba Jelly & Pearls",
+      "theme": "kiwi-boba",
+      "events": {
+        "boing": [
+          "audio/contact/boba-jelly/boing-01.wav",
+          "audio/contact/boba-jelly/boing-02.wav",
+          "audio/contact/boba-jelly/boing-03.wav"
+        ],
+        "clink": [
+          "audio/contact/boba-jelly/clink-01.wav",
+          "audio/contact/boba-jelly/clink-02.wav",
+          "audio/contact/boba-jelly/clink-03.wav"
+        ],
+        "sparkle": [
+          "audio/contact/boba-jelly/sparkle-01.wav",
+          "audio/contact/boba-jelly/sparkle-02.wav",
+          "audio/contact/boba-jelly/sparkle-03.wav"
+        ]
+      },
+      "triggers": {
+        "boing": "gel pad boing / soft wobble (subtle, not cartoonish)",
+        "clink": "soft tapioca-pearl clinks as pearls tremble",
+        "sparkle": "sparkle glint accent (reduced-effects aware)"
+      },
+      "recipes": {
+        "boing": "damped sine 205–235→95 Hz with 9.5–12.5 Hz wobble (decay 130 ms) + 150–1300 Hz squelch + secondary 150→105 Hz bounce; 272–292 ms.",
+        "clink": "3–5 soft pearl pecks 2.35–4.9 kHz (+1.58×/2.36× partials) + gel puff + 160→96 Hz thump; 205–260 ms.",
+        "sparkle": "6-partial shimmer 2.45–9.5 kHz staggered 12 ms (taus 50–85 ms) + airy shimmer + soft tick; 268–288 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "honeycomb-keys",
+      "name": "Honeycomb Keys",
+      "theme": "honey-keyboard",
+      "events": {
+        "tap": [
+          "audio/contact/honeycomb-keys/tap-01.wav",
+          "audio/contact/honeycomb-keys/tap-02.wav",
+          "audio/contact/honeycomb-keys/tap-03.wav"
+        ],
+        "note": [
+          "audio/contact/honeycomb-keys/note-01.wav",
+          "audio/contact/honeycomb-keys/note-02.wav",
+          "audio/contact/honeycomb-keys/note-03.wav",
+          "audio/contact/honeycomb-keys/note-04.wav",
+          "audio/contact/honeycomb-keys/note-05.wav",
+          "audio/contact/honeycomb-keys/note-06.wav"
+        ],
+        "drip": [
+          "audio/contact/honeycomb-keys/drip-01.wav",
+          "audio/contact/honeycomb-keys/drip-02.wav",
+          "audio/contact/honeycomb-keys/drip-03.wav"
+        ]
+      },
+      "triggers": {
+        "tap": "sticky-sweet honeycomb key tap + soft thud (no movement penalty)",
+        "note": "note-01..note-06: warm marimba/bell notes C5 D5 E5 G5 A5 C6",
+        "drip": "slow honey drip / bloop decoration"
+      },
+      "recipes": {
+        "tap": "140–165→84 Hz sticky thump + 280–1700 Hz honey squelch + 238–280 Hz wood body; 205–245 ms.",
+        "note": "honeyed marimba-bell: 1 / 2 / 3 / 3.98 / 5.4 partials (105 ms fundamental decay pitch-scaled) + mallet layer + thump; C5 D5 E5 G5 A5 C6.",
+        "drip": "descending bloop 640–780 Hz → 42% + secondary 430–520→210–260 Hz bloop + wet tick + thump; 235–281 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "bee-jellies-honey",
+      "name": "Bee Jellies & Honey Dipper",
+      "theme": "honey-keyboard",
+      "events": {
+        "buzz": [
+          "audio/contact/bee-jellies-honey/buzz-01.wav",
+          "audio/contact/bee-jellies-honey/buzz-02.wav",
+          "audio/contact/bee-jellies-honey/buzz-03.wav"
+        ],
+        "squish": [
+          "audio/contact/bee-jellies-honey/squish-01.wav",
+          "audio/contact/bee-jellies-honey/squish-02.wav",
+          "audio/contact/bee-jellies-honey/squish-03.wav"
+        ],
+        "wood": [
+          "audio/contact/bee-jellies-honey/wood-01.wav",
+          "audio/contact/bee-jellies-honey/wood-02.wav",
+          "audio/contact/bee-jellies-honey/wood-03.wav"
+        ]
+      },
+      "triggers": {
+        "buzz": "soft bee-jelly buzz + wobble on step/bounce",
+        "squish": "jelly squish and gentle spring",
+        "wood": "honey-dipper wood knock"
+      },
+      "recipes": {
+        "buzz": "additive saw 148–184 Hz with 28–36 Hz flutter and 5–8 Hz pitch wobble, band-passed 220–2300 Hz, 45 ms swell; 262–286 ms — soft, not harsh.",
+        "squish": "200–235→98 Hz jelly thump + 180–1500 Hz squelch + 11 Hz spring wobble; 225–270 ms.",
+        "wood": "honey dipper modal 222–244 Hz (1.78/3.02) + mallet click; 205–240 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "midnight-appliances",
+      "name": "Midnight Kitchen Appliances",
+      "theme": "midnight-kitchen",
+      "events": {
+        "spring": [
+          "audio/contact/midnight-appliances/spring-01.wav",
+          "audio/contact/midnight-appliances/spring-02.wav",
+          "audio/contact/midnight-appliances/spring-03.wav"
+        ],
+        "bell": [
+          "audio/contact/midnight-appliances/bell-01.wav",
+          "audio/contact/midnight-appliances/bell-02.wav",
+          "audio/contact/midnight-appliances/bell-03.wav"
+        ],
+        "clack": [
+          "audio/contact/midnight-appliances/clack-01.wav",
+          "audio/contact/midnight-appliances/clack-02.wav",
+          "audio/contact/midnight-appliances/clack-03.wav"
+        ],
+        "creak": [
+          "audio/contact/midnight-appliances/creak-01.wav",
+          "audio/contact/midnight-appliances/creak-02.wav",
+          "audio/contact/midnight-appliances/creak-03.wav"
+        ],
+        "ding": [
+          "audio/contact/midnight-appliances/ding-01.wav",
+          "audio/contact/midnight-appliances/ding-02.wav",
+          "audio/contact/midnight-appliances/ding-03.wav"
+        ]
+      },
+      "triggers": {
+        "spring": "toaster pop-up spring twang + click",
+        "bell": "toaster bell ding",
+        "clack": "chopping-board wood clack",
+        "creak": "swinging ladle creak",
+        "ding": "timer dial ding"
+      },
+      "recipes": {
+        "spring": "rising inharmonic spring 320–370 Hz → 1.55× (2.02×/3.35× partials) + 31 Hz wobble + click + 150→85 Hz thump; 268–288 ms.",
+        "bell": "toaster bell inharmonic stack 1568/1760/1661 Hz + strike noise + thump; 284 ms.",
+        "clack": "chopping-board modal 258–294 Hz (1.78/3.02/4.65) + hard click 700–3600 Hz + ticks; 165–193 ms.",
+        "creak": "ladle squeak 590–930 Hz gliding tone with 33–42 Hz roughness + 1.6–5.2 kHz ticks; 265–285 ms.",
+        "ding": "timer bell 1760/1568/1864.7 Hz (1/2/3/4.1/5.6 partials) + strike + 2.4–7.6 kHz tick; 284 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "boiler-steam-valves",
+      "name": "Boiler Steam & Valves",
+      "theme": "larrys-boiler",
+      "events": {
+        "hiss": [
+          "audio/contact/boiler-steam-valves/hiss-01.wav",
+          "audio/contact/boiler-steam-valves/hiss-02.wav",
+          "audio/contact/boiler-steam-valves/hiss-03.wav"
+        ],
+        "clank": [
+          "audio/contact/boiler-steam-valves/clank-01.wav",
+          "audio/contact/boiler-steam-valves/clank-02.wav",
+          "audio/contact/boiler-steam-valves/clank-03.wav"
+        ],
+        "whistle": [
+          "audio/contact/boiler-steam-valves/whistle-01.wav",
+          "audio/contact/boiler-steam-valves/whistle-02.wav",
+          "audio/contact/boiler-steam-valves/whistle-03.wav"
+        ]
+      },
+      "triggers": {
+        "hiss": "steam vent hiss (telegraph / hazard window)",
+        "clank": "riveted steel ledge / valve-wheel metal clank",
+        "whistle": "pressure warning whistle (telegraph before pulse)"
+      },
+      "recipes": {
+        "hiss": "steam hiss 1.7–8.8 kHz with 4.2 kHz resonance, 10 ms attack / 70–90 ms decay + 135→78 Hz rumble + sub noise; 262–292 ms.",
+        "clank": "metal clank: inharmonic stack 285–330 Hz (1.72/2.81/4.17/6.05/8.4/11.1, taus 72→8 ms) + 1.4–6.5 kHz strike + 120–140 Hz body; 280 ms.",
+        "whistle": "pressure whistle 1.70–1.85 kHz rising ×1.28 + 2nd/3rd partials + 1.9–6.2 kHz breath + 7.5 Hz vibrato + low thump; 272–292 ms."
+      },
+      "crackle_class_events": []
+    },
+    {
+      "family_id": "boiler-hot-plates",
+      "name": "Boiler Moving Plates & Ladle Relays",
+      "theme": "larrys-boiler",
+      "events": {
+        "clank": [
+          "audio/contact/boiler-hot-plates/clank-01.wav",
+          "audio/contact/boiler-hot-plates/clank-02.wav",
+          "audio/contact/boiler-hot-plates/clank-03.wav"
+        ],
+        "chain": [
+          "audio/contact/boiler-hot-plates/chain-01.wav",
+          "audio/contact/boiler-hot-plates/chain-02.wav",
+          "audio/contact/boiler-hot-plates/chain-03.wav"
+        ],
+        "steam": [
+          "audio/contact/boiler-hot-plates/steam-01.wav",
+          "audio/contact/boiler-hot-plates/steam-02.wav",
+          "audio/contact/boiler-hot-plates/steam-03.wav"
+        ]
+      },
+      "triggers": {
+        "clank": "heavy moving boiler plate metal clank",
+        "chain": "chain rattle / mechanism creak",
+        "steam": "steam puff / heat shimmer release"
+      },
+      "recipes": {
+        "clank": "heavy plate inharmonic stack 168–196 Hz (1.72/2.81/4.17/6.05/8.4) + 82–96 Hz body + 1.4–6.5 kHz strike; 282–294 ms.",
+        "chain": "7–9 metallic chain ticks 1.7–4.3 kHz staggered 0–170 ms + low-mid rattle + 155→86 Hz thump; 272–292 ms.",
+        "steam": "steam puff 1.4–8.2 kHz with 3.3 kHz resonance, 8 ms attack + 115–140→72 Hz thump + ticks; 262–292 ms."
+      },
+      "crackle_class_events": []
+    }
+  ],
+  "contact_crackle_class": [
+    {
+      "family": "heart-chocolate-crack",
+      "event": "creak",
+      "max_duration_ms": 600
+    },
+    {
+      "family": "heart-chocolate-crack",
+      "event": "snap",
+      "max_duration_ms": 600
+    },
+    {
+      "family": "heart-chocolate-crack",
+      "event": "warn",
+      "max_duration_ms": 600
+    }
+  ],
+  "contact_tail_policy": {
+    "non_crackle_max_ms": 300,
+    "crackle_class_max_ms": 600
+  },
+  "sfx_wav": [
+    {
+      "name": "jump-01",
+      "file": "audio/sfx/jump-01.wav",
+      "group": "jump",
+      "trigger": "Player jump takeoff, airy upward hup (round robin 1/2)",
+      "recipe": "upward 700–3400 Hz air swish + 315→590 Hz sine sweep + 125→82 Hz takeoff thump; 196 ms."
+    },
+    {
+      "name": "jump-02",
+      "file": "audio/sfx/jump-02.wav",
+      "group": "jump",
+      "trigger": "Player jump takeoff variation (round robin 2/2)",
+      "recipe": "brighter upward 800–3800 Hz swish + 350→670 Hz sine sweep + 135→84 Hz thump; 216 ms."
+    },
+    {
+      "name": "land-01",
+      "file": "audio/sfx/land-01.wav",
+      "group": "land",
+      "trigger": "Landing on generic soft floor: padded thump (round robin 1/3)",
+      "recipe": "soft 112→60 Hz body thump + 180–1500 Hz puff + short paw swish; 240 ms."
+    },
+    {
+      "name": "land-02",
+      "file": "audio/sfx/land-02.wav",
+      "group": "land",
+      "trigger": "Landing variation 2/3",
+      "recipe": "soft 107→58 Hz body thump + puff + swish (pitch/level variation); 252 ms."
+    },
+    {
+      "name": "land-03",
+      "file": "audio/sfx/land-03.wav",
+      "group": "land",
+      "trigger": "Landing variation 3/3",
+      "recipe": "soft 102→56 Hz body thump + puff + swish; 264 ms."
+    },
+    {
+      "name": "footstep-soft-01",
+      "file": "audio/sfx/footstep-soft-01.wav",
+      "group": "footstep",
+      "trigger": "Soft floor footstep (round robin 1/3)",
+      "recipe": "low-mid 124→78 Hz paw pat + 280–2300 Hz damped puff; 140 ms."
+    },
+    {
+      "name": "footstep-soft-02",
+      "file": "audio/sfx/footstep-soft-02.wav",
+      "group": "footstep",
+      "trigger": "Soft floor footstep (round robin 2/3)",
+      "recipe": "124→78 Hz pat + puff variation; 152 ms."
+    },
+    {
+      "name": "footstep-soft-03",
+      "file": "audio/sfx/footstep-soft-03.wav",
+      "group": "footstep",
+      "trigger": "Soft floor footstep (round robin 3/3)",
+      "recipe": "124→78 Hz pat + puff variation; 164 ms."
+    },
+    {
+      "name": "footstep-wood-01",
+      "file": "audio/sfx/footstep-wood-01.wav",
+      "group": "footstep",
+      "trigger": "Wood/plank/disc footstep (round robin 1/3)",
+      "recipe": "wood modal 212 Hz knock + mallet click + low thump; 140 ms."
+    },
+    {
+      "name": "footstep-wood-02",
+      "file": "audio/sfx/footstep-wood-02.wav",
+      "group": "footstep",
+      "trigger": "Wood footstep (round robin 2/3)",
+      "recipe": "wood modal 221 Hz knock; 152 ms."
+    },
+    {
+      "name": "footstep-wood-03",
+      "file": "audio/sfx/footstep-wood-03.wav",
+      "group": "footstep",
+      "trigger": "Wood footstep (round robin 3/3)",
+      "recipe": "wood modal 230 Hz knock; 164 ms."
+    },
+    {
+      "name": "footstep-paper-01",
+      "file": "audio/sfx/footstep-paper-01.wav",
+      "group": "footstep",
+      "trigger": "Paper wrapper/crayon-sleeve footstep (round robin 1/3)",
+      "recipe": "short paper crinkle (1.6–9 kHz grains + ticks) + faint thump; 155 ms."
+    },
+    {
+      "name": "footstep-paper-02",
+      "file": "audio/sfx/footstep-paper-02.wav",
+      "group": "footstep",
+      "trigger": "Paper footstep (round robin 2/3)",
+      "recipe": "paper crinkle variation; 167 ms."
+    },
+    {
+      "name": "footstep-paper-03",
+      "file": "audio/sfx/footstep-paper-03.wav",
+      "group": "footstep",
+      "trigger": "Paper footstep (round robin 3/3)",
+      "recipe": "paper crinkle variation; 179 ms."
+    },
+    {
+      "name": "footstep-jelly-01",
+      "file": "audio/sfx/footstep-jelly-01.wav",
+      "group": "footstep",
+      "trigger": "Gummy/boba jelly footstep (round robin 1/3)",
+      "recipe": "210→102 Hz soft jelly thump + 190–1500 Hz squelch; 160 ms."
+    },
+    {
+      "name": "footstep-jelly-02",
+      "file": "audio/sfx/footstep-jelly-02.wav",
+      "group": "footstep",
+      "trigger": "Jelly footstep (round robin 2/3)",
+      "recipe": "218→102 Hz jelly thump + squelch; 172 ms."
+    },
+    {
+      "name": "footstep-jelly-03",
+      "file": "audio/sfx/footstep-jelly-03.wav",
+      "group": "footstep",
+      "trigger": "Jelly footstep (round robin 3/3)",
+      "recipe": "226→102 Hz jelly thump + squelch; 184 ms."
+    },
+    {
+      "name": "footstep-honey-01",
+      "file": "audio/sfx/footstep-honey-01.wav",
+      "group": "footstep",
+      "trigger": "Honeycomb/sticky footstep (round robin 1/3)",
+      "recipe": "132→82 Hz sticky thump + 320–1700 Hz squelch + micro tick; 150 ms."
+    },
+    {
+      "name": "footstep-honey-02",
+      "file": "audio/sfx/footstep-honey-02.wav",
+      "group": "footstep",
+      "trigger": "Honey footstep (round robin 2/3)",
+      "recipe": "136→82 Hz sticky thump + squelch + tick; 162 ms."
+    },
+    {
+      "name": "footstep-honey-03",
+      "file": "audio/sfx/footstep-honey-03.wav",
+      "group": "footstep",
+      "trigger": "Honey footstep (round robin 3/3)",
+      "recipe": "140→82 Hz sticky thump + squelch + tick; 174 ms."
+    },
+    {
+      "name": "footstep-metal-01",
+      "file": "audio/sfx/footstep-metal-01.wav",
+      "group": "footstep",
+      "trigger": "Boiler steel plate footstep (round robin 1/3)",
+      "recipe": "metallic 410/760/1280 Hz tick + 1.2–5.2 kHz click + 140→80 Hz thud; 145 ms."
+    },
+    {
+      "name": "footstep-metal-02",
+      "file": "audio/sfx/footstep-metal-02.wav",
+      "group": "footstep",
+      "trigger": "Metal footstep (round robin 2/3)",
+      "recipe": "metallic 430/790/1280 Hz tick + click + thud; 157 ms."
+    },
+    {
+      "name": "footstep-metal-03",
+      "file": "audio/sfx/footstep-metal-03.wav",
+      "group": "footstep",
+      "trigger": "Metal footstep (round robin 3/3)",
+      "recipe": "metallic 450/820/1280 Hz tick + click + thud; 169 ms."
+    },
+    {
+      "name": "safepad",
+      "file": "audio/sfx/safepad.wav",
+      "group": "checkpoint",
+      "trigger": "Safe-pad reach: warm original rising chime + shimmer (diegetic checkpoint mark)",
+      "recipe": "warm original rising chime F5-A5-C6-E6 (kalimba + bell), F-major pad swell, F6/C7 shimmer; 1.15 s."
+    },
+    {
+      "name": "coin-01",
+      "file": "audio/sfx/coin-01.wav",
+      "group": "economy",
+      "trigger": "Coin pickup chime (round robin 1/2)",
+      "recipe": "bright two-note coin chime E6→B6 (bell + kalimba) + sparkle tick; 0.60 s."
+    },
+    {
+      "name": "coin-02",
+      "file": "audio/sfx/coin-02.wav",
+      "group": "economy",
+      "trigger": "Coin pickup chime (round robin 2/2)",
+      "recipe": "brighter coin chime G6→D7; 0.65 s."
+    },
+    {
+      "name": "purchase",
+      "file": "audio/sfx/purchase.wav",
+      "group": "economy",
+      "trigger": "Successful purchase: satisfying toy-piano + chime jingle",
+      "recipe": "five-note toy-piano + kalimba arp C5-E5-G5-C6-E6, G6/C7 bell sparkle, C-major pad; 1.06 s."
+    },
+    {
+      "name": "deny",
+      "file": "audio/sfx/deny.wav",
+      "group": "economy",
+      "trigger": "Purchase denied / not enough coins: gentle descending bonk (never harsh)",
+      "recipe": "gentle muted descending A4→E4 pluck + soft 150→92 Hz thumps (not harsh); 0.38 s."
+    },
+    {
+      "name": "treat",
+      "file": "audio/sfx/treat.wav",
+      "group": "economy",
+      "trigger": "Treat eaten: crumble, munch and happy chime",
+      "recipe": "crumble grains + thump, happy E5→A5 kalimba/bell, E6/A6 sparkle; 1.02 s."
+    },
+    {
+      "name": "respawn",
+      "file": "audio/sfx/respawn.wav",
+      "group": "flow",
+      "trigger": "Respawn at checkpoint: rising sparkle whoosh + chime",
+      "recipe": "rising airy whoosh + ascending kalimba C5-G6 arp + C6/E6/G6 bells + C-major pad; 1.09 s."
+    },
+    {
+      "name": "door",
+      "file": "audio/sfx/door.wav",
+      "group": "flow",
+      "trigger": "Lounge door open: soft wood, latch and welcome chime",
+      "recipe": "short wooden hinge creak + framed thud + latch tick + airy swish + welcome A5/C6 chime; 1.10 s."
+    },
+    {
+      "name": "whoosh",
+      "file": "audio/sfx/whoosh.wav",
+      "group": "flow",
+      "trigger": "Section / menu transition airy whoosh",
+      "recipe": "two-layer 280–7200 Hz airy whoosh with smooth swell; 0.58 s."
+    }
+  ],
+  "sfx_loops": [
+    {
+      "name": "lava-loop",
+      "file": "audio/sfx/lava-loop.ogg",
+      "group": "chase-hazard",
+      "duration_s": 10.0,
+      "trigger": "Larry Chase lava bed: low furnace rumble, bubbling plops, soft hiss (seamless)",
+      "recipe": "10.0 s circular loop: 42/46/58.3 Hz + 28–150 Hz furnace rumble, 180–1200 Hz lava body, 1.2–5.2 kHz soft hiss, 24 bubble plops (95–220 Hz pitch-drop + noise puff), 4 hiss swells. RMS -19.5 dBFS."
+    },
+    {
+      "name": "steam-loop",
+      "file": "audio/sfx/steam-loop.ogg",
+      "group": "boiler-ambience",
+      "duration_s": 8.0,
+      "trigger": "Boiler steam bed: rhythmic valve hiss, low boiler rumble (seamless)",
+      "recipe": "8.0 s circular loop: 60/120/180 Hz boiler rumble, 1.5–8.2 kHz steam bed with 3.9 kHz resonance, valve hiss+piston+metal tick every 1.0 s, 3 distant metal resonances. RMS -24.0 dBFS."
+    },
+    {
+      "name": "purr-loop",
+      "file": "audio/sfx/purr-loop.ogg",
+      "group": "cozy-loop",
+      "duration_s": 6.0,
+      "trigger": "Cozy cat purr loop: 26 Hz purr pulses with slow breath cycle (seamless)",
+      "recipe": "6.0 s circular loop: exactly 156 cycles of 26 Hz purr pulses (body 55–680 Hz, rattle 130–1900 Hz, 52 Hz pulse layer) + 3 breaths (0.5 Hz) + airy breath noise, light room. RMS -21.0 dBFS."
+    }
+  ],
+  "ui_cues": [
+    {
+      "name": "hover",
+      "file": "audio/ui/hover.wav",
+      "description": "Soft tiny hover plip (quiet, short)",
+      "recipe": "tiny soft C6 (1046.5 Hz) sine plip + airy tick; 90 ms, peak -8.3 dBFS."
+    },
+    {
+      "name": "click",
+      "file": "audio/ui/click.wav",
+      "description": "Soft tactile click + small marimba tone",
+      "recipe": "soft tactile click 1.4–5.2 kHz + G5 kalimba tone (tau 62 ms) + 210→125 Hz body; 140 ms."
+    },
+    {
+      "name": "back",
+      "file": "audio/ui/back.wav",
+      "description": "Soft descending two-note back cue",
+      "recipe": "soft descending E5→C5 kalimba two-note with low body; 210 ms."
+    },
+    {
+      "name": "error",
+      "file": "audio/ui/error.wav",
+      "description": "Gentle muted two-note error bonk (not harsh)",
+      "recipe": "gentle muted descending Bb3→F3 sine/triangle bonk, 7 Hz subtle wobble, soft thump (deliberately not harsh); 300 ms."
+    },
+    {
+      "name": "success",
+      "file": "audio/ui/success.wav",
+      "description": "Bright ascending four-note success chime",
+      "recipe": "ascending C5-E5-G5-C6 kalimba + bell arp with C/G pad swell; 764 ms."
+    },
+    {
+      "name": "toggle",
+      "file": "audio/ui/toggle.wav",
+      "description": "Crisp soft double tick toggle",
+      "recipe": "two soft 70 ms blips 820→1040 Hz then 1040→820 Hz + ticks; 120 ms."
+    },
+    {
+      "name": "pause",
+      "file": "audio/ui/pause.wav",
+      "description": "Soft two-note pause cue with warm tail",
+      "recipe": "two soft felt-piano + kalimba notes C5→G4 with small-room tail; 576 ms."
+    }
+  ],
+  "counts": {
+    "music": 6,
+    "ambience": 8,
+    "meows": 13,
+    "emotes": 12,
+    "contact": 175,
+    "sfx": 35,
+    "ui": 7,
+    "total_files": 256,
+    "wav_files": 239,
+    "ogg_files": 17
+  },
+  "manifest": "audio/audio_manifest.json",
+  "mix_plan": "assets_src/audio/mix_plan.json",
+  "report": "redo-state/audio_report.json"
+}
