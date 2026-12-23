@@ -6,9 +6,11 @@ Welcome aboard. This page is the short, practical "how we work" contract. If you
 ## Access & trust
 
 - **Repo:** [`AnwarMOUNIR/kitties`](https://github.com/AnwarMOUNIR/kitties) (private).
-- **Your access:** `koda41518` has been invited as a collaborator with **admin** access — after you
-  accept the GitHub invitation you can push directly to `main`, create/delete branches, manage
-  issues, and publish releases. No part of the repo is locked.
+- **Your access:** `koda41518` has been invited as a collaborator with **write (push)** access — after
+  you accept the GitHub invitation you can push directly to `main`, create/delete branches, manage
+  issues/PRs, and publish releases. GitHub personal repositories don't allow granting admin to an
+  outside collaborator; repo settings stay with Anwar. **Nothing about contributing is restricted**:
+  no branch protection, no reviews, no CI gates.
 - **`main` is unprotected.** No required reviews, no required status checks, no force-push
   restriction, no linear-history rule. Push directly to `main` for normal work. If you prefer a
   feature branch or a PR for a bigger change, that's welcome but entirely your call — nobody will
@@ -86,7 +88,7 @@ git push origin main                 # direct push is allowed
 
 ## Releases & versioning
 
-- You can publish GitHub Releases (admin access). Follow
+- You can publish GitHub Releases (write access). Follow
   [`BUILD_AND_RELEASE.md`](BUILD_AND_RELEASE.md) — for a Mac release, run
   `python3 tools/macos_package_native.py`; the website "Draft a new release" flow or `gh release
   create` both work.

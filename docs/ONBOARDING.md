@@ -31,9 +31,11 @@ pop-its that invert, butter that squishes under its paws, chocolate that cracks,
 checkpoints, collectible coins, cats and costumes, four walkable lounges and local co-op rooms.
 The product is feature-complete; your job is to help maintain it, fix issues and add improvements.
 
-The repository is **private**, owned by **Anwar Mounir** (`AnwarMOUNIR` on GitHub). You have been
-added as a collaborator with **full access (admin)**: you can push directly to `main` (no branch
-protection, no required reviews), create branches if you want, and publish releases. See
+The repository is **private**, owned by **Anwar Mounir** (`AnwarMOUNIR` on GitHub). You've been
+sent a collaborator invitation with **write (push) access**: after accepting it you can push
+directly to `main` (no branch protection, no required reviews), create branches if you want, and
+publish releases. (GitHub doesn't allow admin on an outside collaborator of a personal repo;
+repo settings stay with Anwar — nothing about contributing is restricted.) See
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 | Item | Value |

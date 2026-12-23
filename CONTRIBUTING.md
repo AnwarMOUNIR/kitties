@@ -1,9 +1,9 @@
 # Contributing
 
 Short version: **`main` is unprotected and you can push directly to it** — no required reviews or
-CI gates. You have full collaborator (admin) access on the private repo
-[`AnwarMOUNIR/kitties`](https://github.com/AnwarMOUNIR/kitties) once you accept the GitHub invite
-sent to **`koda41518`**.
+CI gates. You've been invited as a **write (push) collaborator** on the private repo
+[`AnwarMOUNIR/kitties`](https://github.com/AnwarMOUNIR/kitties) — accept the GitHub invite sent to
+**`koda41518`** and you can push to `main`, manage issues/PRs and publish releases.
 
 - New here? Read **[`docs/ONBOARDING.md`](docs/ONBOARDING.md)** (macOS-first setup) and
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).

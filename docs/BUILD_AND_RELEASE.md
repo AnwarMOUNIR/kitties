@@ -188,7 +188,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\clean_install.ps1
 ## 5. Publishing a release (GitHub Releases)
 
 You can publish from the GitHub website (no CLI needed) or with `gh` if installed (`brew install gh`
-on macOS, then `gh auth login`). You have admin access to `AnwarMOUNIR/kitties`; **do not use
+on macOS, then `gh auth login`). Write collaborators can publish releases on `AnwarMOUNIR/kitties`; **do not use
 GitHub Releases to attach secrets or internal archives** — only the public build artifacts.
 
 **What goes into a release** (v1.0.0 example — files are produced in `dist/` on the build host):

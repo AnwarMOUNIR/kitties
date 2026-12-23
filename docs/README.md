@@ -10,7 +10,7 @@ is reference you can read in any order or search.
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Find the file for a change (camera, route, prop, cat, UI text, save, audio…), run/debug, conventions, asset generators. |
 | [TESTING.md](TESTING.md) | Know what each headless suite covers, how to run it, QA/capture hooks, adding tests, what tests don't prove. |
 | [BUILD_AND_RELEASE.md](BUILD_AND_RELEASE.md) | Build on a Mac (native sign/DMG/pkg/zip), export Windows/Linux, Windows installer pipeline, Gatekeeper/notarization, publish a GitHub Release, version bump checklist, caveats. |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Access and workflow: `koda41518` admin, how direct pushes to `main` work, expectations, releases, communication. |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Access and workflow: `koda41518` write access + unprotected `main`, how direct pushes work, expectations, releases, communication. |
 | [REPO_MAP.md](REPO_MAP.md) | See every folder/file, tracked vs local-only, tests/tools/docs index. |
 | [ASSET_PROVENANCE.md](ASSET_PROVENANCE.md) | Know where code/art/audio/cat came from, the owner-approved cat-body exception, licenses and rules. |
 | [DESIGN.md](DESIGN.md) | Touch UI/visual work: house design tokens, components, accessibility rules. |
