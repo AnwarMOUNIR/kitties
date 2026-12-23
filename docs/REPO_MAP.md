@@ -16,6 +16,7 @@ kitties/
 ├─ THIRD_PARTY_NOTICES.txt  Engine/font/tool licenses (ships with game)
 ├─ CONTRIBUTING.md          Short pointer to docs/CONTRIBUTING.md (or see docs)
 ├─ .gitignore/.gitattributes/.editorconfig
+├─ .github/ISSUE_TEMPLATE/   Bug-report / idea templates + link to onboarding issue #1
 ├─ docs/                    Onboarding, architecture, development, testing, release, design, provenance
 ├─ core/                    Autoloads & boot: app, game, save, settings, audio, input, loc
 ├─ game/                    Gameplay & 3D code (tower, rooms, props, cats, player, lounges, stage, coop, steam)

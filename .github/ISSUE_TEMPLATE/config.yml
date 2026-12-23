@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Onboarding & first Mac test (koda41518)
+    url: https://github.com/AnwarMOUNIR/kitties/issues/1
+    about: Start here — setup checklist, first real-Mac runtime report, questions while onboarding.
+  - name: Read the developer docs first
+    url: https://github.com/AnwarMOUNIR/kitties/blob/main/docs/ONBOARDING.md
+    about: macOS-first setup, architecture, development recipes, testing, release guide and repo map.

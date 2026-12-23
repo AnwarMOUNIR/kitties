@@ -6,7 +6,8 @@ CI gates. You've been invited as a **write (push) collaborator** on the private 
 **`koda41518`** and you can push to `main`, manage issues/PRs and publish releases.
 
 - New here? Read **[`docs/ONBOARDING.md`](docs/ONBOARDING.md)** (macOS-first setup) and
-  [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+  [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Then say hi and post your first Mac test results
+  on the onboarding issue: **https://github.com/AnwarMOUNIR/kitties/issues/1**.
 - Full workflow, expectations, release rules and communication: **[`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)**.
 - Before pushing: `python3 tools/dev.py test` (`--full` if you touched world/props/lounges/cats;
   `build` + run the export if you touched export settings).
