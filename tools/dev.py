@@ -376,11 +376,17 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 def cmd_import(args: argparse.Namespace) -> int:
     godot = find_godot(args.godot, headless=True)
     print(f"Importing assets with Godot {engine_version(godot)} (first run can take 1-2 min)...")
-    code = run_stream([str(godot), "--headless", "--path", str(ROOT), "--import"])
-    if code != 0:
-        print(f"Import exited {code}. If this is the first run, re-run once; otherwise check the output above.")
-    else:
-        print("Import OK - .godot/ is populated (git-ignored).")
+    for attempt in (1, 2):
+        code = run_stream([str(godot), "--headless", "--path", str(ROOT), "--import"])
+        if code == 0:
+            print("Import OK - .godot/ is populated (git-ignored).")
+            return 0
+        if attempt == 1:
+            # Godot 4.7.2 on a brand-new cache can crash part-way through the first import
+            # on some machines (observed on Windows with a fresh clone). The cache is then
+            # populated enough that a second pass completes cleanly, so retry once.
+            print(f"Import exited {code} on the first pass (fresh cache). Retrying once - this is a known Godot first-import quirk...")
+    print(f"Import failed with exit {code}. Check the output above; you can also delete .godot/ and retry, or open the project in the editor once.")
     return code
 
 

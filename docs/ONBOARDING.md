@@ -155,8 +155,10 @@ python3 tools/dev.py editor
 
 **First-run expectations**
 
-- `import` is quiet for a while, then finishes; the generated `.godot/` cache is git-ignored. If it
-  errors the first time, run it once more — Godot occasionally needs two passes on a fresh cache.
+- `import` is quiet for a while, then finishes; the generated `.godot/` cache is git-ignored.
+  `dev.py import` retries once automatically: Godot 4.7.2 can crash part-way through the very first
+  import on a brand-new cache (seen on Windows with a fresh clone) and then succeed on the second
+  pass. If it still fails, see `docs/DEVELOPMENT.md §5` / the snags table below.
 - `run` opens a 1600×900 window at Home. Click **Climb the Tower** (or Continue if a save exists).
   On macOS the first launch of Godot itself may ask to accept its downloaded-app prompt; that's
   normal for the editor, not our game.
