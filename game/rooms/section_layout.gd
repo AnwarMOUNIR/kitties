@@ -132,9 +132,10 @@ static func build(section: Dictionary) -> Dictionary:
 		sidx = posmod(sidx, Catalog.total_sections())
 	var plan: Dictionary = RING_PLANS.get(sidx, RING_PLANS[0])
 	var P := float(plan["ps"])
-	var X := float(plan["X"])
-	var zF := float(plan["zF"])
-	var zB := float(plan["zB"])
+	# Perimeter wall ledges were removed, so push the platform ring ~0.42 m closer to the walls.
+	var X := minf(4.32, float(plan["X"]) + 0.42)
+	var zF := minf(5.15, float(plan["zF"]) + 0.42)
+	var zB := maxf(-5.75, float(plan["zB"]) - 0.42)
 	var zS := float(plan.get("zS", zF))   # start/boundary pad z (moved inward so the opening camera is unclamped)
 	var alloc: Array = plan["alloc"]
 	var a := int(alloc[0]); var b := int(alloc[1]); var c := int(alloc[2]); var df := int(alloc[3])

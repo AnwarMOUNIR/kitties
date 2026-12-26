@@ -6,6 +6,7 @@ extends Control
 var app: Node
 var stage: MenuStage
 var tab := "costumes"
+var _tabs_box: HBoxContainer
 var preview_cat := "tigrou"
 var try_on: Dictionary = {}
 var selected_set := "chicken-cozy"
@@ -80,17 +81,10 @@ func _build() -> void:
 	left.add_child(lm)
 	var lv := UIKit.vbox(10)
 	lm.add_child(lv)
-	# tabs
-	var tabs := UIKit.hbox(6)
-	for t in [["costumes", "hanger", "wardrobe.tab.costumes"], ["trails", "sparkle", "wardrobe.tab.trails"], ["cats", "cat", "wardrobe.tab.cats"]]:
-		var on: bool = tab == str(t[0])
-		var b := UIKit.button(Loc.t(t[2]), {"kind": "primary" if on else "secondary", "icon": t[1], "size": "md", "on_press": func():
-			tab = t[0]
-			_status_msg = ""
-			_refresh_all()})
-		b.name = "Tab_" + t[0]
-		tabs.add_child(b)
-	lv.add_child(tabs)
+	# tabs (rebuilt on tab change so the active tab is always highlighted!)
+	_tabs_box = UIKit.hbox(6)
+	lv.add_child(_tabs_box)
+	_rebuild_tabs()
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -147,7 +141,22 @@ func _build() -> void:
 	hh.add_child(UIKit.button(Loc.t("catselect.front"), {"kind": "ghost", "icon": "eye", "size": "sm", "on_press": func(): stage.set_yaw(0.0)}))
 	hh.add_child(UIKit.button(Loc.t("catselect.rear"), {"kind": "ghost", "icon": "paw", "size": "sm", "on_press": func(): stage.set_yaw(PI)}))
 
+func _rebuild_tabs() -> void:
+	if _tabs_box == null:
+		return
+	for ch in _tabs_box.get_children():
+		ch.queue_free()
+	for t in [["costumes", "hanger", "wardrobe.tab.costumes"], ["trails", "sparkle", "wardrobe.tab.trails"], ["cats", "cat", "wardrobe.tab.cats"]]:
+		var on: bool = tab == str(t[0])
+		var b := UIKit.button(Loc.t(t[2]), {"kind": "primary" if on else "secondary", "icon": t[1], "size": "md", "on_press": func():
+			tab = t[0]
+			_status_msg = ""
+			_refresh_all()})
+		b.name = "Tab_" + t[0]
+		_tabs_box.add_child(b)
+
 func _refresh_all() -> void:
+	_rebuild_tabs()
 	coins_label.text = str(int(Save.data.get("coins", 0)))
 	_refresh_stage()
 	_refresh_list()
@@ -377,11 +386,17 @@ func _build_set_detail() -> void:
 			tr.add_child(UIKit.chip(Loc.t("wardrobe.previewing"), {"icon": "eye", "bg": UIKit.ROSE_SOFT, "fg": Color("#9B2F4C"), "size": 11}))
 		v.add_child(tr)
 		var row := UIKit.hbox(6)
-		row.add_child(UIKit.button(Loc.t("common.try_on"), {"kind": "secondary", "icon": "eye", "size": "sm", "on_press": func(): _try_piece(str(pid))}))
+		var saved_eq := str(Save.data.get("equipped", {}).get(slot, "")) == str(pid)
+		var tried_on := str(try_on.get(slot, "")) == str(pid) and not saved_eq
+		if tried_on:
+			row.add_child(UIKit.button(Loc.t("common.unequip"), {"kind": "ghost", "icon": "close", "size": "sm", "on_press": func(): _untry_slot(slot)}))
+		elif not saved_eq:
+			row.add_child(UIKit.button(Loc.t("common.try_on"), {"kind": "secondary", "icon": "eye", "size": "sm", "on_press": func(): _try_piece(str(pid))}))
 		if owned:
-			row.add_child(UIKit.button(Loc.t("common.equip"), {"kind": "primary", "icon": "check", "size": "sm", "on_press": func(): _equip_piece(str(pid))}))
-			if str(Save.data.get("equipped", {}).get(slot, "")) == str(pid):
+			if saved_eq:
 				row.add_child(UIKit.button(Loc.t("common.unequip"), {"kind": "ghost", "icon": "close", "size": "sm", "on_press": func(): _unequip_slot(slot)}))
+			else:
+				row.add_child(UIKit.button(Loc.t("common.equip"), {"kind": "primary", "icon": "check", "size": "sm", "on_press": func(): _equip_piece(str(pid))}))
 		else:
 			var price := int(p["price"])
 			var enough := int(Save.data.get("coins", 0)) >= price
@@ -478,6 +493,13 @@ func _try_piece(pid: String) -> void:
 	if p.is_empty():
 		return
 	try_on[str(p["slot"])] = pid
+	_status_msg = ""
+	_refresh_stage()
+	_refresh_detail()
+	AudioDir.play_ui("toggle")
+
+func _untry_slot(slot: String) -> void:
+	try_on[slot] = str(Save.data.get("equipped", {}).get(slot, ""))
 	_status_msg = ""
 	_refresh_stage()
 	_refresh_detail()

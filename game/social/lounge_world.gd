@@ -598,10 +598,7 @@ func _decor_piano() -> void:
 	_seat(Vector3(-2.75, 0.0, 3.2), 0.88, 0.54, velvet)
 	_seat(Vector3(-0.75, 0.0, 3.75), 0.82, 0.52, Color("#9B4B68"))
 	_seat(Vector3(1.15, 0.0, 4.0), 0.74, 0.5, Color("#6A3A7A"))
-	# framed record sleeves on the left wall
-	for k in 3:
-		MeshKit.soft_box(self, Vector3(-4.05, 2.2 + 0.02 * float(k), -3.4 + 1.25 * float(k)), Vector3(0.12, 1.0, 1.0), _m([Color("#E8BC62"), Color("#C25A7A"), Color("#7FC2B0")][k], {"roughness": 0.5}), 0.3, Vector3.ZERO, 16, 8, false)
-		MeshKit.cylinder(self, Vector3(-3.97, 2.2, -3.4 + 1.25 * float(k)), 0.34, 0.05, _m(Color("#2C2230"), {"roughness": 0.4}), Vector3(0, 0, PI * 0.5), 0.34, 24, false)
+	# 3 wall record squares removed per playtest.
 
 # --- reusable solid furniture ------------------------------------------------
 

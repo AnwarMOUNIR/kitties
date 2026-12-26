@@ -272,7 +272,7 @@ func show_pause() -> void:
 	row2.add_child(UIKit.button(Loc.t("pause.restart"), {"kind": "secondary", "icon": "back", "size": "md", "on_press": func(): restart_requested.emit(), "full_width": true}))
 	_pause_mute_btn = UIKit.button(Loc.t("pause.mute"), {"kind": "secondary", "icon": "sound" if not bool(Settings.get_value("mute", false)) else "close", "size": "md", "on_press": func(): _toggle_mute(), "full_width": true})
 	row2.add_child(_pause_mute_btn)
-	row2.add_child(UIKit.button(Loc.t("pause.home"), {"kind": "ghost", "icon": "home", "size": "md", "on_press": func(): exit_home_requested.emit(), "full_width": true}))
+	row2.add_child(UIKit.button(Loc.t("pause.home"), {"kind": "secondary", "icon": "home", "size": "md", "on_press": func(): exit_home_requested.emit(), "full_width": true}))
 	root.add_child(row2)
 	root.add_child(UIKit.label(Loc.t("pause.exit_confirm"), {"size": 13, "color": Color("#A99BB9")}))
 	_open_modal("pause", panel)

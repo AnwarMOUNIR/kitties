@@ -11,7 +11,7 @@ config/icon="res://assets/icons/icon.svg"
 boot_splash/show_image=false
 boot_splash/bg_color=Color(0.98, 0.93, 0.86, 1)
 config/quit_on_go_back=false
-config/version="1.0.0"
+config/version="0.1.0"
 
 [autoload]
 
@@ -22,6 +22,7 @@ Settings="*res://core/settings.gd"
 Save="*res://core/save_store.gd"
 AudioDir="*res://core/audio.gd"
 Game="*res://core/game.gd"
+AutoUpdater="*res://core/auto_updater.gd"
 
 [display]
 

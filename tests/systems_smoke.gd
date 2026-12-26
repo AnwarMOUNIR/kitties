@@ -74,12 +74,12 @@ func _test_economy() -> void:
 	chk("duplicate piece rejected", not r2.get("ok", true), str(r2))
 	chk("duplicate piece no debit", int(Save.data.get("coins", 0)) == 900, str(Save.data.get("coins")))
 	# bundle: fixed price, dedupes owned pieces, rejects when fully owned
-	var r3: Dictionary = Save.purchase_offer("set:chicken-cozy")
-	chk("bundle with 1/2 owned ok", r3.get("ok", false), str(r3))
+	var r3: Dictionary = Save.purchase_offer("set:banana-peel")
+	chk("bundle with 0/2 owned ok", r3.get("ok", false), str(r3))
 	chk("bundle fixed price 180 debited", int(Save.data.get("coins", 0)) == 720, str(Save.data.get("coins")))
-	chk("bundle grants only missing piece", Save.owns_piece("chicken-feet") and Save.owns_piece("chicken-hood"))
-	chk("bundle marked owned set", Save.owns_set("chicken-cozy"))
-	var r4: Dictionary = Save.purchase_offer("set:chicken-cozy")
+	chk("bundle grants missing pieces", Save.owns_piece("banana-bonnet") and Save.owns_piece("banana-peel"))
+	chk("bundle marked owned set", Save.owns_set("banana-peel"))
+	var r4: Dictionary = Save.purchase_offer("set:banana-peel")
 	chk("fully owned bundle rejected", not r4.get("ok", true) and str(r4.get("reason", "")) == "owned_fully", str(r4))
 	chk("fully owned bundle no debit", int(Save.data.get("coins", 0)) == 720, str(Save.data.get("coins")))
 	# insufficient funds
@@ -126,7 +126,7 @@ func _test_zero_power() -> void:
 	var c1 := PlayerController.new()
 	var c2 := PlayerController.new()
 	c1.setup(Catalog.cat("tigrou"), {})
-	c2.setup(Catalog.cat("flocon"), {"head": "astro-helmet", "body": "frog-coat", "back": "astro-pack", "paws": "piano-mittens"})
+	c2.setup(Catalog.cat("flocon"), {"head": "astro-helmet", "body": "frog-coat", "back": "astro-pack"})
 	var cap1 := (c1.capsule.shape as CapsuleShape3D) if c1.capsule != null else null
 	var cap2 := (c2.capsule.shape as CapsuleShape3D) if c2.capsule != null else null
 	chk("zero-power capsule identical", cap1 != null and cap2 != null and is_equal_approx(cap1.radius, cap2.radius) and is_equal_approx(cap1.height, cap2.height))

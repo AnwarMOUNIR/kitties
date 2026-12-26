@@ -3,7 +3,7 @@ extends Node
 ## authored sections, lounges, costumes, treats, trails, audio ids and UI copy data.
 ## Runtime code reads this; evidence generation reads this too.
 
-const VERSION := "1.0.0"
+const VERSION := "0.1.0"
 const SAVE_SCHEMA := 1
 const CAT_HEIGHT := 0.82
 const THEME_ORDER := ["toy-cupboard", "butter-bakery", "piano-loft", "kiwi-boba", "honey-keyboard", "candy-factory", "midnight-kitchen", "larrys-boiler"]
@@ -800,7 +800,7 @@ func _build_lounges() -> void:
 
 func _build_cosmetics() -> void:
 	COSTUME_SETS = [
-		{"id": "chicken-cozy", "name": "Chicken Cozy", "name_fr": "Poussin Câlin", "price": 180, "accent": "#FFD45C", "pieces": ["chicken-hood", "chicken-feet"]},
+		{"id": "chicken-cozy", "name": "Chicken Cozy", "name_fr": "Poussin Câlin", "price": 180, "accent": "#FFD45C", "pieces": ["chicken-hood", "chicken-wings"]},
 		{"id": "banana-peel", "name": "Banana Bonnet", "name_fr": "Bonnet Banane", "price": 180, "accent": "#FFE066", "pieces": ["banana-bonnet", "banana-peel"]},
 		{"id": "shark-snack", "name": "Shark Snack", "name_fr": "Requin Gourmand", "price": 200, "accent": "#7EA8CE", "pieces": ["shark-hood", "shark-fin"]},
 		{"id": "strawberry-sweet", "name": "Strawberry Sweet", "name_fr": "Fraise Sucrée", "price": 200, "accent": "#F2606E", "pieces": ["berry-cap", "berry-cape"]},
@@ -809,13 +809,13 @@ func _build_cosmetics() -> void:
 		{"id": "coin-merchant", "name": "Coin Merchant", "name_fr": "Marchand de Pièces", "price": 240, "accent": "#C18B4A", "pieces": ["merchant-hat", "merchant-pack"]},
 		{"id": "cardboard-box", "name": "Cardboard Box", "name_fr": "Boîte en Carton", "price": 150, "accent": "#D8AE78", "pieces": ["box-hat", "box-shell"]},
 		{"id": "toast-frame", "name": "Toast Frame", "name_fr": "Cadre Pain Grillé", "price": 170, "accent": "#F2C77A", "pieces": ["toast-crown", "toast-pack"]},
-		{"id": "piano-player", "name": "Piano Player", "name_fr": "Pianiste", "price": 210, "accent": "#3E5AA8", "pieces": ["piano-bow", "piano-mittens"]},
+		{"id": "piano-player", "name": "Piano Player", "name_fr": "Pianiste", "price": 200, "accent": "#3E5AA8", "pieces": ["piano-bow", "piano-bowtie"]},
 		{"id": "boba-shop", "name": "Boba Shop", "name_fr": "Boutique Boba", "price": 220, "accent": "#B48ADF", "pieces": ["boba-cap", "boba-sparkle-eyes", "boba-cup-pack"]},
 		{"id": "astronaut", "name": "Astronaut", "name_fr": "Astronaute", "price": 300, "accent": "#9FC6F2", "pieces": ["astro-helmet", "astro-visor", "astro-pack"]},
 	]
 	var piece_defs := [
 		{"id": "chicken-hood", "name": "Chicken Hood", "name_fr": "Capuche Poussin", "set": "chicken-cozy", "slot": "head", "price": 100},
-		{"id": "chicken-feet", "name": "Chicken Booties", "name_fr": "Bottines Poussin", "set": "chicken-cozy", "slot": "paws", "price": 90},
+		{"id": "chicken-wings", "name": "Chicken Wings", "name_fr": "Ailes de Poussin", "set": "chicken-cozy", "slot": "back", "price": 90},
 		{"id": "banana-bonnet", "name": "Banana Bonnet", "name_fr": "Bonnet Banane", "set": "banana-peel", "slot": "head", "price": 100},
 		{"id": "banana-peel", "name": "Banana Peel Cape", "name_fr": "Cape Pelure", "set": "banana-peel", "slot": "back", "price": 90},
 		{"id": "shark-hood", "name": "Shark Hood", "name_fr": "Capuche Requin", "set": "shark-snack", "slot": "head", "price": 110},
@@ -833,7 +833,7 @@ func _build_cosmetics() -> void:
 		{"id": "toast-crown", "name": "Toast Crown", "name_fr": "Couronne Pain Grillé", "set": "toast-frame", "slot": "head", "price": 90},
 		{"id": "toast-pack", "name": "Toast Pack", "name_fr": "Sac Pain Grillé", "set": "toast-frame", "slot": "back", "price": 90},
 		{"id": "piano-bow", "name": "Piano Top Hat", "name_fr": "Haut-de-forme Piano", "set": "piano-player", "slot": "head", "price": 110},
-		{"id": "piano-mittens", "name": "Key Mittens", "name_fr": "Moufles Touches", "set": "piano-player", "slot": "paws", "price": 110},
+		{"id": "piano-bowtie", "name": "Keynote Bow Tie", "name_fr": "Nœud Papillon Piano", "set": "piano-player", "slot": "body", "price": 100},
 		{"id": "boba-cap", "name": "Boba Cup Cap", "name_fr": "Casquette Boba", "set": "boba-shop", "slot": "head", "price": 120},
 		{"id": "boba-sparkle-eyes", "name": "Pearl Glasses", "name_fr": "Lunettes Perles", "set": "boba-shop", "slot": "eyes", "price": 100},
 		{"id": "boba-cup-pack", "name": "Boba Cup Pack", "name_fr": "Sac Tasse Boba", "set": "boba-shop", "slot": "back", "price": 110},

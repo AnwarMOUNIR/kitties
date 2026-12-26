@@ -85,7 +85,7 @@ func _build() -> void:
 	root.add_child(stats)
 	root.add_child(UIKit.spacer(0, 18))
 
-	# primary action: Play or Continue
+	# primary action: single Start Climb -> Continue Climb button (no restart from beginning)
 	var has_continue := Save.has_continue() and bool(Save.data.get("checkpoint", {}).get("valid", false))
 	if has_continue:
 		var cp: Dictionary = Save.continue_target()
@@ -99,8 +99,6 @@ func _build() -> void:
 		detail.add_child(UIKit.icon("paw", 15, UIKit.MINT))
 		detail.add_child(UIKit.label(Loc.t("home.continue_detail", {"theme": theme_nm, "section": sec_nm}), {"size": 13, "weight": 600, "color": UIKit.INK_SOFT}))
 		root.add_child(detail)
-		root.add_child(UIKit.spacer(0, 10))
-		root.add_child(UIKit.button(Loc.t("home.play"), {"kind": "secondary", "icon": "sparkle", "size": "lg", "full_width": true, "on_press": func(): app.start_run("chase")}))
 	else:
 		root.add_child(UIKit.button(Loc.t("home.play"), {"kind": "primary", "icon": "play", "size": "xl", "full_width": true, "on_press": func(): app.start_run("chase")}))
 		root.add_child(UIKit.spacer(0, 5))
@@ -127,7 +125,6 @@ func _build() -> void:
 		["home.roster", "cat", func(): app.show_screen("cat-select")],
 		["home.wardrobe", "hanger", func(): app.show_screen("wardrobe")],
 		["home.lounges", "heart", func(): app.show_screen("lounges")],
-		["home.rooms", "controller", func(): app.show_screen("rooms")],
 		["home.settings", "settings", func(): app.show_screen("settings")],
 		["home.credits", "star", func(): app.show_screen("credits")],
 	]

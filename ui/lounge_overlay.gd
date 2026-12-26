@@ -423,7 +423,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_M:
 			_do_action("mirror")
 		KEY_G, KEY_J:
-			_do_action("music")
+			if world != null and world.prompt_kind == "music":
+				_do_action("music")
+			else:
+				acted = false
 		_:
 			acted = false
 	if acted:

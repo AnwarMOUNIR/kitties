@@ -120,7 +120,9 @@ static func _build_piece(rig: CatRig, piece: Dictionary, slot_node: Node3D, cach
 		"berry-cape": _berry_cape(c)
 		"frog-coat": _frog_coat(c)
 		"box-shell": _box_shell(c)
+		"piano-bowtie": _piano_bowtie(c)
 		# --- back ---
+		"chicken-wings": _chicken_wings(c)
 		"banana-peel": _banana_peel(c)
 		"shark-fin": _shark_fin(c)
 		"merchant-pack": _merchant_pack(c)
@@ -716,19 +718,19 @@ static func _office_tie(c: Dictionary) -> void:
 	var m_gold := _m(cache, _col("#E8B85A"), "gold")
 	# crisp white collar points under the chin
 	for s in [-1.0, 1.0]:
-		_box(root, Vector3(0.058 * s, 0.300, -0.198), Vector3(0.115, 0.040, 0.030), m_white, 0.42, Vector3(-0.32, 0.0, 0.55 * s), 16, 8)
+		_box(root, Vector3(0.058 * s, 0.300, -0.180), Vector3(0.115, 0.040, 0.030), m_white, 0.42, Vector3(0.14, 0.0, 0.55 * s), 16, 8)
 	# red knot
-	_box(root, Vector3(0.0, 0.270, -0.213), Vector3(0.068, 0.056, 0.044), m_red, 0.55, Vector3(-0.15, 0.0, 0.0), 16, 8)
-	# tie blade: flat polygon extruded, tilted to follow the chest
+	_box(root, Vector3(0.0, 0.270, -0.194), Vector3(0.068, 0.056, 0.044), m_red, 0.55, Vector3(0.12, 0.0, 0.0), 16, 8)
+	# tie blade: flat polygon extruded, tilted to follow the chest slope cleanly
 	var blade := PackedVector2Array([
 		Vector2(-0.032, 0.056), Vector2(0.032, 0.056), Vector2(0.050, -0.070),
 		Vector2(0.0, -0.126), Vector2(-0.050, -0.070),
 	])
-	MeshKit.extrude(root, Vector3(0.0, 0.205, -0.204), blade, 0.032, m_red, Vector3(-PI * 0.5 - 0.14, 0.0, 0.0))
+	MeshKit.extrude(root, Vector3(0.0, 0.205, -0.205), blade, 0.032, m_red, Vector3(-PI * 0.5 + 0.14, 0.0, 0.0))
 	# darker tip accent + cream stripe + gold clip
-	_box(root, Vector3(0.0, 0.112, -0.205), Vector3(0.070, 0.030, 0.030), m_red_d, 0.5, Vector3(-0.14, 0.0, 0.0), 14, 6, false)
-	_box(root, Vector3(0.0, 0.168, -0.219), Vector3(0.070, 0.016, 0.010), m_white, 0.5, Vector3(0.0, 0.0, 0.14), 12, 5, false)
-	_box(root, Vector3(0.032, 0.238, -0.231), Vector3(0.040, 0.014, 0.018), m_gold, 0.5, Vector3(0.0, 0.0, 0.20), 12, 5, false)
+	_box(root, Vector3(0.0, 0.114, -0.218), Vector3(0.070, 0.030, 0.030), m_red_d, 0.5, Vector3(0.14, 0.0, 0.0), 14, 6, false)
+	_box(root, Vector3(0.0, 0.168, -0.220), Vector3(0.070, 0.016, 0.010), m_white, 0.5, Vector3(0.14, 0.0, 0.14), 12, 5, false)
+	_box(root, Vector3(0.032, 0.238, -0.212), Vector3(0.040, 0.014, 0.018), m_gold, 0.5, Vector3(0.14, 0.0, 0.20), 12, 5, false)
 
 static func _berry_cape(c: Dictionary) -> void:
 	var root: Node3D = c["root"]
@@ -811,12 +813,8 @@ static func _box_shell(c: Dictionary) -> void:
 	_box(root, Vector3(0.0, 0.438, 0.288), Vector3(0.540 * hs, 0.024, 0.125), m_cb_l, 0.22, Vector3(0.55, 0.0, 0.0), 16, 8)
 	for s in [-1.0, 1.0]:
 		_box(root, Vector3(0.318 * hs * s, 0.438, 0.170), Vector3(0.115, 0.024, 0.210), m_cb_l, 0.22, Vector3(0.0, 0.0, -0.55 * s), 16, 8)
-	# front waist band (below the belly, clear of the arm swing)
-	_box(root, Vector3(0.0, 0.075, -0.196), Vector3(0.465 * hs, 0.112, 0.030), m_cb, 0.30, Vector3(0.06, 0.0, 0.0), 18, 8)
-	# shoulder straps visible from the front, and over-shoulder straps
-	for s in [-1.0, 1.0]:
-		_box(root, Vector3(0.108 * s, 0.258, -0.196), Vector3(0.050, 0.180, 0.026), m_strap, 0.5, Vector3(-0.10, 0.0, 0.0), 14, 6)
-		_box(root, Vector3(0.115 * s, 0.402, 0.080), Vector3(0.050, 0.035, 0.240), m_strap, 0.5, Vector3(0.24, 0.0, 0.0), 14, 6)
+	# front waist band & front PAW POST strip removed for clean belly fit
+	# straps removed for clean fit on the kitten body
 	# tape down the back + over the top
 	_box(root, Vector3(0.0, 0.215, 0.256), Vector3(0.086, 0.400, 0.008), m_tape, 0.25, Vector3.ZERO, 12, 5, false)
 	# rear label + barcode + stamp (read from the chase camera)
@@ -826,9 +824,7 @@ static func _box_shell(c: Dictionary) -> void:
 	for i in 4:
 		_box(root, Vector3(-0.125 + i * 0.022, 0.120, 0.264), Vector3(0.010 if i % 2 == 0 else 0.006, 0.060, 0.008), m_ink, 0.25, Vector3.ZERO, 8, 4, false)
 	MeshKit.label(root, "THIS WAY UP", Vector3(0.085, 0.122, 0.272), 0.030, _col("#5B3E24"), Vector3.ZERO, 0, _col("#D8AE78"), false, true)
-	# small front shipping strip on the waist band
-	_box(root, Vector3(0.0, 0.075, -0.214), Vector3(0.200, 0.062, 0.012), m_cream, 0.4, Vector3.ZERO, 14, 6, false)
-	MeshKit.label(root, "PAW POST", Vector3(0.0, 0.076, -0.222), 0.042, _col("#5B3E24"), Vector3(0.0, PI, 0.0), 0, _col("#FFF3DC"), true, true)
+	# front shipping strip removed
 	# corner bolts for a constructed cardboard read
 	for s in [-1.0, 1.0]:
 		_ell(root, Vector3(0.270 * hs * s, 0.405, 0.255), Vector3(0.016, 0.016, 0.010), m_red, Vector3.ZERO, false, 10)
@@ -912,10 +908,8 @@ static func _merchant_pack(c: Dictionary) -> void:
 	MeshKit.cylinder(root, Vector3(0.190, 0.305, 0.325), 0.040, 0.018, m_gold, Vector3(PI * 0.5 - 0.35, 0.0, 0.25), -1.0, 20)
 	MeshKit.cylinder(root, Vector3(0.155, 0.310, 0.305), 0.036, 0.018, m_gold, Vector3(PI * 0.5 + 0.20, 0.0, -0.20), -1.0, 20)
 	_ell(root, Vector3(0.205, 0.345, 0.318), Vector3(0.030, 0.030, 0.012), m_gold, Vector3(0.8, 0.2, 0.3), true, 16)
-	# straps: front chest + over the shoulders + gold studs
+	# straps removed; keep gold studs on pack
 	for s in [-1.0, 1.0]:
-		_box(root, Vector3(0.108 * s, 0.262, -0.196), Vector3(0.052, 0.185, 0.028), m_dark, 0.5, Vector3(-0.10, 0.0, 0.0), 14, 6)
-		_box(root, Vector3(0.115 * s, 0.402, 0.075), Vector3(0.052, 0.036, 0.240), m_dark, 0.5, Vector3(0.22, 0.0, 0.0), 14, 6)
 		_ell(root, Vector3(0.110 * s, 0.360, 0.355), Vector3(0.014, 0.014, 0.010), m_gold, Vector3.ZERO, true, 10)
 
 static func _toast_pack(c: Dictionary) -> void:
@@ -944,10 +938,7 @@ static func _toast_pack(c: Dictionary) -> void:
 	# little "TOAST" deli label
 	_box(root, Vector3(0.0, 0.185, 0.343), Vector3(0.165, 0.058, 0.012), m_cream, 0.4, Vector3.ZERO, 12, 5, false)
 	MeshKit.label(root, "TOAST", Vector3(0.0, 0.187, 0.352), 0.046, _col("#8A5A32"), Vector3.ZERO, 0, _col("#FFF3DC"), true, true)
-	# straps + golden crumbs
-	for s in [-1.0, 1.0]:
-		_box(root, Vector3(0.108 * s, 0.262, -0.196), Vector3(0.050, 0.185, 0.026), m_strap, 0.5, Vector3(-0.10, 0.0, 0.0), 14, 6)
-		_box(root, Vector3(0.115 * s, 0.402, 0.080), Vector3(0.050, 0.035, 0.240), m_strap, 0.5, Vector3(0.24, 0.0, 0.0), 14, 6)
+	# golden crumbs (straps removed)
 	_ell(root, Vector3(-0.190, 0.205, 0.300), Vector3(0.018, 0.014, 0.014), m_crust, Vector3.ZERO, false, 10)
 	_ell(root, Vector3(0.196, 0.155, 0.296), Vector3(0.014, 0.012, 0.012), m_crust, Vector3.ZERO, false, 10)
 
@@ -983,10 +974,7 @@ static func _boba_cup_pack(c: Dictionary) -> void:
 	_ring_y(root, Vector3(0.0, 0.286, 0.285), 0.102, 0.114, m_lid)
 	_box(root, Vector3(0.0, 0.350, 0.392), Vector3(0.150, 0.076, 0.016), m_cream, 0.42, Vector3(-0.12, 0.0, 0.0), 14, 6, false)
 	MeshKit.label(root, "BOBA", Vector3(0.0, 0.351, 0.403), 0.054, _col("#4A335C"), Vector3.ZERO, 0, _col("#FFF3E2"), true, true)
-	# straps
-	for s in [-1.0, 1.0]:
-		_box(root, Vector3(0.108 * s, 0.262, -0.196), Vector3(0.050, 0.185, 0.026), m_strap, 0.5, Vector3(-0.10, 0.0, 0.0), 14, 6)
-		_box(root, Vector3(0.120 * s, 0.402, 0.080), Vector3(0.050, 0.035, 0.240), m_strap, 0.5, Vector3(0.24, 0.0, 0.0), 14, 6)
+	# straps removed
 
 static func _astro_pack(c: Dictionary) -> void:
 	var root: Node3D = c["root"]
@@ -1016,15 +1004,41 @@ static func _astro_pack(c: Dictionary) -> void:
 	# control lights
 	_ell(root, Vector3(-0.075, 0.196, 0.338), Vector3(0.014, 0.014, 0.008), m_mint, Vector3.ZERO, false, 10)
 	_ell(root, Vector3(-0.040, 0.196, 0.338), Vector3(0.014, 0.014, 0.008), m_orange, Vector3.ZERO, false, 10)
-	# straps
-	for s in [-1.0, 1.0]:
-		_box(root, Vector3(0.108 * s, 0.262, -0.196), Vector3(0.052, 0.185, 0.026), m_blue, 0.5, Vector3(-0.10, 0.0, 0.0), 14, 6)
-		_box(root, Vector3(0.115 * s, 0.402, 0.080), Vector3(0.052, 0.035, 0.240), m_blue, 0.5, Vector3(0.24, 0.0, 0.0), 14, 6)
+	# straps removed
 
 # ===========================================================================
 # PAW PIECES — built in each ArmPivot's local frame; paw at ~(0, -0.17, -0.03).
 # Both front paws are built by apply() (one "Piece_<id>" root per paw slot).
 # ===========================================================================
+
+static func _chicken_wings(c: Dictionary) -> void:
+	var root: Node3D = c["root"]
+	var cache: Dictionary = c["cache"]
+	var m_yel := _m(cache, _col("#FFD45C"), "cloth")
+	var m_cream := _m(cache, _col("#FFF3D0"), "cloth")
+	var m_gold := _m(cache, _col("#F2B23A"), "cloth")
+	# two fluffy chick wings perched cleanly on the back (no straps)
+	for s in [-1.0, 1.0]:
+		_ell(root, Vector3(0.145 * s, 0.255, 0.235), Vector3(0.135, 0.088, 0.048), m_yel, Vector3(0.12, -0.35 * s, -0.28 * s), true, 18)
+		_ell(root, Vector3(0.185 * s, 0.210, 0.245), Vector3(0.095, 0.060, 0.036), m_cream, Vector3(0.12, -0.38 * s, -0.38 * s), true, 16)
+		_ell(root, Vector3(0.110 * s, 0.285, 0.228), Vector3(0.070, 0.050, 0.036), m_gold, Vector3(0.10, -0.25 * s, -0.18 * s), true, 14)
+
+static func _piano_bowtie(c: Dictionary) -> void:
+	var root: Node3D = c["root"]
+	var cache: Dictionary = c["cache"]
+	var accent: Color = c["accent"]
+	var m_navy := _m(cache, accent, "gloss")
+	var m_cream := _m(cache, _col("#FFF8EC"), "cloth")
+	var m_black := _m(cache, _col("#1A1D2A"), "gloss")
+	var m_neon := _m(cache, _col("#4EE88A"), "gloss")
+	# crisp piano-key bow tie sitting cleanly under the chin/chest
+	for s in [-1.0, 1.0]:
+		_box(root, Vector3(0.082 * s, 0.268, -0.205), Vector3(0.115, 0.078, 0.030), m_navy, 0.45, Vector3(0.14, 0.16 * s, -0.10 * s), 16, 8)
+		_box(root, Vector3(0.082 * s, 0.268, -0.221), Vector3(0.082, 0.044, 0.010), m_cream, 0.35, Vector3(0.14, 0.16 * s, -0.10 * s), 12, 6, false)
+		_box(root, Vector3(0.082 * s, 0.278, -0.226), Vector3(0.022, 0.024, 0.010), m_black, 0.30, Vector3(0.14, 0.16 * s, -0.10 * s), 10, 5, false)
+	# center knot + neon accent pin
+	_box(root, Vector3(0.0, 0.268, -0.214), Vector3(0.052, 0.052, 0.038), m_navy, 0.55, Vector3(0.14, 0.0, 0.0), 14, 6)
+	_ell(root, Vector3(0.0, 0.268, -0.236), Vector3(0.014, 0.014, 0.010), m_neon, Vector3.ZERO, true, 12)
 
 static func _chicken_feet(c: Dictionary) -> void:
 	var root: Node3D = c["root"]

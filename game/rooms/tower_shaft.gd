@@ -254,7 +254,7 @@ func add_band(ordinal: int, section_idx: int, theme_id: String, height: float = 
 	band.set_meta("section_idx", section_idx)
 	add_child(band)
 	_walls(band, tm, height)
-	_ledge(band, tm)
+	# Perimeter pass-through wall ledges removed per playtest so platforms can use the space closer to the walls.
 	_wainscot(band, tm, height)
 	_frieze(band, tm, height)
 	_panels_and_motifs(band, tm, theme_id, ordinal, height, section_idx)

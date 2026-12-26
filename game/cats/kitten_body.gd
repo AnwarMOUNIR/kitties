@@ -25,33 +25,34 @@ extends Node3D
 ## Third pass: clean re-rig/export of the approved legacy kitten (same mesh/UV/skins,
 ## smooth gap-free skinning + new weighted Shin/Foot & Tail2/Tail3 joints + authored
 ## `scuba` action). The untouched legacy body remains the fallback/reference asset.
-const GLB_PATH := "res://assets/cats/kitten_clean.glb"
-const LEGACY_GLB_PATH := "res://assets/cats/kitten_body.glb"
+const GLB_PATH := "res://assets/cats/kitten_recolored.glb"
+const LEGACY_GLB_PATH := "res://assets/cats/kitten_recolored.glb"
 const SKIN_DIR := "res://assets/skins/"
 const SKIN_EXTS: Array[String] = [".png", ".jpg", ".webp"]
-const MODEL_HEIGHT := 0.70
+const MODEL_HEIGHT := 0.99
 const TARGET_HEIGHT := 0.82
-const SCALE := TARGET_HEIGHT / MODEL_HEIGHT  # 1.1714
+const SCALE := TARGET_HEIGHT / MODEL_HEIGHT  # 0.8283 uniform scale (zero thinner/thicker!)
 const SCUBA_DUR := 2.4
 
 const T_POS := 1
 const T_ROT := 2
 const T_SCL := 3
 
-## Legacy body landmarks (model space, rest pose) — calibrated in-context from the GLB mesh
-## weight regions + UV→3D bake (redo-state/cats2/uv_pos.png), NOT from procedural guesses.
-const HEAD_CENTRE := Vector3(0.0, 0.575, -0.09)
-const EYE_L := Vector3(-0.043, 0.573, -0.20)
-const EYE_R := Vector3(0.043, 0.573, -0.20)
-const HEAD_ANCHOR_SCALE := 0.72
-const EYE_FIT_SCALE := Vector3(0.50, 0.55, 0.55)
-const EYE_FIT_POS := Vector3(0.0072, -0.0259, -0.0221)
-const BODY_FIT_SCALE := Vector3(0.61, 0.68, 0.78)
-const BODY_FIT_POS := Vector3(0.0, 0.1948, -0.1008)
-const PAW_FIT_SCALE := Vector3(0.50, 0.68, 0.62)
-const PAW_FIT_POS := Vector3(0.173, 0.408, 0.035)
-const EYE_KEEPOUT_RX := 0.038
-const EYE_KEEPOUT_RY := 0.036
+## Landmarks calibrated to the untouched kitten_rigged.blend body (0.99 m tall, +Y up, +Z front in glTF)
+const HEAD_CENTRE := Vector3(0.0, 0.760, 0.000)
+const EYE_L := Vector3(0.082, 0.712, 0.185)
+const EYE_R := Vector3(-0.082, 0.712, 0.185)
+const HEAD_ANCHOR_SCALE := 0.96
+const EYE_FIT_SCALE := Vector3(0.72, 0.72, 0.72)
+const EYE_FIT_POS := Vector3(0.0, -0.095, -0.068)
+const BODY_FIT_SCALE := Vector3(1.04, 0.90, 1.06)
+const BODY_FIT_POS := Vector3(0.0, 0.255, 0.012)
+const BACK_FIT_SCALE := Vector3(0.84, 0.84, 0.78)
+const BACK_FIT_POS := Vector3(0.0, 0.210, 0.000)
+const PAW_FIT_SCALE := Vector3(1.12, 1.05, 1.12)
+const PAW_FIT_POS := Vector3(0.268, 0.452, -0.018)
+const EYE_KEEPOUT_RX := 0.042
+const EYE_KEEPOUT_RY := 0.040
 
 var cat_id := "tigrou"
 var model: Node3D
@@ -93,40 +94,22 @@ func setup(cat_def: Dictionary, build_extras: bool = true) -> bool:
 		return false
 	model.name = "LegacyKitten"
 	model.scale = Vector3(SCALE, SCALE, SCALE)
+	model.rotation.y = PI  # glTF +Z front -> Godot -Z front (pure rigid rotation, zero body edit!)
 	add_child(model)
 	skeleton = model.find_child("Skeleton3D", true, false) as Skeleton3D
-	mesh_instance = model.find_child("KittenBody", true, false) as MeshInstance3D
+	mesh_instance = model.find_child("Kitten", true, false) as MeshInstance3D
+	if mesh_instance == null:
+		mesh_instance = model.find_child("KittenBody", true, false) as MeshInstance3D
 	anim_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if skeleton == null or mesh_instance == null or anim_player == null:
 		return false
 	anim_player.active = false  # we sample clips manually from CatRig state
 	_apply_skin(cat_def)
 	_read_clips()
-	morph = CatParts.morph_for(cat_def)
-	_bone_morph = {}
-	# bone-local scale multipliers (compose with the sampled clip scale)
-	for bn in ["Root"]:
-		if _bones.has(bn):
-			_bone_morph[int(_bones[bn])] = Vector3.ONE * float(morph.get("root", 1.0))
-	if _bones.has("Spine"):
-		_bone_morph[int(_bones["Spine"])] = morph.get("spine", Vector3.ONE) as Vector3
-	if _bones.has("Head"):
-		_bone_morph[int(_bones["Head"])] = morph.get("head", Vector3.ONE) as Vector3
-	for bn in ["Fore1", "Fore-1"]:
-		if _bones.has(bn):
-			_bone_morph[int(_bones[bn])] = Vector3.ONE * float(morph.get("arm", 1.0))
-	for bn in ["Hind1", "Hind-1"]:
-		if _bones.has(bn):
-			_bone_morph[int(_bones[bn])] = Vector3.ONE * float(morph.get("leg", 1.0))
-	for bn in ["Paw1", "Paw-1"]:
-		if _bones.has(bn):
-			_bone_morph[int(_bones[bn])] = Vector3.ONE * float(morph.get("paw", 1.0))
-	# original add-on parts on legacy bones (cosmetic-only smoke can skip them: they are not
-	# cosmetic slots; the full legacy smoke + rendered captures cover them on every cat)
+	morph = {"root": 1.0, "head": Vector3.ONE, "head_shape_mean": 1.0, "spine": Vector3.ONE, "arm": 1.0, "leg": 1.0, "paw": 1.0}
+	_bone_morph = {}  # strictly zero body morphing (never thinner or thicker!)
 	anchors = CatParts.build_extra_anchors(model)
-	if build_extras:
-		CatParts.build_addons(model, cat_def, anchors)
-	# cosmetic anchors: six slots that follow the legacy skeleton (calibrated to legacy mesh)
+	# cosmetic anchors: six slots that follow the skeleton
 	var slot_names := ["head", "eyes", "body", "back", "paws_l", "paws_r"]
 	var display := {"head": "CosmeticHead", "eyes": "CosmeticEyes", "body": "CosmeticBody", "back": "CosmeticBack", "paws_l": "CosmeticPawL", "paws_r": "CosmeticPawR"}
 	for sn in slot_names:
@@ -147,15 +130,17 @@ func _apply_skin(cat_def: Dictionary) -> void:
 		return
 	material = src.duplicate() as StandardMaterial3D
 	material.resource_name = "KittenSkin_" + cat_id
-	# keep legacy normal + metallic/roughness maps (ORM drives roughness/metallic at factor 1)
-	material.roughness = 1.0
-	material.metallic = 1.0
-	material.metallic_specular = 0.45
+	# Soft matte downy plush fur shading (non-metallic, no broken grayscale normal map!)
+	material.roughness = 0.90
+	material.metallic = 0.0
+	material.metallic_specular = 0.14
+	material.normal_enabled = false
+	material.normal_texture = null
 	if not material.rim_enabled:
 		material.rim_enabled = true
-		material.rim = 0.22
-		material.rim_tint = 0.4
-	# per-cat base-colour skin (alpha-free PNG generated in-house from the legacy atlas)
+		material.rim = 0.18
+		material.rim_tint = 0.45
+	# per-cat base-colour skin (redrawn 3D downy-fur PNG)
 	var found := ""
 	for ext in SKIN_EXTS:
 		var p := SKIN_DIR + cat_id + ext
@@ -170,12 +155,26 @@ func _apply_skin(cat_def: Dictionary) -> void:
 		skin_path = found
 		using_skin = true
 	else:
-		# graceful fallback if skins are not generated/imported yet: tint the legacy atlas
 		var coat: Dictionary = cat_def.get("coat", {})
 		var base := Color(str(coat.get("base", "#B36B3B")))
 		material.albedo_color = base.lerp(Color("#FFFFFF"), 0.62)
 	mesh_instance.material_override = material
 	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	# Also apply matching Fur skin to Eyelids surface 0 (leaving surface 1 Lash untouched!)
+	var eyelids := model.find_child("Eyelids", true, false) as MeshInstance3D
+	if eyelids != null and eyelids.mesh != null and eyelids.mesh.get_surface_count() > 0:
+		eyelids.set_surface_override_material(0, material)
+	# Ensure 3D Eyes surface 0 is rich glossy dark obsidian-espresso (never white!)
+	var eyes_mesh := model.find_child("Eyes", true, false) as MeshInstance3D
+	if eyes_mesh != null and eyes_mesh.mesh != null and eyes_mesh.mesh.get_surface_count() > 0:
+		var eye_m := StandardMaterial3D.new()
+		eye_m.albedo_color = Color("#1A110E")
+		eye_m.roughness = 0.06
+		eye_m.metallic = 0.0
+		eye_m.clearcoat_enabled = true
+		eye_m.clearcoat = 1.0
+		eye_m.clearcoat_roughness = 0.02
+		eyes_mesh.set_surface_override_material(0, eye_m)
 
 func _read_clips() -> void:
 	_clips.clear()
@@ -295,37 +294,48 @@ func has_clip(clip_name: String) -> bool:
 ## Bone-follow anchor sync. Reads the skeleton's current global poses explicitly
 ## (`force_update_all_bone_transforms`) so anchors are correct even when CatRig processing
 ## is paused for static preview captures or synchronous tests.
+func _bidx(primary: String, fallback: String) -> int:
+	if _bones.has(primary):
+		return int(_bones[primary])
+	if _bones.has(fallback):
+		return int(_bones[fallback])
+	return 0
+
 func _sync_anchors() -> void:
 	if not _valid or skeleton == null:
 		return
 	skeleton.force_update_all_bone_transforms()
-	var gp_head := skeleton.get_bone_global_pose(int(_bones["Head"]))
-	var gp_spine := skeleton.get_bone_global_pose(int(_bones["Spine"]))
-	var gp_paw_r := skeleton.get_bone_global_pose(int(_bones["Paw1"]))
-	var gp_paw_l := skeleton.get_bone_global_pose(int(_bones["Paw-1"]))
-	# --- add-on part anchors (rigid to a legacy bone, geometry authored in model rest space)
+	var bi_head := _bidx("head", "Head")
+	var bi_spine := _bidx("chest", "Spine")
+	var bi_paw_r := _bidx("paw.R", "Paw1")
+	var bi_paw_l := _bidx("paw.L", "Paw-1")
+	var bi_tail := _bidx("tail", "Tail")
+	var gp_head := skeleton.get_bone_global_pose(bi_head)
+	var gp_spine := skeleton.get_bone_global_pose(bi_spine)
+	var gp_paw_r := skeleton.get_bone_global_pose(bi_paw_r)
+	var gp_paw_l := skeleton.get_bone_global_pose(bi_paw_l)
 	if anchors.has("tail"):
-		(anchors["tail"] as Node3D).transform = skeleton.get_bone_global_pose(int(_bones["Tail"])) * (_rest_global_inv[int(_bones["Tail"])] as Transform3D)
+		(anchors["tail"] as Node3D).transform = skeleton.get_bone_global_pose(bi_tail) * (_rest_global_inv[bi_tail] as Transform3D)
 	if anchors.has("head_extra"):
-		(anchors["head_extra"] as Node3D).transform = gp_head * (_rest_global_inv[int(_bones["Head"])] as Transform3D)
+		(anchors["head_extra"] as Node3D).transform = gp_head * (_rest_global_inv[bi_head] as Transform3D)
 	if anchors.has("spine_extra"):
-		(anchors["spine_extra"] as Node3D).transform = gp_spine * (_rest_global_inv[int(_bones["Spine"])] as Transform3D)
-	# --- cosmetic anchors calibrated to the legacy mesh
-	var hs := gp_head.basis.get_scale()
-	var hmean := (hs.x + hs.y + hs.z) / 3.0
-	var head_rot := gp_head.basis.orthonormalized()
-	var head_origin: Vector3 = gp_head * ((_rest_global_inv[int(_bones["Head"])] as Transform3D) * HEAD_CENTRE)
-	var head_xf := Transform3D(head_rot.scaled(Vector3.ONE * (HEAD_ANCHOR_SCALE * hmean)), head_origin)
+		(anchors["spine_extra"] as Node3D).transform = gp_spine * (_rest_global_inv[bi_spine] as Transform3D)
+	# Cosmetic anchors via model-space bone deltas, rotated 180 deg around Y so CosmeticBuilder
+	# (-Z forward) aligns cleanly with kitten_recolored.glb (+Z forward in model space)!
+	var flip_y := Basis(Vector3.UP, PI)
+	var head_delta: Transform3D = gp_head * (_rest_global_inv[bi_head] as Transform3D)
+	var head_xf := Transform3D((head_delta.basis.orthonormalized() * flip_y).scaled(Vector3.ONE * HEAD_ANCHOR_SCALE), head_delta * HEAD_CENTRE)
 	_slot_set("head", head_xf)
 	_slot_set("eyes", head_xf * Transform3D(Basis.from_scale(EYE_FIT_SCALE), EYE_FIT_POS))
-	var body_fit := Transform3D(Basis.from_scale(BODY_FIT_SCALE), BODY_FIT_POS)
-	var body_xf: Transform3D = gp_spine * Transform3D(Basis.IDENTITY, Vector3(0.0, -0.24, 0.0)) * body_fit
+	var spine_delta: Transform3D = gp_spine * (_rest_global_inv[bi_spine] as Transform3D)
+	var body_xf := Transform3D((spine_delta.basis.orthonormalized() * flip_y).scaled(BODY_FIT_SCALE), spine_delta * BODY_FIT_POS)
+	var back_xf := Transform3D((spine_delta.basis.orthonormalized() * flip_y).scaled(BACK_FIT_SCALE), spine_delta * BACK_FIT_POS)
 	_slot_set("body", body_xf)
-	_slot_set("back", body_xf)
-	var fit_l := Transform3D(Basis.from_scale(PAW_FIT_SCALE), Vector3(-PAW_FIT_POS.x, PAW_FIT_POS.y, PAW_FIT_POS.z))
-	var fit_r := Transform3D(Basis.from_scale(PAW_FIT_SCALE), PAW_FIT_POS)
-	_slot_set("paws_l", gp_paw_l * (_rest_global_inv[int(_bones["Paw-1"])] as Transform3D) * fit_l)
-	_slot_set("paws_r", gp_paw_r * (_rest_global_inv[int(_bones["Paw1"])] as Transform3D) * fit_r)
+	_slot_set("back", back_xf)
+	var paw_r_delta: Transform3D = gp_paw_r * (_rest_global_inv[bi_paw_r] as Transform3D)
+	var paw_l_delta: Transform3D = gp_paw_l * (_rest_global_inv[bi_paw_l] as Transform3D)
+	_slot_set("paws_r", Transform3D((paw_r_delta.basis.orthonormalized() * flip_y).scaled(PAW_FIT_SCALE), paw_r_delta * Vector3(-PAW_FIT_POS.x, PAW_FIT_POS.y, PAW_FIT_POS.z)))
+	_slot_set("paws_l", Transform3D((paw_l_delta.basis.orthonormalized() * flip_y).scaled(PAW_FIT_SCALE), paw_l_delta * PAW_FIT_POS))
 
 func _slot_set(slot: String, xf: Transform3D) -> void:
 	if cosmetic_slots.has(slot) and cosmetic_slots[slot] != null:
@@ -335,31 +345,35 @@ func _slot_set(slot: String, xf: Transform3D) -> void:
 ## to prove hats/frames never cover the painted eyes. Mirrors the rig's visual transform.
 func eye_window_rig() -> Dictionary:
 	skeleton.force_update_all_bone_transforms()
-	var hb := int(_bones["Head"])
+	var hb := _bidx("head", "Head")
 	var gp := skeleton.get_bone_global_pose(hb)
 	var out: Array = []
 	for e in [EYE_L, EYE_R]:
 		var local_head: Vector3 = (_rest_global_inv[hb] as Transform3D) * (e as Vector3)
 		var m: Vector3 = gp * local_head
 		out.append(model.transform * m)
-	return {"eyes": out, "rx": EYE_KEEPOUT_RX * float(morph.get("root", 1.0)) * float(morph.get("head_shape_mean", 1.0)) * 0.5 + EYE_KEEPOUT_RX * 0.5, "ry": EYE_KEEPOUT_RY * float(morph.get("root", 1.0)), "z": (out[0] as Vector3).z}
+	return {"eyes": out, "rx": EYE_KEEPOUT_RX, "ry": EYE_KEEPOUT_RY, "z": (out[0] as Vector3).z}
 
-## Model-space anchors (for tests / tuning): where the legacy landmarks currently are.
+## Model-space anchors (for tests / tuning): where the landmarks currently are.
 func landmark_model(name: String) -> Vector3:
 	skeleton.force_update_all_bone_transforms()
+	var bi_head := _bidx("head", "Head")
+	var bi_tail := _bidx("tail", "Tail")
+	var bi_paw_l := _bidx("paw.L", "Paw-1")
+	var bi_paw_r := _bidx("paw.R", "Paw1")
 	match name:
 		"head":
-			return (skeleton.get_bone_global_pose(int(_bones["Head"])) as Transform3D) * ((_rest_global_inv[int(_bones["Head"])] as Transform3D) * HEAD_CENTRE)
+			return (skeleton.get_bone_global_pose(bi_head) as Transform3D) * ((_rest_global_inv[bi_head] as Transform3D) * HEAD_CENTRE)
 		"eye_l":
-			return (skeleton.get_bone_global_pose(int(_bones["Head"])) as Transform3D) * ((_rest_global_inv[int(_bones["Head"])] as Transform3D) * EYE_L)
+			return (skeleton.get_bone_global_pose(bi_head) as Transform3D) * ((_rest_global_inv[bi_head] as Transform3D) * EYE_L)
 		"eye_r":
-			return (skeleton.get_bone_global_pose(int(_bones["Head"])) as Transform3D) * ((_rest_global_inv[int(_bones["Head"])] as Transform3D) * EYE_R)
+			return (skeleton.get_bone_global_pose(bi_head) as Transform3D) * ((_rest_global_inv[bi_head] as Transform3D) * EYE_R)
 		"tail_base":
-			return (skeleton.get_bone_global_pose(int(_bones["Tail"])) as Transform3D) * ((_rest_global_inv[int(_bones["Tail"])] as Transform3D) * Vector3(0.0, 0.225, 0.105))
+			return (skeleton.get_bone_global_pose(bi_tail) as Transform3D) * ((_rest_global_inv[bi_tail] as Transform3D) * Vector3(0.0, 0.228, 0.210))
 		"paw_l":
-			return (skeleton.get_bone_global_pose(int(_bones["Paw-1"])) as Transform3D) * ((_rest_global_inv[int(_bones["Paw-1"])] as Transform3D) * Vector3(-0.173, 0.30, -0.06))
+			return (skeleton.get_bone_global_pose(bi_paw_l) as Transform3D) * ((_rest_global_inv[bi_paw_l] as Transform3D) * Vector3(0.26, 0.32, 0.05))
 		"paw_r":
-			return (skeleton.get_bone_global_pose(int(_bones["Paw1"])) as Transform3D) * ((_rest_global_inv[int(_bones["Paw1"])] as Transform3D) * Vector3(0.173, 0.30, -0.06))
+			return (skeleton.get_bone_global_pose(bi_paw_r) as Transform3D) * ((_rest_global_inv[bi_paw_r] as Transform3D) * Vector3(-0.26, 0.32, 0.05))
 	return Vector3.ZERO
 
 # ===========================================================================
