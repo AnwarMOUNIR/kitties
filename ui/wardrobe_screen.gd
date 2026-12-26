@@ -367,12 +367,15 @@ func _build_set_detail() -> void:
 	head.add_child(hv)
 	detail_box.add_child(head)
 	detail_box.add_child(UIKit.spacer(0, 2))
+	var no_cosmetics := bool(Catalog.cat(preview_cat).get("no_cosmetics", false))
+	if no_cosmetics:
+		detail_box.add_child(UIKit.chip("Special cat · cannot wear costumes", {"icon": "lock", "bg": UIKit.ROSE_SOFT, "fg": Color("#9B2F4C"), "size": 12}))
 	# pieces
 	for pid in s["pieces"]:
 		var p: Dictionary = Catalog.PIECE_BY_ID[str(pid)]
 		var owned := Save.owns_piece(str(pid))
 		var slot := str(p["slot"])
-		var is_equipped := str(Save.data.get("equipped", {}).get(slot, "")) == str(pid) or (str(try_on.get(slot, "")) == str(pid))
+		var is_equipped := (not no_cosmetics) and (str(Save.data.get("equipped", {}).get(slot, "")) == str(pid) or (str(try_on.get(slot, "")) == str(pid)))
 		var card := UIKit.panel({"bg": UIKit.SURFACE, "border": UIKit.ROSE if is_equipped else UIKit.LINE, "border_w": 2 if is_equipped else 1, "radius": 16, "pad": 12, "shadow": false})
 		var v := UIKit.vbox(8)
 		card.add_child(v)
@@ -388,16 +391,21 @@ func _build_set_detail() -> void:
 		var row := UIKit.hbox(6)
 		var saved_eq := str(Save.data.get("equipped", {}).get(slot, "")) == str(pid)
 		var tried_on := str(try_on.get(slot, "")) == str(pid) and not saved_eq
-		if tried_on:
-			row.add_child(UIKit.button(Loc.t("common.unequip"), {"kind": "ghost", "icon": "close", "size": "sm", "on_press": func(): _untry_slot(slot)}))
-		elif not saved_eq:
-			row.add_child(UIKit.button(Loc.t("common.try_on"), {"kind": "secondary", "icon": "eye", "size": "sm", "on_press": func(): _try_piece(str(pid))}))
-		if owned:
-			if saved_eq:
-				row.add_child(UIKit.button(Loc.t("common.unequip"), {"kind": "ghost", "icon": "close", "size": "sm", "on_press": func(): _unequip_slot(slot)}))
+		if not no_cosmetics:
+			if tried_on:
+				row.add_child(UIKit.button(Loc.t("common.unequip"), {"kind": "ghost", "icon": "close", "size": "sm", "on_press": func(): _untry_slot(slot)}))
+			elif not saved_eq:
+				row.add_child(UIKit.button(Loc.t("common.try_on"), {"kind": "secondary", "icon": "eye", "size": "sm", "on_press": func(): _try_piece(str(pid))}))
+			if owned:
+				if saved_eq:
+					row.add_child(UIKit.button(Loc.t("common.unequip"), {"kind": "ghost", "icon": "close", "size": "sm", "on_press": func(): _unequip_slot(slot)}))
+				else:
+					row.add_child(UIKit.button(Loc.t("common.equip"), {"kind": "primary", "icon": "check", "size": "sm", "on_press": func(): _equip_piece(str(pid))}))
 			else:
-				row.add_child(UIKit.button(Loc.t("common.equip"), {"kind": "primary", "icon": "check", "size": "sm", "on_press": func(): _equip_piece(str(pid))}))
-		else:
+				var price := int(p["price"])
+				var enough := int(Save.data.get("coins", 0)) >= price
+				row.add_child(UIKit.button(Loc.t("wardrobe.buy_piece", {"price": price}), {"kind": "honey" if enough else "secondary", "icon": "coin", "size": "sm", "on_press": func(): _buy("piece:" + str(pid))}))
+		elif not owned:
 			var price := int(p["price"])
 			var enough := int(Save.data.get("coins", 0)) >= price
 			row.add_child(UIKit.button(Loc.t("wardrobe.buy_piece", {"price": price}), {"kind": "honey" if enough else "secondary", "icon": "coin", "size": "sm", "on_press": func(): _buy("piece:" + str(pid))}))

@@ -42,6 +42,8 @@ const PIECE_MESH_BUDGET := 30
 static func apply(rig: CatRig, equipped: Dictionary) -> void:
 	if rig == null:
 		return
+	if bool(rig.cat_def.get("no_cosmetics", false)):
+		return
 	var slots: Dictionary = rig.cosmetic_slots
 	if slots.is_empty():
 		return

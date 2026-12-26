@@ -3,7 +3,7 @@ extends Node
 ## authored sections, lounges, costumes, treats, trails, audio ids and UI copy data.
 ## Runtime code reads this; evidence generation reads this too.
 
-const VERSION := "0.1.0"
+const VERSION := "0.1.1"
 const SAVE_SCHEMA := 1
 const CAT_HEIGHT := 0.82
 const THEME_ORDER := ["toy-cupboard", "butter-bakery", "piano-loft", "kiwi-boba", "honey-keyboard", "candy-factory", "midnight-kitchen", "larrys-boiler"]
@@ -341,6 +341,26 @@ func _build_cats() -> void:
 				"patches": [], "forehead_square": false, "fang": false, "visor": false, "vent_cheeks": false,
 				"tail_type": "cup", "ears": "round", "ear_size": 1.0, "cheek_fluff": 0.68,
 				"ruff": false, "stocky": true, "square_paws": false, "eye_size": 1.0, "eye_style": "sleepy",
+			},
+		},
+		{
+			"id": "banana-cat", "name": "Banana Cat", "kind": "bonus", "meow": "chirp", "meow_index": 3,
+			"subtitle": "The Unpeelable Legend", "subtitle_fr": "La légende inépluchable",
+			"personality": "A special banana-suited kitten. Refuses to wear any other costumes.",
+			"personality_fr": "Un chaton spécial en costume de banane. Refuse de porter tout autre déguisement.",
+			"signature_prop": "soft-pop-tiles", "price": 500, "unlock": "coins", "accent": "#FFE047",
+			"idle_emote": "spin", "body_scale": 1.0, "head_scale": 1.0,
+			"no_cosmetics": true,
+			"custom_glb": "res://assets/cats/banana_cat.glb",
+			"coat": {
+				"base": "#FFE047", "stripe": "#D9A826", "cream": "#FFF7D6", "belly": "#FFF7D6",
+				"nose": "#F29EA6", "inner_ear": "#F7C5CC", "eye": "#2B1E18", "eye2": "#2B1E18",
+				"pattern": "solid", "dorsal": false, "flank_bands": false, "tail_rings": false,
+				"forehead_m": false, "cheek_bars": false, "bib": false, "socks": false,
+				"eye_patch": "", "blaze": false, "mask": false, "freckles": false, "spots": "",
+				"patches": [], "forehead_square": false, "fang": false, "visor": false, "vent_cheeks": false,
+				"tail_type": "plump", "ears": "round", "ear_size": 1.0, "cheek_fluff": 0.5,
+				"ruff": false, "stocky": true, "square_paws": false, "eye_size": 1.0, "eye_style": "round",
 			},
 		},
 		{

@@ -17,9 +17,89 @@ const HEAD_Z := -0.01
 ## fallback (`opts.procedural = true` or if the legacy GLB is unavailable).
 static func build(cat_def: Dictionary, opts: Dictionary = {}) -> CatRig:
 	var id := str(cat_def.get("id", "tigrou"))
+	var custom_glb := str(cat_def.get("custom_glb", ""))
+	if custom_glb != "" and ResourceLoader.exists(custom_glb):
+		return _build_custom_glb(cat_def, custom_glb, opts)
 	if bool(opts.get("procedural", false)) or not ResourceLoader.exists(KittenBody.GLB_PATH):
 		return _build_procedural(cat_def, opts)
 	return _build_legacy(cat_def, opts)
+
+static func _build_custom_glb(cat_def: Dictionary, glb_path: String, opts: Dictionary = {}) -> CatRig:
+	var id := str(cat_def.get("id", "banana-cat"))
+	var rig := CatRig.new()
+	rig.name = "CatRig_" + id
+	rig.cat_def = cat_def
+	rig.cat_id = id
+	rig.preview_mode = bool(opts.get("preview", false))
+	var visual := Node3D.new()
+	visual.name = "Visual"
+	rig.add_child(visual)
+	rig.visual = visual
+	var parts: Dictionary = {}
+	for side in [-1, 1]:
+		var leg := Node3D.new()
+		leg.name = "LegL" if side < 0 else "LegR"
+		leg.position = Vector3(0.145 * side, 0.27, 0.02)
+		visual.add_child(leg)
+		parts["leg_l" if side < 0 else "leg_r"] = leg
+	var bp := Node3D.new()
+	bp.name = "BodyPivot"
+	bp.position = Vector3(0, BODY_Y, 0)
+	visual.add_child(bp)
+	parts["body_pivot"] = bp
+	for side in [-1, 1]:
+		var arm := Node3D.new()
+		arm.name = "ArmL" if side < 0 else "ArmR"
+		arm.position = Vector3(0.205 * side, 0.28, -0.055)
+		bp.add_child(arm)
+		parts["arm_l" if side < 0 else "arm_r"] = arm
+	var tail := Node3D.new()
+	tail.name = "TailPivot"
+	tail.position = Vector3(0.0, 0.115, 0.175)
+	bp.add_child(tail)
+	parts["tail_pivot"] = tail
+	var hp := Node3D.new()
+	hp.name = "HeadPivot"
+	hp.position = Vector3(0, HEAD_Y - BODY_Y, HEAD_Z)
+	bp.add_child(hp)
+	parts["head_pivot"] = hp
+	for nm in ["ear_l", "ear_r", "eye_l", "eye_r", "mouth_closed", "mouth_open"]:
+		var n := Node3D.new()
+		n.name = nm
+		hp.add_child(n)
+		parts[nm] = n
+	var ps := load(glb_path) as PackedScene
+	if ps != null:
+		var inst := ps.instantiate() as Node3D
+		if inst != null:
+			inst.name = "CustomCatMesh"
+			inst.position = Vector3(0, -BODY_Y, 0)
+			inst.rotation.y = PI
+			for ch in inst.find_children("*", "MeshInstance3D", true, false):
+				var mi := ch as MeshInstance3D
+				if mi != null and mi.mesh != null:
+					for si in mi.mesh.get_surface_count():
+						var src_m := mi.mesh.surface_get_material(si)
+						var is_eye := (src_m != null and "Eye" in src_m.resource_name) or (si == 1)
+						var vm := StandardMaterial3D.new()
+						vm.vertex_color_use_as_albedo = true
+						vm.metallic = 0.0
+						if is_eye:
+							vm.roughness = 0.05
+							vm.metallic_specular = 0.65
+							vm.clearcoat_enabled = true
+							vm.clearcoat = 1.0
+							vm.clearcoat_roughness = 0.04
+						else:
+							vm.roughness = 0.80
+							vm.metallic_specular = 0.08
+							vm.rim_enabled = false
+						mi.set_surface_override_material(si, vm)
+			bp.add_child(inst)
+	rig.cosmetic_slots = {}
+	rig.bind(parts)
+	rig.visual_height = 0.82
+	return rig
 
 static func _build_legacy(cat_def: Dictionary, opts: Dictionary = {}) -> CatRig:
 	var id := str(cat_def.get("id", "tigrou"))
