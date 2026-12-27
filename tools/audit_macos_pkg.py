@@ -35,6 +35,7 @@ import gzip
 import hashlib
 import json
 import plistlib
+import re
 import struct
 import sys
 import zipfile
@@ -46,8 +47,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audit_pck as pck_audit  # noqa: E402
 
 EXPECTED_ID = "com.kittentower.game"
-EXPECTED_VERSION = "1.0.0"
 EXPECTED_LOCATION = "/Applications"
+
+
+def detect_project_version(root: Path) -> str:
+    proj = root / "project.godot"
+    if proj.is_file():
+        m = re.search(r'config/version="([^"]+)"', proj.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return m.group(1)
+    return "0.1.2"
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -156,7 +165,8 @@ def parse_cpio(raw: bytes) -> list[dict]:
     return entries
 
 
-def audit(pkg_path: Path, zip_path: Path | None, root: Path, extract_pck: Path | None = None) -> dict:
+def audit(pkg_path: Path, zip_path: Path | None, root: Path, extract_pck: Path | None = None, expected_version: str = "") -> dict:
+    expected_ver = expected_version or detect_project_version(root)
     violations: list[dict] = []
     warnings: list[dict] = []
     r: dict = {
@@ -199,8 +209,8 @@ def audit(pkg_path: Path, zip_path: Path | None, root: Path, extract_pck: Path |
         r["install_location"] = pi.get("install-location")
         if pi.get("identifier") != EXPECTED_ID:
             violations.append({"rule": "packageinfo_identifier", "actual": pi.get("identifier"), "expected": EXPECTED_ID})
-        if pi.get("version") != EXPECTED_VERSION:
-            violations.append({"rule": "packageinfo_version", "actual": pi.get("version"), "expected": EXPECTED_VERSION})
+        if pi.get("version") != expected_ver:
+            violations.append({"rule": "packageinfo_version", "actual": pi.get("version"), "expected": expected_ver})
         if pi.get("install-location") != EXPECTED_LOCATION:
             violations.append({"rule": "packageinfo_install_location", "actual": pi.get("install-location"), "expected": EXPECTED_LOCATION})
         payload_el = pi.find("payload")
@@ -220,7 +230,7 @@ def audit(pkg_path: Path, zip_path: Path | None, root: Path, extract_pck: Path |
                 violations.append({"rule": "distribution_host_architectures", "found": archs, "expected": ["x86_64", "arm64"]})
             refs = [(e.get("id"), e.get("version")) for e in dist.iter("pkg-ref")]
             r["distribution_pkg_refs"] = refs
-            if (EXPECTED_ID, EXPECTED_VERSION) not in refs:
+            if (EXPECTED_ID, expected_ver) not in refs:
                 violations.append({"rule": "distribution_pkg_ref", "found": refs})
             r["distribution_title"] = dist.findtext("title")
         except Exception as exc:  # noqa: BLE001
@@ -435,6 +445,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--pkg", required=True)
     parser.add_argument("--zip", default="", help="final signed zip containing the same KittenTower.app (cross-check)")
     parser.add_argument("--extract-pck", default="")
+    parser.add_argument("--version", default="", help="expected pkg version (default: from project.godot)")
     parser.add_argument("--json-out", default="")
     parser.add_argument("--log", default="")
     args = parser.parse_args(argv)
@@ -452,7 +463,7 @@ def main(argv: list[str] | None = None) -> int:
         extract = Path(args.extract_pck)
         if not extract.is_absolute():
             extract = (root / extract).resolve()
-    result = audit(pkg_path, zip_path, root, extract)
+    result = audit(pkg_path, zip_path, root, extract, expected_version=args.version)
     text = format_report(result)
     print(text)
     if args.log:

@@ -36,6 +36,7 @@ import hashlib
 import json
 import os
 import plistlib
+import re
 import shutil
 import stat
 import subprocess
@@ -45,7 +46,18 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0.0"
+
+
+def _detect_version() -> str:
+    proj = ROOT / "project.godot"
+    if proj.is_file():
+        m = re.search(r'config/version="([^"]+)"', proj.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return m.group(1)
+    return "0.1.2"
+
+
+VERSION = _detect_version()
 BUNDLE_ID = "com.kittentower.game"
 SUPPORT = ROOT / "tools" / "mac_support"
 RELEASE = ROOT / "builds" / "mac" / "release"

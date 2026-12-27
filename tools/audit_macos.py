@@ -36,6 +36,7 @@ import argparse
 import hashlib
 import json
 import plistlib
+import re
 import struct
 import sys
 import zipfile
@@ -50,7 +51,15 @@ FAT_MAGIC = 0xCafebabe
 FAT_MAGIC_64 = 0xCafebabf
 MH_MAGIC_64 = 0xFEEDFACF
 EXPECTED_BUNDLE_ID = "com.kittentower.game"
-EXPECTED_VERSION = "1.0.0"
+
+
+def detect_project_version(root: Path) -> str:
+    proj = root / "project.godot"
+    if proj.is_file():
+        m = re.search(r'config/version="([^"]+)"', proj.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return m.group(1)
+    return "0.1.2"
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -96,7 +105,8 @@ def parse_fat(data: bytes) -> tuple[list[dict], list[str]]:
     return slices, errors
 
 
-def audit(zip_path: Path, root: Path, extract_pck: Path | None = None) -> dict:
+def audit(zip_path: Path, root: Path, extract_pck: Path | None = None, expected_version: str = "") -> dict:
+    expected_ver = expected_version or detect_project_version(root)
     violations: list[dict] = []
     warnings: list[dict] = []
     result: dict = {
@@ -209,8 +219,8 @@ def audit(zip_path: Path, root: Path, extract_pck: Path | None = None) -> dict:
     # Info.plist contract
     checks = [
         ("CFBundleIdentifier", EXPECTED_BUNDLE_ID),
-        ("CFBundleShortVersionString", EXPECTED_VERSION),
-        ("CFBundleVersion", EXPECTED_VERSION),
+        ("CFBundleShortVersionString", expected_ver),
+        ("CFBundleVersion", expected_ver),
     ]
     for key, expected in checks:
         if str(plist.get(key, "")) != expected:
@@ -307,6 +317,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", default=".")
     parser.add_argument("--zip", required=True, help="macOS export zip (or zip containing the .app)")
     parser.add_argument("--extract-pck", default="", help="write extracted PCK here for standalone audit")
+    parser.add_argument("--version", default="", help="expected bundle version (default: from project.godot)")
     parser.add_argument("--json-out", default="")
     parser.add_argument("--log", default="")
     args = parser.parse_args(argv)
@@ -317,7 +328,7 @@ def main(argv: list[str] | None = None) -> int:
     extract = Path(args.extract_pck) if args.extract_pck else None
     if extract is not None and not extract.is_absolute():
         extract = (root / extract).resolve()
-    result = audit(zip_path, root, extract)
+    result = audit(zip_path, root, extract, expected_version=args.version)
     text = format_report(result)
     print(text)
     if args.log:

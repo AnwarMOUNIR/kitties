@@ -75,11 +75,12 @@ func _on_release_checked(result: int, response_code: int, _headers: PackedString
 		var url := str(a.get("browser_download_url", ""))
 		if url == "":
 			continue
-		if nl.ends_with(".zip") and ("win" in nl or "portable" in nl or "kitten" in nl):
+		var is_non_win := ("mac" in nl or "osx" in nl or "darwin" in nl or "linux" in nl or "server" in nl)
+		if nl.ends_with(".zip") and ("win" in nl or "portable" in nl) and not is_non_win:
 			pick_url = url
 			pick_name = nm
 			break
-		if pick_url == "" and nl.ends_with(".pck"):
+		if pick_url == "" and nl.ends_with(".pck") and not is_non_win:
 			pick_url = url
 			pick_name = nm
 	if pick_url == "":

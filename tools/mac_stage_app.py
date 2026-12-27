@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import plistlib
+import re
 import shutil
 import subprocess
 import sys
@@ -17,6 +18,18 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def detect_version() -> str:
+    proj = ROOT / "project.godot"
+    if proj.is_file():
+        m = re.search(r'config/version="([^"]+)"', proj.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return m.group(1)
+    return "0.1.2"
+
+
+VERSION = detect_version()
 ZIP = ROOT / "dist" / "macos" / "KittenTower.zip"
 STAGE = ROOT / "redo-state" / "macos" / "stage"
 APP = STAGE / "KittenTower.app"
@@ -79,8 +92,8 @@ def main() -> int:
     pl["CFBundleName"] = "Kitten Tower"
     pl["CFBundleDisplayName"] = "Kitten Tower"
     pl["CFBundleIdentifier"] = "com.kittentower.game"
-    pl["CFBundleShortVersionString"] = "1.0.0"
-    pl["CFBundleVersion"] = "1.0.0"
+    pl["CFBundleShortVersionString"] = VERSION
+    pl["CFBundleVersion"] = VERSION
     pl["CFBundleIconFile"] = "icon.icns"
     pl["LSMinimumSystemVersionByArchitecture"] = {"arm64": "11.00", "x86_64": "10.15"}
     with pl_path.open("wb") as f:
@@ -113,7 +126,7 @@ def main() -> int:
     print("SIG_CHECK slices=", slices, "adhoc_ok=", adhoc_ok)
     # sanity: paths expected by Godot / macOS bundle rules
     info = {
-        "app": str(APP), "bundle_id": "com.kittentower.game", "version": "1.0.0",
+        "app": str(APP), "bundle_id": "com.kittentower.game", "version": VERSION,
         "min_macos": {"arm64": "11.00", "x86_64": "10.15"},
         "files": {
             "executable": {"path": "Contents/MacOS/KittenTower", "bytes": new_exe.stat().st_size, "sha256": sha(new_exe)},

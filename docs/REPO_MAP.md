@@ -7,11 +7,11 @@ things. For the "how it fits together" narrative see [`ARCHITECTURE.md`](ARCHITE
 
 ```
 kitties/
-├─ project.godot            Godot 4.7.2 project settings: boot scene, seven autoloads, window, Jolt, renderer, ETC2
-├─ export_presets.cfg       Windows Portable / Steam Windows / Linux Server / macOS Universal presets + exclude rules
+├─ project.godot            Godot 4.7.2 project settings: boot scene, eight autoloads, window, Jolt, renderer, ETC2
+├─ export_presets.cfg       Windows Portable / Steam Windows / Linux Desktop / Linux Server / macOS Universal presets + exclude rules
 ├─ README.md                Project overview, quick start, downloads, doc index (start here)
 ├─ LICENSE.md               Proprietary project license; third-party pointers
-├─ RELEASE_NOTES.md         Current 1.0.0 player/dev release notes (features, Mac section, honest limits)
+├─ RELEASE_NOTES.md         Current v0.1.2 player/dev release notes (features, Mac/Linux sections, honest limits)
 ├─ CHANGELOG.md             Version/rebuild history at a glance
 ├─ THIRD_PARTY_NOTICES.txt  Engine/font/tool licenses (ships with game)
 ├─ CONTRIBUTING.md          Short pointer to docs/CONTRIBUTING.md (or see docs)
@@ -71,6 +71,7 @@ optional background from the rebuild; the curated guides above them are current.
 | `audio.gd` | `AudioDir`: buses (`Music, SFX, Contact, Ambience, Voice, UI`), music/ambience, pools, contact library, meows/emotes/UI cues. |
 | `input_setup.gd` | InputMap actions, key/gamepad bindings, device detection & prompt labels. |
 | `loc.gd` | EN/FR string tables and `Loc.t()`. |
+| `auto_updater.gd` | `AutoUpdater`: standalone Windows GitHub Releases self-updater (silent no-op offline/editor/macOS/Linux). |
 
 ### `game/`
 
@@ -116,8 +117,9 @@ optional background from the rebuild; the curated guides above them are current.
 - `tests/` — see [`tests/README.md`](../tests/README.md), the section below and
   [`TESTING.md`](TESTING.md).
 - `tools/` — see [`tools/README.md`](../tools/README.md).
-- `assets_src/` — `cat3/` (editable Blender 5.2 rig `kitten_clean.blend` + README + `tools/`
-  scripts for rebuilding the rig/Scuba), `audio/` (specs/readme for generated audio).
+- `assets_src/` — `kitten_recolor/` (Blender source `kitten_recolored.blend` + Python 3D downy-fur
+  coat & Banana Cat painting/export scripts), `cat3/` (historical clean rig `kitten_clean.blend` +
+  Scuba pose helpers), `audio/` (specs/readme for generated audio).
 
 ## Tests index
 

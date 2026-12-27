@@ -1,16 +1,16 @@
-KITTEN TOWER 1.0.0 — macOS (Universal: Apple Silicon + Intel)
+KITTEN TOWER 0.1.2 — macOS (Universal: Apple Silicon + Intel)
 =============================================================
 
 Two ways to install. Both install the same app to /Applications.
 
 OPTION A — the .pkg installer (recommended, one file)
 -----------------------------------------------------
-1. Double-click KittenTower-1.0.0-macOS-universal.pkg.
+1. Double-click KittenTower-0.1.2-macOS-universal.pkg.
 2. If macOS says the package is from an unidentified developer:
    • Control-click (right-click) the .pkg in Finder and choose Open, then Open again;
    • or open  System Settings → Privacy & Security  and click "Open Anyway";
    • or run this in Terminal:
-       sudo installer -pkg ~/Downloads/KittenTower-1.0.0-macOS-universal.pkg -target /
+       sudo installer -pkg ~/Downloads/KittenTower-0.1.2-macOS-universal.pkg -target /
    (macOS 15 Sequoia or newer removed the old right-click bypass for some downloads;
     the System Settings → Privacy & Security → Open Anyway path always works.)
 3. The installer copies KittenTower.app to /Applications, clears the download
@@ -19,7 +19,7 @@ OPTION A — the .pkg installer (recommended, one file)
 
 OPTION B — the .zip (no installer dialogs)
 ------------------------------------------
-1. Unzip KittenTower-1.0.0-macOS-universal.zip with Archive Utility (double-click).
+1. Unzip KittenTower-0.1.2-macOS-universal.zip with Archive Utility (double-click).
 2. Double-click "Install KittenTower.command". If macOS blocks it, Control-click
    it in Finder → Open (or System Settings → Privacy & Security → Open Anyway).
    It copies the app to /Applications, clears the quarantine flag, re-signs it
@@ -80,12 +80,13 @@ TROUBLESHOOTING
   /Applications/KittenTower.app/Contents/MacOS/KittenTower
 
 Kitten Tower is a complete offline game: one continuous endless lava climb across
-8 themed tower zones, 14 cats, 18 tactile prop families (pop-its that flip, soft
-butter/gummies that squish, chocolate & wafers that really break), four walkable
-lounges, wardrobe, co-op rooms on local loopback, EN/FR. No telemetry, no account.
+8 themed tower zones, 15 cats (13 playable including special Banana Cat, plus Pouf
+and Boiler Cat), 18 tactile prop families (pop-its that flip, soft butter/gummies
+that squish, chocolate & wafers that really break), four walkable lounges, wardrobe,
+co-op rooms on local loopback, EN/FR. No telemetry, no account.
 
-PLEASE NOTE: this app is built from the same 1.0.0 source with the official Godot
-4.7.2 Universal 2 template and ad-hoc signed. The public 1.0.0 downloads were
+PLEASE NOTE: this app is built from the same 0.1.2 source with the official Godot
+4.7.2 Universal 2 template and ad-hoc signed. The public downloads were
 cross-built on Windows and have not yet been launched on a real Mac in that build
 environment, so runtime on macOS is still being verified. If anything misbehaves,
 report the exact message + your macOS version (sw_vers) and whether the Mac is

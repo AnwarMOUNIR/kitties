@@ -4,49 +4,82 @@ All notable releases and rebuild milestones of Kitten Tower. Player-facing detai
 release lives in [`RELEASE_NOTES.md`](RELEASE_NOTES.md). Old rebuild evidence/logs are not tracked;
 this is the human-readable history.
 
-## v1.0.0 — current release
+## v0.1.2 — current release (2026-12-27)
 
-- **macOS Universal 2 player build added (2026-12-21)** — `KittenTower.app` for Apple Silicon
-  (macOS 11+) and Intel (macOS 10.15+), distributed as a native flat `.pkg` installer and a signed
-  `.zip` fallback (plus optional runtime-generated app). Custom `icon.icns`; ad-hoc signed with
-  rcodesign on the Windows release host; **not notarized** (no Apple Developer ID) → Gatekeeper
-  approval required on first launch. macOS PCK audited (668 entries, 14 skins, owner body hash).
-  Runtime on a real Mac remains to be confirmed by the Mac-based developer/owner. Tooling:
-  `tools/dev.py`, `tools/macos_package_native.py`, macOS preset, export/audit scripts; Windows/
-  Steam/Linux artifacts unchanged.
+- **Full multi-platform GitHub Release support** — ships **Windows 10/11 x64** (`Setup.exe` NSIS
+  installer + portable `.zip`), **macOS Universal 2** (`KittenTower-0.1.2-macOS-universal.pkg`
+  installer + ad-hoc signed `.zip` fallback for Apple Silicon & Intel), **Linux Desktop x86_64**
+  playable client (`KittenTower-0.1.2-linux-x86_64.zip` with Unix `0755` permissions preserved),
+  and **Linux Headless Co-op Server** (`KittenTower-0.1.2-linux-server.zip`, `0755`), alongside
+  `SHA256SUMS.txt` and `BUILD_INFO.json`.
+- **Auto-updater platform filter fix (`core/auto_updater.gd`)** — hardened release asset matching so
+  standalone Windows builds strictly pick Windows/portable archives and never select macOS, Linux
+  or server `.zip` assets on multi-platform releases.
+- **Wider-ring back-lane jump balance (`game/rooms/section_layout.gd`)** — rebalanced `[3, 1, 3, 2]`
+  sections (Sections 2, 4, 6, 12, 14, 18, 20, 22, 24, 26) to `[2, 2, 3, 2]` for `v0.1.0`'s `+0.42 m`
+  expanded tower ring so back-lane gaps stay `0.39–0.77 m` (down from `2.03–2.11 m`) with 0 SAT
+  overlaps across all 32 sections.
+- **Release & repo hygiene** — added the `Linux Desktop` preset and synced `macOS Universal` version
+  strings in `export_presets.cfg`; switched macOS/release packaging and structural audit scripts in
+  `tools/` to read `config/version` dynamically from `project.godot`; updated `tests/legacy_cat_smoke.gd`
+  for the 15-cat cast (`ok=15 failed=0`); refreshed `README.md`, `RELEASE_NOTES.md`, and `docs/*`.
+
+## v0.1.1 (2026-12-26)
+
+- **Special playable Banana Cat (`banana-cat`)** — unlockable for 500 coins (brings the cast to 15
+  cats / 13 playable). Built from a custom crease-locked 3D vertex-painted model
+  (`assets/cats/banana_cat.glb`, authored via `assets_src/kitten_recolor/paint_banana_cat.py`) with
+  MenuStage-calibrated matte plush shading and glossy clearcoat eyes.
+- **Special no-cosmetics rule (`no_cosmetics: true`)** — Banana Cat refuses to wear other costumes;
+  `CosmeticBuilder` skips attachment and `WardrobeScreen` displays a `Special cat · cannot wear costumes`
+  badge while hiding Try On / Equip buttons on Banana Cat.
+
+## v0.1.0 — first public beta release (2026-12-26)
+
+- **New downy-fur kitten rig & 14 hand-painted cast skins** — switched the shared rig to
+  `assets/cats/kitten_recolored.glb` (`KittenRig`, uniform 0.82 m scale with zero body stretching or
+  morph distortion, all 19 lowercase animation clips, matte plush fur shading without grayscale
+  normal-map artifacts, fur-matched eyelids, and glossy obsidian-espresso eyes) paired with 14
+  freshly painted downy-fur skins (`assets/skins/*.png`, source tools in `assets_src/kitten_recolor/`).
+- **Wardrobe & cosmetic upgrades** — recalibrated bone-follow cosmetic anchors to `kitten_recolored.glb`;
+  replaced Chicken Booties with fluffy **Chicken Wings** (`chicken-wings`, back slot) in Chicken Cozy
+  and Key Mittens with **Keynote Bow Tie** (`piano-bowtie`, body slot) in Piano Player (bundle price
+  200); removed front/shoulder straps on backpacks and Cardboard Box shell for a cleaner plush fit
+  and refined Office Tie chest slope; added active-tab highlighting and **Try On / Equip → Remove**
+  toggles in `WardrobeScreen`.
+- **Tower, lounge & UI polish** — removed pass-through perimeter wall ledges in `tower_shaft.gd` and
+  expanded `section_layout.gd` platform rings ~0.42 m closer to the tower walls; streamlined Home to
+  a single **Start Climb / Continue Climb** primary CTA; cleaned up Piano Den wall squares and
+  scoped `G`/`J` lounge music keys to the music station prompt; updated Pause → Home button styling.
+- **GitHub Releases auto-updater (`core/auto_updater.gd`)** — standalone Windows builds check
+  `AnwarMOUNIR/kitties/releases/latest` on launch (fail-silent offline) and self-update + restart
+  when a newer release is published.
+
+## Pre-beta rebuild baseline (`v1.0.0` local tag, 2026-12-16 – 2026-12-23)
+
+- **macOS Universal 2 lane added (2026-12-21)** — `KittenTower.app` for Apple Silicon (macOS 11+)
+  and Intel (macOS 10.15+), flat `.pkg` installer + ad-hoc signed `.zip` fallback, custom `icon.icns`,
+  `tools/dev.py`, `tools/macos_package_native.py`, and structural/PCK audits.
 - **Fourth playtest response (2026-12-17)** —
-  - *Continuous, loading-free climb:* replaced the per-section prebuild/swap with one streamed
-    `GameplayWorld`; landings/bands spawn ahead and old ones are freed below the lava; the boundary
-    pad advances the section on the same world+player; Save writes batched/deferred (boundary frame
-    ~8 ms avg/14 ms max, was 61–76 ms); loading screen component removed entirely.
-  - *Perimeter tower route & bigger landings:* clockwise edge-hugging ring route (turns at
-    sides/corners), props 1.10–1.32×, pads 1.20×, start pad moved inward; opening camera unclamped
-    (5.51 cat-heights / 4.52 m / 42.2°); new streamed themed `tower_shaft.gd` bands.
+  - *Continuous, loading-free climb:* single streamed `GameplayWorld`; landings/bands spawn ahead
+    and free below the lava; boundary pad advances the section on the same world+player; Save writes
+    batched/deferred (~8 ms avg / 14 ms max boundary frame); loading screen retired.
+  - *Perimeter tower route & bigger landings:* clockwise edge-hugging ring route, props 1.10–1.32×,
+    pads 1.20×, opening camera unclamped, streamed themed `tower_shaft.gd` bands.
   - *Real tactile props:* pop-its invert to concave dimples and pop back; pink bar, wafer relay,
-    snap-heart, butter crusts really crack/split/tumble; soft butter/dough/gummy/boba/bee/kiwi/honey/
-    heart-box squish under weight; rigid controls unaffected.
-  - *Scuba v9:* nose paw physically on the pink nose, free arm bent and waving in front of the
-    chest/face with plush arm stretch, both eyes clear; only the `scuba` action re-authored on the
-    clean rig.
-  - Tests: route bot 33/33 sections (429 jumps, 0 respawns/nudges); `pass4_smoke` 28/0; controls
-    16/0; legacy 14/0; tactile 316/0; prop_extra 63 builds/4265 checks; UI 25 shots; loop video
-    1616 frames (~54 s, same-node boundary & wrap); perf idle-start 324.9 fps avg on the reference
-    laptop; clean install 49/49; rebuild audit 207/0/1.
-- **Third pass (2026-12-16)** — quiet HUD; direct section-to-section without loading wait; unified
-  Boiler Cat on the shared clean rig, one tail per cat; clean Blender-animatable rig; first Scuba
-  re-author; full menu/wardrobe/settings/lounge/co-op product loop; Windows installer/zip and
-  Linux server release; clean install 49/49; audit 207/0/1.
-- **Second pass (2026-12-16)** — playtest-2 fixes: 14-cat cast on shared preserved body with
-  per-cat parts, 18 prop families, live menu stage, lounges, controls/checkpoints, camera rework.
-- **Initial rebuild (2026-12-16)** — fresh product replacing the archived old prototype: new
-  procedural 3D art, 8 themes × 4 sections, 12 cats + companion + Boiler, tactile prop framework,
-  UI/design system, audio library, save/economy, localization EN/FR, co-op room server, tests and
-  evidence pack.
+    snap-heart, butter crusts crack/split/tumble; soft butter/dough/gummy/boba/bee/kiwi/honey/
+    heart-box squish under weight.
+  - *Scuba v9:* nose paw on pink nose, free arm waving in front of chest/face, both eyes clear.
+- **Third pass (2026-12-16)** — quiet HUD; unified Boiler Cat; clean Blender-animatable rig; full
+  menu/wardrobe/settings/lounge/co-op product loop; Windows installer/zip and Linux server release.
+- **Second pass & initial rebuild (2026-12-16)** — fresh procedural 3D product replacing the old
+  prototype: 8 themes × 4 sections, 18 prop families, 4 walkable lounges, UI design system, 256-cue
+  synthesised audio bank, save/economy, EN/FR localization, co-op room server, and headless test suites.
 
 ## Versioning
 
-- `MAJOR.MINOR.PATCH`; released as GitHub tags `vX.Y.Z` with binaries on GitHub Releases.
-- 1.0.0 = first complete public build (Windows) + first macOS Universal build.
+- `MAJOR.MINOR.PATCH`; released as GitHub tags `vX.Y.Z` with binaries on GitHub Releases (`0.1.x`
+  public beta series).
 - For a new release, follow the version bump checklist in
   [`docs/BUILD_AND_RELEASE.md`](docs/BUILD_AND_RELEASE.md#5-publishing-a-release-github-releases).
 

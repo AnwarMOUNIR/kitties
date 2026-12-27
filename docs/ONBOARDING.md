@@ -44,8 +44,8 @@ repo settings stay with Anwar — nothing about contributing is restricted.) See
 | Default branch | `main` (unprotected; direct pushes allowed) |
 | Engine | **Godot 4.7.2-stable, standard build (non-.NET)** — not 4.6, not 4.8, not C# |
 | Main language | GDScript (tabs, typed where practical); Python 3 / a little PowerShell for tooling |
-| Platforms | Players: Windows 10/11 x64 + macOS (Universal 2: Apple Silicon 11+, Intel 10.15+). Server: Linux headless co-op |
-| Release | `v1.0.0` on GitHub Releases |
+| Platforms | Players: Windows 10/11 x64 + macOS (Universal 2: Apple Silicon 11+, Intel 10.15+) + Linux Desktop x86_64. Server: Linux headless co-op |
+| Release | `v0.1.2` on GitHub Releases |
 | Contact | Anwar (`@AnwarMOUNIR`); the onboarding issue you were tagged in; GitHub Issues for bugs/ideas |
 
 > **About the history:** the game was rebuilt from an older prototype. You may see references to
@@ -279,7 +279,7 @@ is not protected.
 
 | Term | Meaning |
 |---|---|
-| **Cat / cast** | 12 playable cats (8 starters + 4 unlockable) plus companion/typographic characters; all use the shared clean-rig kitten mesh (`assets/cats/kitten_clean.glb`) with per-cat skins, morphs, ruffs and ear/visor parts. See `game/cats/`. |
+| **Cat / cast** | 13 playable cats (8 starters + 4 unlockable + special Banana Cat) plus Pouf and Boiler Cat (15 total); 14 standard cats use the shared downy-fur kitten rig (`assets/cats/kitten_recolored.glb`) with per-cat hand-painted skins, while Banana Cat uses `assets/cats/banana_cat.glb` (`no_cosmetics`). See `game/cats/`. |
 | **Companion / Pouf** | Non-playable cat buddy shown on Home/lounges. |
 | **Boiler Cat** | Charcoal-and-copper cat resident of the final zone; shares the same body/rig. |
 | **Prop family / variant** | 18 families of giant toys (e.g. `pop-it-panel`, `wrapped-butter`, `crackable-pink-bar`), each with one or more variants (51 total). Builders live in `game/props/`. |

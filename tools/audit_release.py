@@ -48,10 +48,11 @@ ZIP_FORBIDDEN_EXTENSIONS = pck_audit.FORBIDDEN_EXTENSIONS | {".vdf"}
 # (they are excluded from the PCK, not from the shipped package).
 PACKAGE_ALLOWED_ROOT_FILES = {
     "release_notes.md", "third_party_notices.txt", "readme.md", "readme.txt",
-    "license.txt", "build_info.json",
+    "license.txt", "build_info.json", "linux_readme.txt", "server_readme.txt",
 }
 REQUIRED_WINDOWS = ["KittenTower.exe", "KittenTower.pck"]
 REQUIRED_STEAM = ["KittenTower.exe", "KittenTower.pck"]
+REQUIRED_LINUX = ["KittenTower.x86_64", "KittenTower.pck"]
 REQUIRED_SERVER = ["KittenTowerServer.x86_64", "KittenTowerServer.pck"]
 
 
@@ -237,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output-root", default="dist", help="release output root")
     parser.add_argument("--version", default="", help="expected version (from BUILD_INFO.json when empty)")
     parser.add_argument("--steam-configured", action="store_true", help="Steam AppID was explicitly configured")
+    parser.add_argument("--skip-linux-client", action="store_true", help="Linux desktop client artifacts not built")
     parser.add_argument("--skip-server", action="store_true", help="server artifacts not built (staged/early test only)")
     parser.add_argument("--skip-installer", action="store_true", help="installer not built (staged/early test only)")
     parser.add_argument("--no-require-owner-cat-assets", action="store_true", help="do not require the owner-approved legacy cat body in client PCKs (interim builds only)")
@@ -281,6 +283,8 @@ def main(argv: list[str] | None = None) -> int:
         expected_top = [f"KittenTower-{version}-windows.zip"]
         if not args.skip_installer:
             expected_top.append(f"KittenTower-{version}-Setup.exe")
+        if not args.skip_linux_client:
+            expected_top.append(f"KittenTower-{version}-linux-x86_64.zip")
         if not args.skip_server:
             expected_top.append(f"KittenTower-{version}-linux-server.zip")
     for name in expected_top:
@@ -288,6 +292,8 @@ def main(argv: list[str] | None = None) -> int:
         if not path.is_file() or path.stat().st_size == 0:
             violations.append({"rule": "artifact_missing", "file": name})
     required_dirs = [("windows", REQUIRED_WINDOWS), ("steam", REQUIRED_STEAM)]
+    if not args.skip_linux_client:
+        required_dirs.append(("linux", REQUIRED_LINUX))
     if not args.skip_server:
         required_dirs.append(("linux-server", REQUIRED_SERVER))
     for sub, names in required_dirs:
@@ -343,6 +349,8 @@ def main(argv: list[str] | None = None) -> int:
     result["owner_override"] = owner_override
     pck_reports = []
     pck_targets = [("windows/KittenTower.pck", "client"), ("steam/KittenTower.pck", "client")]
+    if not args.skip_linux_client:
+        pck_targets.append(("linux/KittenTower.pck", "client"))
     if not args.skip_server:
         pck_targets.append(("linux-server/KittenTowerServer.pck", "server"))
     for rel, profile in pck_targets:
@@ -376,17 +384,21 @@ def main(argv: list[str] | None = None) -> int:
 
     # --- loose package dirs ---
     result["loose"] = []
-    loose_dirs = ["windows", "steam"] + ([] if args.skip_server else ["linux-server"])
+    loose_dirs = ["windows", "steam"] + ([] if args.skip_linux_client else ["linux"]) + ([] if args.skip_server else ["linux-server"])
     for sub in loose_dirs:
         directory = out / sub
         if directory.is_dir():
             allowed: set[str] = set()
+            if sub == "linux":
+                allowed = {"LINUX_README.txt"}
             if sub == "linux-server":
                 allowed = {"SERVER_README.txt"}
             if sub == "steam" and args.steam_configured:
                 allowed = {"steam_appid.txt", "steam_depot_build.vdf"}
             result["loose"].append(audit_loose_dir(directory, reference_index, violations, sub, allowed))
     # Required per-package docs (notes/notices are copied when present in repo).
+    if not args.skip_linux_client and not (out / "linux" / "LINUX_README.txt").is_file():
+        violations.append({"rule": "linux_readme_missing"})
     if not args.skip_server and not (out / "linux-server" / "SERVER_README.txt").is_file():
         violations.append({"rule": "server_readme_missing"})
 
@@ -436,7 +448,7 @@ def main(argv: list[str] | None = None) -> int:
             for cand in zip_candidates:
                 extract_pck = out / "coop" / "mac-audit" / (cand.stem + "-release-audit.pck")
                 try:
-                    res = mac_audit.audit(cand, root, extract_pck)
+                    res = mac_audit.audit(cand, root, extract_pck, expected_version=version)
                 except Exception as exc:  # noqa: BLE001
                     violations.append({"rule": "macos_audit_exception", "file": str(cand.relative_to(out)), "detail": str(exc)})
                     continue
@@ -465,7 +477,7 @@ def main(argv: list[str] | None = None) -> int:
             import audit_macos_pkg as mac_pkg_audit  # local module in tools/
             extract_pck = out / "coop" / "mac-audit" / "KittenTower-pkg-release-audit.pck"
             try:
-                pres = mac_pkg_audit.audit(pkg_file, precursor, root, extract_pck)
+                pres = mac_pkg_audit.audit(pkg_file, precursor, root, extract_pck, expected_version=version)
             except Exception as exc:  # noqa: BLE001
                 violations.append({"rule": "macos_pkg_audit_exception", "file": pkg_file.name, "detail": str(exc)})
                 continue

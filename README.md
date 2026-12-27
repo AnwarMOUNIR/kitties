@@ -23,20 +23,25 @@ original costume sets, and keep climbing — the tower never loads you out.
   pop-its invert into concave dimples and pop back out, soft butter/dough/gummy/boba/kiwi/honey
   squish under the cat's weight, and chocolate bars, wafer relays, snap-hearts and butter crusts
   really crack, split and tumble.
-- **14 cats on one shared clean rig** — 12 playable cats (8 starters + 4 unlockable), Pouf the
-  companion and Boiler Cat — each with a distinct silhouette, ruffs/ear shapes, pattern-aware coat
-  and favourite prop, plus 12 emotes and a re-authored Scuba dance.
+- **15 cats across a hand-painted downy-fur cast** — **13 playable cats** (8 starters + 4
+  unlockable + special **Banana Cat**, a crease-locked 3D-painted banana-suited kitten that refuses
+  other costumes), plus Pouf the companion and Boiler Cat — built on the refreshed downy-fur kitten
+  rig (`kitten_recolored.glb`) with 14 hand-painted coats, glossy dark eyes, 12 emotes and a
+  re-authored Scuba dance.
 - **Four walkable third-person lounges** (Warm Laundry, Rooftop Café, Aquarium, Piano Den) with
   treats, photo spots, mirrors to the wardrobe and places for pals.
-- **Wardrobe & shop** — 12 costume sets / 26 pieces, 6 trails, try-before-buy, permanent unlocks,
-  zero pay-to-win stats.
+- **Wardrobe & shop** — 12 costume sets / 26 pieces (including **Chicken Wings** & **Keynote Bow
+  Tie**, strap-free backpack/box fits, and **Try On / Equip → Remove** toggles), 6 trails,
+  permanent unlocks, zero pay-to-win stats.
 - **Local co-op rooms** — private six-character loopback rooms for up to four pals on one Mac/PC,
   with a small authoritative Godot ENet server for headless/Linux hosting.
 - **Comfort & accessibility** — EN/FR with live language switching, camera sensitivity/invert,
   reduced motion/effects, text scaling, fullscreen, per-bus volumes + mute, keyboard/mouse and
   controller parity, recolour/notification options, built-in controls reference.
-- **Complete offline product** — checkpoints, save recovery, settings, photos, installer and
-  portable builds. No account, telemetry or online dependency for play.
+- **Complete offline product + optional Windows auto-updater** — checkpoints, save recovery,
+  settings, photos, installer and portable builds across Windows, macOS Universal, and Linux. No
+  account, telemetry or online dependency for play; standalone Windows builds check GitHub Releases
+  on launch and self-update cleanly (fail-silent offline).
 
 <p align="center">
   <img src="docs/images/gameplay.jpg" alt="Gameplay start: the cat on a safe pad, with the perimeter route and tactile props ahead" width="49%">
@@ -86,25 +91,28 @@ Published builds live on the GitHub **Releases** page:
 
 | Platform | File | Notes |
 |---|---|---|
-| Windows 10/11 (x64) | `KittenTower-1.0.0-Setup.exe` / `KittenTower-1.0.0-windows.zip` | Installer or portable ZIP; unsigned (SmartScreen may warn). |
-| macOS 11+ (Apple Silicon) / 10.15+ (Intel) | `KittenTower-1.0.0-macOS-universal.pkg` (or `…-macOS-universal.zip`) | Universal 2 app; ad-hoc signed, **not notarized** (no paid Apple Developer ID) — Gatekeeper asks once. See [`docs/BUILD_AND_RELEASE.md`](docs/BUILD_AND_RELEASE.md#macos). |
-| Linux (headless co-op server) | `KittenTower-1.0.0-linux-server.zip` | Dedicated room server; the player client is Windows/macOS only. |
-| Checksums | `SHA256SUMS.txt` (release asset) and in `dist/` on the build machine | Verify downloads. |
+| Windows 10/11 (x64) | `KittenTower-0.1.2-Setup.exe` / `KittenTower-0.1.2-windows.zip` | Installer or portable ZIP; unsigned (SmartScreen may warn). Includes built-in GitHub Releases auto-updater. |
+| macOS 11+ (Apple Silicon) / 10.15+ (Intel) | `KittenTower-0.1.2-macOS-universal.pkg` (or `…-macOS-universal.zip`) | Universal 2 app; ad-hoc signed, **not notarized** (no paid Apple Developer ID) — Gatekeeper asks once. See [`docs/BUILD_AND_RELEASE.md`](docs/BUILD_AND_RELEASE.md#2-macos-mac-based-developers--native-path). |
+| Linux Desktop (x86_64) | `KittenTower-0.1.2-linux-x86_64.zip` | Self-contained 64-bit Linux player client (Vulkan Forward+; `KittenTower.x86_64` shipped `0755`). |
+| Linux (headless co-op server) | `KittenTower-0.1.2-linux-server.zip` | Dedicated headless ENet co-op room server (`KittenTowerServer.x86_64` shipped `0755`). |
+| Checksums & metadata | `SHA256SUMS.txt` / `BUILD_INFO.json` | SHA-256 manifest and build provenance for every published artifact. |
 
-**macOS caveat, honestly:** the Mac app was cross-compiled and structurally audited on Windows; it
-has not yet been launched on a real Mac in our environment. Runtime on macOS is pending a friend/owner
-test. First launch after download requires macOS Gatekeeper approval (Control-click → Open, or
-System Settings → Privacy & Security → Open Anyway) because the app is not notarized. The `.pkg`
-postinstall and the ZIP's `Install KittenTower.command` handle quarantine removal/local signing.
-Likewise, **Steam is not configured** (no AppID/depot credentials supplied — the Steam preset is
-config-gated and fail-closed).
+**macOS & Linux caveat, honestly:** the macOS Universal app and Linux x86_64 builds are
+cross-exported and structurally/PCK audited on our Windows release host; runtime on native Mac and
+Linux hardware is pending teammate/friend verification. On macOS, first launch after download
+requires Gatekeeper approval (Control-click → Open, or System Settings → Privacy & Security → Open
+Anyway) because the app is ad-hoc signed and not notarized; the `.pkg` postinstall and the ZIP's
+`Install KittenTower.command` handle quarantine removal and local re-signing. On Linux, unzip and
+run `./KittenTower.x86_64` (`chmod +x` is already embedded in the ZIP; requires a Vulkan-capable
+GPU driver). Likewise, **Steam is not configured** (no AppID/depot credentials supplied — the Steam
+preset is config-gated and fail-closed).
 
 ## Repository map
 
 ```
 kitties/
-├─ project.godot, export_presets.cfg   Godot project + Windows / Steam / Linux server / macOS presets
-├─ core/            Autoloads: app boot, Game state, Save, Settings, Audio director, Input, Loc
+├─ project.godot, export_presets.cfg   Godot project + Windows / Steam / Linux Desktop / Linux Server / macOS presets
+├─ core/            Autoloads: app boot, Game state, Save, Settings, Audio director, Input, Loc, AutoUpdater
 ├─ game/
 │  ├─ tower/        gameplay_world.gd — the streaming endless climb
 │  ├─ rooms/        section layout/ring route, safe pads, themed tower shaft, room shell
@@ -144,7 +152,7 @@ is in [`docs/REPO_MAP.md`](docs/REPO_MAP.md).
 | [`docs/ASSET_PROVENANCE.md`](docs/ASSET_PROVENANCE.md) | Where art, audio, cats, fonts and code came from and the licensing rules. |
 | [`docs/DESIGN.md`](docs/DESIGN.md) · [`docs/AUDIO_REPORT.md`](docs/AUDIO_REPORT.md) · [`docs/OPERATIONS.md`](docs/OPERATIONS.md) | UI design system · audio inventory · historical release/operations runbook (detailed, long). |
 | [`tools/README.md`](tools/README.md) · [`tests/README.md`](tests/README.md) | Script-by-script and test-by-test index. |
-| [`RELEASE_NOTES.md`](RELEASE_NOTES.md) · [`CHANGELOG.md`](CHANGELOG.md) | What shipped in 1.0.0 and how the project got here. |
+| [`RELEASE_NOTES.md`](RELEASE_NOTES.md) · [`CHANGELOG.md`](CHANGELOG.md) | What shipped in `v0.1.2` (`v0.1.0`–`v0.1.2` beta releases) and how the project got here. |
 
 ## Working on the project
 
@@ -157,9 +165,10 @@ is in [`docs/REPO_MAP.md`](docs/REPO_MAP.md).
   `builds/`, `.godot/`), secrets, or large engine binaries — `.gitignore` handles them, but please
   double-check `git status` before pushing. **`.env`, certificates and signing keys must never be
   committed.**
-- This is a finished, playable 1.0.0 product with a lot of history. `docs/OPERATIONS.md` and the
-  ignored `redo-state/` folder are the long historical record from the rebuild; you do not need them
-  to start. The docs above are the curated, current guide for developers.
+- This is a complete, playable product (`v0.1.2` public beta series) with a rich rebuild history.
+  `docs/OPERATIONS.md` and the ignored `redo-state/` folder are the long historical record from the
+  initial rebuild; you do not need them to start. The docs above are the curated, current guide for
+  developers.
 
 ## License
 

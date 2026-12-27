@@ -140,12 +140,20 @@ if (-not $VerifyOnly) {
 }
 
 # --- audits ------------------------------------------------------------------
+function Invoke-Py([string[]]$PyArgs) {
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        & py -3 @PyArgs
+    } else {
+        & python @PyArgs
+    }
+}
+
 $auditPy = Join-Path $PSScriptRoot 'audit_macos.py'
 $auditArgs = @($auditPy, '--root', $root, '--zip', $dest, '--extract-pck', $pckExtract,
     '--json-out', (Join-Path $logDirFull 'mac-audit.json'), '--log', (Join-Path $logDirFull 'mac-audit.log'))
 $prevEap = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'
-& python @auditArgs
+Invoke-Py $auditArgs
 $macAuditCode = $LASTEXITCODE
 $ErrorActionPreference = $prevEap
 if ($macAuditCode -ne 0) { throw "macOS audit failed (exit $macAuditCode). See $(Join-Path $logDirFull 'mac-audit.log')" }
@@ -155,7 +163,7 @@ $pckArgs = @((Join-Path $PSScriptRoot 'audit_pck.py'), '--root', $root, '--profi
     '--json-out', (Join-Path $logDirFull 'pck-audit-macos.json'), '--log', (Join-Path $logDirFull 'pck-audit-macos.log'))
 $prevEap = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'
-& python @pckArgs > $null
+Invoke-Py $pckArgs > $null
 $pckAuditCode = $LASTEXITCODE
 $ErrorActionPreference = $prevEap
 if ($pckAuditCode -ne 0) { throw "macOS PCK audit failed (exit $pckAuditCode). See $(Join-Path $logDirFull 'pck-audit-macos.log')" }

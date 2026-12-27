@@ -8,6 +8,7 @@ sha256), PackageInfo contract, scripts, and comparison with the signed stage app
 import gzip
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -16,7 +17,19 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PKG = ROOT / "dist" / "KittenTower-1.0.0-macOS-universal.pkg"
+
+
+def detect_version() -> str:
+    proj = ROOT / "project.godot"
+    if proj.is_file():
+        m = re.search(r'config/version="([^"]+)"', proj.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return m.group(1)
+    return "0.1.2"
+
+
+VERSION = detect_version()
+PKG = ROOT / "dist" / f"KittenTower-{VERSION}-macOS-universal.pkg"
 MAN = json.loads((ROOT / "redo-state" / "macos" / "stage_manifest.json").read_text(encoding="utf-8"))
 SUP = ROOT / "tools" / "mac_support"
 
@@ -61,14 +74,14 @@ def main() -> int:
         # ---- PackageInfo / Distribution ----
         pi = ET.parse(inner / "PackageInfo").getroot()
         ck(pi.attrib.get("identifier") == "com.kittentower.game", "pkg identifier", pi.attrib.get("identifier", ""))
-        ck(pi.attrib.get("version") == "1.0.0", "pkg version", pi.attrib.get("version", ""))
+        ck(pi.attrib.get("version") == VERSION, "pkg version", pi.attrib.get("version", ""))
         ck(pi.attrib.get("install-location") == "/Applications", "pkg install-location", pi.attrib.get("install-location", ""))
         ck(pi.attrib.get("auth") == "root", "pkg auth root")
         sc = {el.attrib.get("file"): el.attrib.get("timeout") for el in pi.findall("./scripts/*")}
         ck(sc.get("./preinstall") and sc.get("./postinstall"), "PackageInfo scripts", json.dumps(sc))
         dist = (tmp / "Distribution").read_text(encoding="utf-8", errors="replace")
         ck("x86_64,arm64" in dist, "Distribution hostArchitectures x86_64,arm64")
-        ck('id="com.kittentower.game"' in dist and 'version="1.0.0"' in dist, "Distribution pkg-ref id/version")
+        ck('id="com.kittentower.game"' in dist and f'version="{VERSION}"' in dist, "Distribution pkg-ref id/version")
         ck("<title>Kitten Tower</title>" in dist, "Distribution title")
         # ---- Payload ----
         payload = parse_odc(gzip.decompress((inner / "Payload").read_bytes()))

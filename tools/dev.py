@@ -121,7 +121,7 @@ def default_preset() -> str:
         return "macOS Universal"
     if IS_WIN:
         return "Windows Portable"
-    return "Linux Server"
+    return "Linux Desktop"
 
 
 # ---------------------------------------------------------------------------
@@ -213,8 +213,8 @@ SUITES: dict[str, dict] = {
         "what": "camera look, camera-relative WASD, V recenter, safe-pad checkpoints + respawn/continue",
     },
     "legacy_cat": {
-        "scene": "res://tests/legacy_cat_smoke.tscn", "markers": ["LEGACY_SMOKE_SUMMARY ok=14 failed=0", "LEGACY_SMOKE_DISTINCT PASS cats=14"],
-        "what": "all 14 cats build on the shared clean-rig kitten, distinct silhouettes/parts, one tail, skins + Scuba clip",
+        "scene": "res://tests/legacy_cat_smoke.tscn", "markers": ["LEGACY_SMOKE_SUMMARY ok=15 failed=0", "LEGACY_SMOKE_DISTINCT PASS cats=15"],
+        "what": "all 15 cats (14 shared downy-fur rig + special Banana Cat), distinct skins, no-cosmetics rule, Scuba clip",
     },
     "systems": {
         "scene": "res://tests/systems_smoke.tscn", "markers": ["SYSTEMS_SMOKE PASS"],
@@ -418,6 +418,8 @@ def cmd_build(args: argparse.Namespace) -> int:
         out = ROOT / "builds" / "windows" / "KittenTower.exe"
     elif preset == "macOS Universal":
         out = ROOT / "builds" / "mac" / "KittenTower.zip"
+    elif preset == "Linux Desktop":
+        out = ROOT / "builds" / "linux" / "KittenTower.x86_64"
     elif preset == "Linux Server":
         out = ROOT / "builds" / "linux-server" / "KittenTowerServer.x86_64"
     elif preset == "Steam Windows":
@@ -504,9 +506,9 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--fail-fast", action="store_true", help="stop at first failing suite")
     t.set_defaults(func=cmd_test)
 
-    b = sub.add_parser("build", help="export a runnable build (default: macOS Universal on macOS, Windows Portable on Windows, Linux Server elsewhere)")
+    b = sub.add_parser("build", help="export a runnable build (default: macOS Universal on macOS, Windows Portable on Windows, Linux Desktop elsewhere)")
     b.add_argument("--godot", default=argparse.SUPPRESS)
-    b.add_argument("--preset", default=None, help="export preset name (macOS Universal, Windows Portable, Steam Windows, Linux Server); default depends on your OS")
+    b.add_argument("--preset", default=None, help="export preset name (macOS Universal, Windows Portable, Linux Desktop, Steam Windows, Linux Server); default depends on your OS")
     b.add_argument("--out", default=None, help="output path relative to repo root")
     b.set_defaults(func=cmd_build)
 

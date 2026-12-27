@@ -11,7 +11,7 @@ config/icon="res://assets/icons/icon.svg"
 boot_splash/show_image=false
 boot_splash/bg_color=Color(0.98, 0.93, 0.86, 1)
 config/quit_on_go_back=false
-config/version="0.1.1"
+config/version="0.1.2"
 
 [autoload]
 

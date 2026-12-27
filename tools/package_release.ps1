@@ -1,14 +1,15 @@
-# Kitten Tower - full release packaging for Windows + Linux server + Steam depot.
+# Kitten Tower - full release packaging for Windows + Linux Desktop + Linux server + Steam depot.
 #
 # Usage (from anywhere):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\package_release.ps1
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\package_release.ps1 -OutputRoot dist\coop\stage -LogDir redo-state\coop\stage
 #
 # Pipeline:
-#   1. tools/export_release.ps1 -> <OutputRoot>\windows, \steam, \linux-server
+#   1. tools/export_release.ps1 -> <OutputRoot>\windows, \steam, \linux, \linux-server
 #   2. BUILD_INFO.json (+ copies of RELEASE_NOTES.md / THIRD_PARTY_NOTICES.txt when present)
 #   3. portable ZIP (KittenTower-<ver>-windows.zip)
-#   4. Linux server README + ZIP (KittenTower-<ver>-linux-server.zip)
+#   3b. Linux Desktop README + Unix-mode ZIP (KittenTower-<ver>-linux-x86_64.zip)
+#   4. Linux server README + Unix-mode ZIP (KittenTower-<ver>-linux-server.zip)
 #   5. NSIS installer (KittenTower-<ver>-Setup.exe) via tools/installer.nsi and
 #      the NSIS 3.13 cached under _legacy/pre-redo-*/tools/cache/nsis (or -NsisDir)
 #   6. Steam depot folder: config-gated; without STEAM_APP_ID (-SteamAppId or env)
@@ -28,6 +29,7 @@ param(
     [string]$Version = '',
     [switch]$SkipExport,
     [switch]$SkipInstaller,
+    [switch]$SkipLinuxClient,
     [switch]$SkipServer,
     [switch]$SkipAudit,
     [switch]$NoOwnerCatRequirement,
@@ -76,14 +78,52 @@ if (-not $Version) {
         if ($pt -match 'config/version="([^"]+)"') { $Version = $Matches[1] }
     }
 }
-if (-not $Version) { $Version = '1.0.0' }
+if (-not $Version) { $Version = '0.1.2' }
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "Version must be x.y.z, got '$Version'." }
+
+function Invoke-PyScript([string[]]$PyArgs) {
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        & py -3 @PyArgs
+    } else {
+        & python @PyArgs
+    }
+}
+
+function New-UnixModeZip([string]$SourceDir, [string]$DestZip) {
+    if (Test-Path -LiteralPath $DestZip) { Remove-Item -LiteralPath $DestZip -Force }
+    $pyCode = @'
+import os, shutil, sys, time, zipfile
+from pathlib import Path
+src_dir, dst_zip = Path(sys.argv[1]), Path(sys.argv[2])
+mtime = time.localtime()[:6]
+with zipfile.ZipFile(dst_zip, 'w', zipfile.ZIP_DEFLATED, compresslevel=6, allowZip64=True) as z:
+    for f in sorted(p for p in src_dir.rglob('*') if p.is_file()):
+        rel = f.relative_to(src_dir).as_posix()
+        is_exec = rel.endswith('.x86_64') or rel.endswith('.sh')
+        mode = 0o100755 if is_exec else 0o100644
+        zi = zipfile.ZipInfo(rel, mtime)
+        zi.create_system = 3
+        zi.external_attr = (mode << 16)
+        zi.compress_type = zipfile.ZIP_DEFLATED
+        zi.file_size = f.stat().st_size
+        with f.open('rb') as r, z.open(zi, 'w') as w:
+            shutil.copyfileobj(r, w)
+'@
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        $pyCode | & py -3 - $SourceDir $DestZip
+    } else {
+        $pyCode | & python - $SourceDir $DestZip
+    }
+    if ($LASTEXITCODE -ne 0) { throw "Unix-mode ZIP creation failed for $DestZip (exit $LASTEXITCODE)." }
+}
 
 $winDir = Join-Path $outputRootFull 'windows'
 $steamDir = Join-Path $outputRootFull 'steam'
+$linuxDir = Join-Path $outputRootFull 'linux'
 $serverDir = Join-Path $outputRootFull 'linux-server'
 $buildInfoPath = Join-Path $outputRootFull 'BUILD_INFO.json'
 $portableZip = Join-Path $outputRootFull ("KittenTower-{0}-windows.zip" -f $Version)
+$linuxZip = Join-Path $outputRootFull ("KittenTower-{0}-linux-x86_64.zip" -f $Version)
 $serverZip = Join-Path $outputRootFull ("KittenTower-{0}-linux-server.zip" -f $Version)
 $setupExe = Join-Path $outputRootFull ("KittenTower-{0}-Setup.exe" -f $Version)
 $blockerPath = Join-Path $outputRootFull 'STEAM_BLOCKER.md'
@@ -106,22 +146,30 @@ if (-not $SkipExport) {
         OutputRoot = $OutputRoot
         LogDir = $LogDir
     }
+    if ($SkipLinuxClient) { $exportArgs['SkipLinuxClient'] = $true }
     if ($SkipServer) { $exportArgs['SkipServer'] = $true }
     if ($Godot) { $exportArgs['Godot'] = $Godot }
     & $exportScript @exportArgs
     if ($LASTEXITCODE -ne 0) { throw "export_release.ps1 failed (exit $LASTEXITCODE)." }
     $presetsBuilt = @('Windows Portable', 'Steam Windows')
+    if (-not $SkipLinuxClient) { $presetsBuilt += 'Linux Desktop' }
     if (-not $SkipServer) { $presetsBuilt += 'Linux Server' }
     Add-Step 'export' 'PASS'
 } else {
     Add-Step 'export' 'SKIPPED'
     if (Test-Path -LiteralPath $winDir) { $presetsBuilt += 'Windows Portable' }
     if (Test-Path -LiteralPath $steamDir) { $presetsBuilt += 'Steam Windows' }
+    if (-not $SkipLinuxClient -and (Test-Path -LiteralPath $linuxDir)) { $presetsBuilt += 'Linux Desktop' }
     if (-not $SkipServer -and (Test-Path -LiteralPath $serverDir)) { $presetsBuilt += 'Linux Server' }
 }
 
 foreach ($required in @((Join-Path $winDir 'KittenTower.exe'), (Join-Path $winDir 'KittenTower.pck'), (Join-Path $steamDir 'KittenTower.exe'), (Join-Path $steamDir 'KittenTower.pck'))) {
     if (-not (Test-Path -LiteralPath $required)) { throw "Required exported artifact missing: $required" }
+}
+if (-not $SkipLinuxClient) {
+    foreach ($required in @((Join-Path $linuxDir 'KittenTower.x86_64'), (Join-Path $linuxDir 'KittenTower.pck'))) {
+        if (-not (Test-Path -LiteralPath $required)) { throw "Required Linux client artifact missing: $required" }
+    }
 }
 if (-not $SkipServer) {
     foreach ($required in @((Join-Path $serverDir 'KittenTowerServer.x86_64'), (Join-Path $serverDir 'KittenTowerServer.pck'))) {
@@ -132,7 +180,9 @@ if (-not $SkipServer) {
 # --- 2. stage docs + BUILD_INFO ---------------------------------------------
 $notesCopied = $false
 $noticesCopied = $false
-foreach ($sub in @('windows', 'steam')) {
+$docSubs = @('windows', 'steam')
+if (-not $SkipLinuxClient) { $docSubs += 'linux' }
+foreach ($sub in $docSubs) {
     $dir = Join-Path $outputRootFull $sub
     $srcNotes = Join-Path $root 'RELEASE_NOTES.md'
     if (Test-Path -LiteralPath $srcNotes) {
@@ -168,6 +218,10 @@ $payloadSpecs = @(
     @{ Rel = 'steam/KittenTower.exe'; Required = $true },
     @{ Rel = 'steam/KittenTower.pck'; Required = $true }
 )
+if (-not $SkipLinuxClient) {
+    $payloadSpecs += @{ Rel = 'linux/KittenTower.x86_64'; Required = $true }
+    $payloadSpecs += @{ Rel = 'linux/KittenTower.pck'; Required = $true }
+}
 if (-not $SkipServer) {
     $payloadSpecs += @{ Rel = 'linux-server/KittenTowerServer.x86_64'; Required = $true }
     $payloadSpecs += @{ Rel = 'linux-server/KittenTowerServer.pck'; Required = $true }
@@ -209,6 +263,9 @@ Write-Utf8NoBom $buildInfoPath (($buildInfo | ConvertTo-Json -Depth 8) + "`n")
 foreach ($sub in @('windows', 'steam')) {
     Copy-Item -LiteralPath $buildInfoPath -Destination (Join-Path (Join-Path $outputRootFull $sub) 'BUILD_INFO.json') -Force
 }
+if (-not $SkipLinuxClient) {
+    Copy-Item -LiteralPath $buildInfoPath -Destination (Join-Path $linuxDir 'BUILD_INFO.json') -Force
+}
 if (-not $SkipServer) {
     Copy-Item -LiteralPath $buildInfoPath -Destination (Join-Path $serverDir 'BUILD_INFO.json') -Force
 }
@@ -219,6 +276,35 @@ if (Test-Path -LiteralPath $portableZip) { Remove-Item -LiteralPath $portableZip
 Compress-Archive -Path (Join-Path $winDir '*') -DestinationPath $portableZip -CompressionLevel Optimal
 if (-not (Test-Path -LiteralPath $portableZip) -or (Get-Item -LiteralPath $portableZip).Length -le 0) { throw "Portable ZIP not created: $portableZip" }
 Add-Step 'portable_zip' 'PASS'
+
+# --- 3b. Linux Desktop player README + Unix-mode ZIP -------------------------
+if (-not $SkipLinuxClient) {
+    $linuxReadme = @'
+Kitten Tower - Linux Desktop player build (x86_64)
+==================================================
+This package contains the self-contained Godot 4.7.2 Linux x86_64 player build:
+  KittenTower.x86_64         native Linux x86_64 binary (Vulkan Forward+, executable 0755)
+  KittenTower.pck            game pack loaded alongside the binary
+  RELEASE_NOTES.md           release notes & controls
+  THIRD_PARTY_NOTICES.txt    third-party engine/font notices
+  BUILD_INFO.json            build/version metadata
+
+Run (from this directory):
+  chmod +x KittenTower.x86_64   # already 0755 in the ZIP, safe if your unzip tool stripped it
+  ./KittenTower.x86_64
+
+Requirements:
+  - 64-bit Linux (x86_64, glibc) with a Vulkan-capable GPU/driver (Mesa RADV/ANV or NVIDIA)
+  - X11 or Wayland desktop session and PipeWire / PulseAudio / ALSA audio
+
+Saves & photos:
+  ~/.local/share/godot/app_userdata/Kitten Tower/
+'@
+    Write-Utf8NoBom (Join-Path $linuxDir 'LINUX_README.txt') ($linuxReadme.Replace("`r`n", "`n") + "`n")
+    New-UnixModeZip $linuxDir $linuxZip
+    if (-not (Test-Path -LiteralPath $linuxZip) -or (Get-Item -LiteralPath $linuxZip).Length -le 0) { throw "Linux Desktop ZIP not created: $linuxZip" }
+    Add-Step 'linux_desktop_zip' 'PASS'
+}
 
 # --- 4. Linux server README + ZIP -------------------------------------------
 if (-not $SkipServer) {
@@ -261,8 +347,7 @@ Offline play is complete without this server. Real public deployment, domain
 and credentials are owner-only decisions.
 '@
     Write-Utf8NoBom (Join-Path $serverDir 'SERVER_README.txt') ($serverReadme.Replace("`r`n", "`n") + "`n")
-    if (Test-Path -LiteralPath $serverZip) { Remove-Item -LiteralPath $serverZip -Force }
-    Compress-Archive -Path (Join-Path $serverDir '*') -DestinationPath $serverZip -CompressionLevel Optimal
+    New-UnixModeZip $serverDir $serverZip
     if (-not (Test-Path -LiteralPath $serverZip) -or (Get-Item -LiteralPath $serverZip).Length -le 0) { throw "Linux server ZIP not created: $serverZip" }
     Add-Step 'linux_server_zip' 'PASS'
 }
@@ -408,11 +493,11 @@ foreach ($top in @('BUILD_INFO.json', 'STEAM_BLOCKER.md')) {
     $p = Join-Path $outputRootFull $top
     if (Test-Path -LiteralPath $p) { $filesToHash += $p }
 }
-foreach ($name in @(("KittenTower-{0}-windows.zip" -f $Version), ("KittenTower-{0}-linux-server.zip" -f $Version), ("KittenTower-{0}-Setup.exe" -f $Version))) {
+foreach ($name in @(("KittenTower-{0}-windows.zip" -f $Version), ("KittenTower-{0}-linux-x86_64.zip" -f $Version), ("KittenTower-{0}-linux-server.zip" -f $Version), ("KittenTower-{0}-Setup.exe" -f $Version))) {
     $p = Join-Path $outputRootFull $name
     if (Test-Path -LiteralPath $p) { $filesToHash += $p }
 }
-foreach ($sub in @('windows', 'steam', 'linux-server')) {
+foreach ($sub in @('windows', 'steam', 'linux', 'linux-server')) {
     $dir = Join-Path $outputRootFull $sub
     if (Test-Path -LiteralPath $dir) {
         foreach ($file in (Get-ChildItem -LiteralPath $dir -Recurse -File)) { $filesToHash += $file.FullName }
@@ -440,17 +525,17 @@ $auditPassed = $false
 $auditJson = Join-Path $logDirFull 'release-audit.json'
 $auditLog = Join-Path $logDirFull 'release-audit.log'
 if (-not $SkipAudit) {
-    $python = 'python'
     $auditScript = Join-Path $PSScriptRoot 'audit_release.py'
     $auditArgs = @($auditScript, '--root', $root, '--output-root', $outputRootFull, '--version', $Version, '--json-out', $auditJson, '--log', $auditLog)
     if ($steamConfigured) { $auditArgs += '--steam-configured' }
+    if ($SkipLinuxClient) { $auditArgs += '--skip-linux-client' }
     if ($SkipServer) { $auditArgs += '--skip-server' }
     if ($SkipInstaller) { $auditArgs += '--skip-installer' }
     if ($NoOwnerCatRequirement) { $auditArgs += @('--no-require-owner-cat-assets', '--no-require-owner-skins') }
     if ($IncludeMacOS) { $auditArgs += '--include-macos' }
     $prevEap = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
-    & $python @auditArgs
+    Invoke-PyScript $auditArgs
     $auditCode = $LASTEXITCODE
     $ErrorActionPreference = $prevEap
     if ($auditCode -ne 0) {
@@ -483,9 +568,12 @@ $summary = [ordered]@{
         windows_pck = Join-Path $winDir 'KittenTower.pck'
         steam_exe = Join-Path $steamDir 'KittenTower.exe'
         steam_pck = Join-Path $steamDir 'KittenTower.pck'
+        linux_exe = if (-not $SkipLinuxClient) { Join-Path $linuxDir 'KittenTower.x86_64' } else { '' }
+        linux_pck = if (-not $SkipLinuxClient) { Join-Path $linuxDir 'KittenTower.pck' } else { '' }
         server_exe = if (-not $SkipServer) { Join-Path $serverDir 'KittenTowerServer.x86_64' } else { '' }
         server_pck = if (-not $SkipServer) { Join-Path $serverDir 'KittenTowerServer.pck' } else { '' }
         portable_zip = $portableZip
+        linux_zip = if (-not $SkipLinuxClient) { $linuxZip } else { '' }
         server_zip = if (-not $SkipServer) { $serverZip } else { '' }
         installer = if (-not $SkipInstaller) { $setupExe } else { '' }
         manifest = $manifestPath

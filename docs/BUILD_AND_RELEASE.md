@@ -3,10 +3,11 @@
 This page covers exporting for each platform, signing/installers, and publishing a GitHub Release.
 For day-to-day "just run it" work, stay in [`DEVELOPMENT.md`](DEVELOPMENT.md).
 
-**Current release:** `v1.0.0` — published on the repository's GitHub **Releases** page with:
-Windows installer + portable ZIP, macOS Universal `.pkg` + signed `.zip`, Linux headless server ZIP,
-`SHA256SUMS.txt`, `BUILD_INFO.json`, and release notes. The built artifacts are **never committed**
-(`dist/` and `builds/` are git-ignored) — GitHub Releases is the distribution channel.
+**Current release:** `v0.1.2` — published on the repository's GitHub **Releases** page with:
+Windows installer + portable ZIP, macOS Universal `.pkg` + signed `.zip`, Linux Desktop x86_64
+player ZIP, Linux headless server ZIP, `SHA256SUMS.txt`, `BUILD_INFO.json`, and release notes. The
+built artifacts are **never committed** (`dist/` and `builds/` are git-ignored) — GitHub Releases is
+the distribution channel.
 
 ---
 
@@ -14,10 +15,11 @@ Windows installer + portable ZIP, macOS Universal `.pkg` + signed `.zip`, Linux 
 
 | Preset name | Platform | Typical output | Notes |
 |---|---|---|---|
-| `Windows Portable` | Windows Desktop x86_64 | `KittenTower.exe` + `KittenTower.pck` | Player client. Unsigned (SmartScreen may warn). |
+| `Windows Portable` | Windows Desktop x86_64 | `KittenTower.exe` + `KittenTower.pck` | Player client. Unsigned (SmartScreen may warn). Includes `AutoUpdater`. |
 | `Steam Windows` | Windows Desktop x86_64 | `steam/KittenTower.exe` + `.pck` | Same game, `steam_target` feature. **Steam is not configured**; package scripts fail closed without owner-supplied AppID/depot/SDK. No Steamworks integration ships. |
-| `Linux Server` | Linux x86_64 | `KittenTowerServer.x86_64` + `.pck` | Headless co-op room server only (`server_entry.tscn`); **not** a Linux player build. |
-| `macOS Universal` | macOS (Universal 2: arm64 + x86_64) | `KittenTower.zip` / `KittenTower.app` | Universal app, bundle id `com.kittentower.game`, version 1.0.0, `icon.icns`. Godot's raw export is **unsigned**; see §3 for signing/packaging. |
+| `Linux Desktop` | Linux x86_64 | `linux/KittenTower.x86_64` + `.pck` | Player client (Vulkan Forward+). Packaged with Unix `0755` permissions into `KittenTower-<ver>-linux-x86_64.zip`. |
+| `Linux Server` | Linux x86_64 | `linux-server/KittenTowerServer.x86_64` + `.pck` | Headless co-op room server only (`server_entry.tscn`, `coop_server` feature). |
+| `macOS Universal` | macOS (Universal 2: arm64 + x86_64) | `KittenTower.zip` / `KittenTower.app` | Universal app, bundle id `com.kittentower.game`, version `0.1.2`, `icon.icns`. Godot's raw export is **unsigned**; see §2 for signing/packaging. |
 
 All presets exclude the same local-only things from the PCK (`tests/*`, `tools/*`, docs, archives,
 `assets_src/*`, references, server code in client builds, etc.). **Never loosen these exclude
@@ -64,12 +66,12 @@ What it does on the Mac (Apple tools only — no rcodesign/embala needed):
    "Kitten Tower", bundle id/version/icon, min macOS arm64 11.00 + x86_64 10.15).
 3. Ad-hoc signs with Apple's own **`codesign --force --deep --sign - KittenTower.app`** and verifies
    `codesign --verify --deep --strict --verbose=2`. (`lipo -archs` reports arm64 + x86_64.)
-4. Produces in `builds/mac/release/`:
-   - `KittenTower-1.0.0-macOS-universal.zip` — signed app + `Install KittenTower.command` +
+4. Produces in `builds/mac/release/` (using the current `config/version` from `project.godot`, e.g. `0.1.2`):
+   - `KittenTower-0.1.2-macOS-universal.zip` — signed app + `Install KittenTower.command` +
      `READ-ME-Mac.txt`
-   - `KittenTower-1.0.0-macOS-universal.dmg` — signed app + `Applications` symlink +
+   - `KittenTower-0.1.2-macOS-universal.dmg` — signed app + `Applications` symlink +
      install command + README (drag to Applications or run the command)
-   - `KittenTower-1.0.0-macOS-universal.pkg` — native component package via `pkgbuild`, installing
+   - `KittenTower-0.1.2-macOS-universal.pkg` — native component package via `pkgbuild`, installing
      to `/Applications` with our preinstall (quit a running copy) and postinstall (clear quarantine,
      re-sign ad-hoc, touch); unsigned installer package.
    - `SHA256SUMS-macOS.txt`, `mac_native_manifest.json`.
@@ -171,17 +173,19 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\clean_install.ps1
 
 ---
 
-## 4. Linux headless server
+## 4. Linux Desktop player & headless server
 
-- Preset `Linux Server` exports `KittenTowerServer.x86_64` + PCK. It boots into
-  `server/server_entry.tscn` (node `CoopNet`), not the player. Bundle/README in
-  `tools/package_release.ps1` → `KittenTower-1.0.0-linux-server.zip` (83.4 MB).
-- Manual export: `python3 tools/dev.py build --preset "Linux Server"` → `builds/linux-server/`.
-- Run: `./KittenTowerServer.x86_64 --headless --port 28700` (see `server/COOP_PROTOCOL.md` and
-  `docs/OPERATIONS.md §3/§10`). Co-op is designed for **local loopback** rooms; the server is an
-  optional LAN/dev convenience. It has been PCK-audited and entry-point-tested on Windows; it has
-  **not** been run on a real Linux host in the build environment. Mac devs: you can run the server
-  from source on macOS (`server/run_coop_server.gd`) for loopback tests.
+- **Player client (`Linux Desktop`):** exports `KittenTower.x86_64` + `KittenTower.pck` (Vulkan
+  Forward+, Jolt physics, OGG audio; saves under `~/.local/share/godot/app_userdata/Kitten Tower/`).
+  `tools/package_release.ps1` bundles it into `KittenTower-<ver>-linux-x86_64.zip` with Unix `0755`
+  permissions on `KittenTower.x86_64` plus `LINUX_README.txt`. Manual dev export:
+  `python3 tools/dev.py build --preset "Linux Desktop"` → `builds/linux/`.
+- **Headless co-op server (`Linux Server`):** exports `KittenTowerServer.x86_64` + PCK. It boots
+  into `server/server_entry.tscn` (node `CoopNet`), not the player. `tools/package_release.ps1` →
+  `KittenTower-<ver>-linux-server.zip` (`0755` executable + `SERVER_README.txt`).
+  Manual export: `python3 tools/dev.py build --preset "Linux Server"` → `builds/linux-server/`.
+  Run: `./KittenTowerServer.x86_64 --headless -- --port 28700` (see `server/COOP_PROTOCOL.md`).
+  Both Linux builds are PCK-audited on Windows; native Linux host verification is pending.
 
 ---
 
@@ -191,37 +195,39 @@ You can publish from the GitHub website (no CLI needed) or with `gh` if installe
 on macOS, then `gh auth login`). Write collaborators can publish releases on `AnwarMOUNIR/kitties`; **do not use
 GitHub Releases to attach secrets or internal archives** — only the public build artifacts.
 
-**What goes into a release** (v1.0.0 example — files are produced in `dist/` on the build host):
+**What goes into a release** (`v0.1.2` — files are produced in `dist/` on the build host):
 
 | Asset | Notes |
 |---|---|
-| `KittenTower-1.0.0-Setup.exe` | Windows installer (NSIS), unsigned (SmartScreen warning possible) |
-| `KittenTower-1.0.0-windows.zip` | Windows portable folder (exe + PCK + docs) |
-| `KittenTower-1.0.0-macOS-universal.pkg` | macOS installer, installs `KittenTower.app` to `/Applications` |
-| `KittenTower-1.0.0-macOS-universal.zip` | signed app + installer command + README (fallback) |
-| `KittenTower-1.0.0-linux-server.zip` | headless co-op server |
+| `KittenTower-0.1.2-windows.zip` | Windows portable folder (`exe` + `PCK` + docs). **Upload first** so `AutoUpdater` on older clients finds it first. |
+| `KittenTower-0.1.2-Setup.exe` | Windows installer (NSIS), unsigned (SmartScreen warning possible) |
+| `KittenTower-0.1.2-macOS-universal.pkg` | macOS installer, installs `KittenTower.app` to `/Applications` |
+| `KittenTower-0.1.2-macOS-universal.zip` | signed app + installer command + README (fallback) |
+| `KittenTower-0.1.2-linux-x86_64.zip` | Linux x86_64 player client (`0755` executable) |
+| `KittenTower-0.1.2-linux-server.zip` | Linux x86_64 headless co-op server (`0755` executable) |
 | `SHA256SUMS.txt` | checksums for all of the above + build metadata |
-| `BUILD_INFO.json` (optional) | build metadata, Mac signing/runtime flags |
+| `BUILD_INFO.json` | build metadata, platform/signing/runtime flags |
 
 (Do **not** upload `dist/macos/KittenTower.zip` — that is the raw unsigned export kept as a build
 input; nor `dist/clean-install/`.)
 
-**Via the website:** repo → **Releases → Draft a new release** → choose/create tag `v1.0.0` (target
-`main`) → title e.g. `Kitten Tower 1.0.0` → paste the relevant section of `RELEASE_NOTES.md` (or
+**Via the website:** repo → **Releases → Draft a new release** → choose/create tag `v0.1.2` (target
+`main`) → title e.g. `Kitten Tower v0.1.2` → paste the relevant section of `RELEASE_NOTES.md` (or
 attach it) → upload the assets above → **Publish release**. GitHub also provides auto source
 zip/tarballs.
 
 **Via `gh` (from a machine that has the built files):**
 
 ```bash
-gh release create v1.0.0 \
-  dist/KittenTower-1.0.0-Setup.exe dist/KittenTower-1.0.0-windows.zip \
-  dist/KittenTower-1.0.0-macOS-universal.pkg dist/KittenTower-1.0.0-macOS-universal.zip \
-  dist/KittenTower-1.0.0-linux-server.zip dist/SHA256SUMS.txt dist/BUILD_INFO.json \
-  --repo AnwarMOUNIR/kitties --target main --title "Kitten Tower 1.0.0" --notes-file RELEASE_NOTES.md
+gh release create v0.1.2 \
+  dist/KittenTower-0.1.2-windows.zip dist/KittenTower-0.1.2-Setup.exe \
+  dist/KittenTower-0.1.2-macOS-universal.pkg dist/KittenTower-0.1.2-macOS-universal.zip \
+  dist/KittenTower-0.1.2-linux-x86_64.zip dist/KittenTower-0.1.2-linux-server.zip \
+  dist/SHA256SUMS.txt dist/BUILD_INFO.json \
+  --repo AnwarMOUNIR/kitties --target main --title "Kitten Tower v0.1.2" --notes-file RELEASE_NOTES.md
 ```
 
-- Verify uploads: `gh release view v1.0.0 --repo AnwarMOUNIR/kitties` (assets + sizes) or the
+- Verify uploads: `gh release view v0.1.2 --repo AnwarMOUNIR/kitties` (assets + sizes) or the
   Releases page. Check GitHub's 2 GB per-asset limit (all our files are ≤ ~117 MB).
 - **Tag + version bump checklist for the next release:** update `config/version` in `project.godot`;
   `VERSION`/version strings in `content/catalog.gd`, `export_presets.cfg` (short/bundle version),

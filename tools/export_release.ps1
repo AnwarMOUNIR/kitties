@@ -1,4 +1,4 @@
-# Kitten Tower - release export (Windows Portable, Steam Windows, Linux Server).
+# Kitten Tower - release export (Windows Portable, Steam Windows, Linux Desktop, Linux Server).
 #
 # Usage (from anywhere):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\export_release.ps1
@@ -15,7 +15,8 @@
 param(
     [string]$OutputRoot = 'dist',
     [string]$LogDir = 'redo-state/coop',
-    [string[]]$Presets = @('Windows Portable', 'Steam Windows', 'Linux Server'),
+    [string[]]$Presets = @('Windows Portable', 'Steam Windows', 'Linux Desktop', 'Linux Server'),
+    [switch]$SkipLinuxClient,
     [switch]$SkipServer,
     [string]$Godot = ''
 )
@@ -92,16 +93,19 @@ if (-not (Test-Path -LiteralPath $templatesDir)) {
 $templateFiles = @{
     'Windows Portable' = 'windows_release_x86_64.exe'
     'Steam Windows' = 'windows_release_x86_64.exe'
+    'Linux Desktop' = 'linux_release.x86_64'
     'Linux Server' = 'linux_release.x86_64'
 }
 $artifactMap = @{
     'Windows Portable' = @{ Sub = 'windows'; Exe = 'KittenTower.exe'; Pck = 'KittenTower.pck' }
     'Steam Windows' = @{ Sub = 'steam'; Exe = 'KittenTower.exe'; Pck = 'KittenTower.pck' }
+    'Linux Desktop' = @{ Sub = 'linux'; Exe = 'KittenTower.x86_64'; Pck = 'KittenTower.pck' }
     'Linux Server' = @{ Sub = 'linux-server'; Exe = 'KittenTowerServer.x86_64'; Pck = 'KittenTowerServer.pck' }
 }
 
 $requested = @()
 foreach ($preset in $Presets) {
+    if ($SkipLinuxClient -and $preset -eq 'Linux Desktop') { continue }
     if ($SkipServer -and $preset -eq 'Linux Server') { continue }
     if (-not $artifactMap.ContainsKey($preset)) { throw "Unknown preset '$preset'." }
     if ($presetText -notmatch ('(?m)^name="' + [regex]::Escape($preset) + '"')) {

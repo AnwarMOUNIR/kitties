@@ -14,7 +14,7 @@ const SIGNATURE_EMOTE := {
 	"tigrou": "pose", "mochi": "wave", "flocon": "sleepy", "button": "keys",
 	"citron": "cheer", "ombre": "pose", "miette": "groom", "pistache": "spin",
 	"msemen-kitty": "stretch", "couscous-cat": "cheer", "microwave-kitty": "pose",
-	"boba-cat": "sleepy", "companion": "wave", "boiler-cat": "clap",
+	"boba-cat": "sleepy", "banana-cat": "spin", "companion": "wave", "boiler-cat": "clap",
 }
 
 var cat_def: Dictionary = {}

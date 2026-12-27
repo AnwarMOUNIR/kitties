@@ -23,11 +23,27 @@
 param(
     [string]$OutputRoot = 'dist',
     [string]$LogDir = 'redo-state/coop',
-    [string]$Version = '1.0.0'
+    [string]$Version = ''
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+if (-not $Version) {
+    $projectFile = Join-Path $root 'project.godot'
+    if (Test-Path -LiteralPath $projectFile) {
+        $pt = [IO.File]::ReadAllText($projectFile)
+        if ($pt -match 'config/version="([^"]+)"') { $Version = $Matches[1] }
+    }
+}
+if (-not $Version) { $Version = '0.1.2' }
+
+function Invoke-Py([string[]]$PyArgs) {
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        & py -3 @PyArgs
+    } else {
+        & python @PyArgs
+    }
+}
 function Full([string]$p) { if ([IO.Path]::IsPathRooted($p)) { [IO.Path]::GetFullPath($p) } else { [IO.Path]::GetFullPath((Join-Path $root $p)) } }
 $out = Full $OutputRoot
 $log = Full $LogDir
@@ -54,8 +70,9 @@ foreach ($doc in $docs) {
     $src = Join-Path $root $doc
     if (-not (Test-Path -LiteralPath $src)) { continue }
     $srcHash = Sha $src
-    foreach ($dir in @('windows', 'steam', 'macos')) {
+    foreach ($dir in @('windows', 'steam', 'linux', 'macos')) {
         $dstDir = Join-Path $out $dir
+        if (-not (Test-Path -LiteralPath $dstDir) -and $dir -ne 'macos') { continue }
         if (-not (Test-Path -LiteralPath $dstDir)) { New-Item -ItemType Directory -Force -Path $dstDir | Out-Null }
         $dst = Join-Path $dstDir $doc
         $old = if (Test-Path -LiteralPath $dst) { Sha $dst } else { '' }
@@ -68,10 +85,10 @@ Write-Output ("MAC_PACKAGE notes_synced=" + ($(if ($synced.Count) { $synced -joi
 $auditMac = Join-Path $PSScriptRoot 'audit_macos.py'
 $auditPkg = Join-Path $PSScriptRoot 'audit_macos_pkg.py'
 $pre = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-& python $auditMac --root $root --zip $pkgZip --extract-pck (Join-Path $out 'coop\mac-audit\KittenTower-final.pck') --json-out (Join-Path $log 'mac-audit-final.json') --log (Join-Path $log 'mac-audit-final.log')
+Invoke-Py @($auditMac, '--root', $root, '--zip', $pkgZip, '--version', $Version, '--extract-pck', (Join-Path $out 'coop\mac-audit\KittenTower-final.pck'), '--json-out', (Join-Path $log 'mac-audit-final.json'), '--log', (Join-Path $log 'mac-audit-final.log'))
 $codeA = $LASTEXITCODE
 if ($codeA -eq 0) {
-    & python $auditPkg --root $root --pkg $pkgFile --zip $pkgZip --extract-pck (Join-Path $out 'coop\mac-audit\KittenTower-pkg.pck') --json-out (Join-Path $log 'mac-pkg-audit.json') --log (Join-Path $log 'mac-pkg-audit.log')
+    Invoke-Py @($auditPkg, '--root', $root, '--pkg', $pkgFile, '--zip', $pkgZip, '--version', $Version, '--extract-pck', (Join-Path $out 'coop\mac-audit\KittenTower-pkg.pck'), '--json-out', (Join-Path $log 'mac-pkg-audit.json'), '--log', (Join-Path $log 'mac-pkg-audit.log'))
     $codeB = $LASTEXITCODE
 } else { $codeB = 99 }
 $ErrorActionPreference = $pre
@@ -108,7 +125,8 @@ $macBlock = [ordered]@{
 $bi | Add-Member -NotePropertyName 'macos' -NotePropertyValue $macBlock -Force
 if ($bi.presets -notcontains 'macOS Universal') { $bi.presets = @($bi.presets) + 'macOS Universal' }
 $biJson = ($bi | ConvertTo-Json -Depth 12) + "`n"
-foreach ($biDir in @('', 'windows', 'steam', 'linux-server')) {
+foreach ($biDir in @('', 'windows', 'steam', 'linux', 'linux-server')) {
+    if ($biDir -and -not (Test-Path -LiteralPath (Join-Path $out $biDir))) { continue }
     $dst = if ($biDir) { Join-Path (Join-Path $out $biDir) 'BUILD_INFO.json' } else { $biPath }
     Write-Utf8NoBom $dst $biJson
 }
@@ -126,14 +144,17 @@ foreach ($top in @('BUILD_INFO.json', 'STEAM_BLOCKER.md')) {
     $p = Join-Path $out $top; if (Test-Path -LiteralPath $p) { $files += $p }
 }
 foreach ($f in (Get-ChildItem -LiteralPath $out -File | Where-Object { $_.Name -match '^KittenTower-|macOS|\.pkg$|\.dmg$' })) { $files += $f.FullName }
-foreach ($sub in @('windows', 'steam', 'linux-server', 'macos')) {
+foreach ($sub in @('windows', 'steam', 'linux', 'linux-server', 'macos')) {
     $dir = Join-Path $out $sub
     if (Test-Path -LiteralPath $dir) { foreach ($f in (Get-ChildItem -LiteralPath $dir -Recurse -File)) { $files += $f.FullName } }
 }
 $files = $files | Sort-Object -Unique
 $relSet = @{}
 foreach ($f in $files) { $relSet[(Rel $f)] = Sha $f }
-$oldBinaries = @('windows/KittenTower.exe', 'windows/KittenTower.pck', 'steam/KittenTower.exe', 'steam/KittenTower.pck', 'linux-server/KittenTowerServer.x86_64', 'linux-server/KittenTowerServer.pck', 'KittenTower-1.0.0-windows.zip', 'KittenTower-1.0.0-linux-server.zip', 'KittenTower-1.0.0-Setup.exe')
+$oldBinaries = @('windows/KittenTower.exe', 'windows/KittenTower.pck', 'steam/KittenTower.exe', 'steam/KittenTower.pck', 'linux-server/KittenTowerServer.x86_64', 'linux-server/KittenTowerServer.pck', "KittenTower-$Version-windows.zip", "KittenTower-$Version-linux-server.zip", "KittenTower-$Version-Setup.exe")
+if (Test-Path -LiteralPath (Join-Path $out 'linux\KittenTower.x86_64')) {
+    $oldBinaries += @('linux/KittenTower.x86_64', 'linux/KittenTower.pck', "KittenTower-$Version-linux-x86_64.zip")
+}
 $binPreserved = [ordered]@{}
 foreach ($b in $oldBinaries) {
     $now = if ($relSet.ContainsKey($b)) { $relSet[$b] } else { '' }
@@ -151,7 +172,7 @@ $auditRel = Join-Path $PSScriptRoot 'audit_release.py'
 $relArgs = @($auditRel, '--root', $root, '--output-root', $out, '--version', $Version, '--include-macos',
     '--json-out', (Join-Path $log 'release-audit.json'), '--log', (Join-Path $log 'release-audit.log'))
 $pre = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-& python @relArgs
+Invoke-Py $relArgs
 $codeR = $LASTEXITCODE
 $ErrorActionPreference = $pre
 if ($codeR -ne 0) { throw "audit_release.py --include-macos failed (exit $codeR). See $log\release-audit.log" }

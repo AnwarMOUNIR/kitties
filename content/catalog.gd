@@ -3,7 +3,7 @@ extends Node
 ## authored sections, lounges, costumes, treats, trails, audio ids and UI copy data.
 ## Runtime code reads this; evidence generation reads this too.
 
-const VERSION := "0.1.1"
+const VERSION := "0.1.2"
 const SAVE_SCHEMA := 1
 const CAT_HEIGHT := 0.82
 const THEME_ORDER := ["toy-cupboard", "butter-bakery", "piano-loft", "kiwi-boba", "honey-keyboard", "candy-factory", "midnight-kitchen", "larrys-boiler"]

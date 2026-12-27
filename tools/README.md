@@ -19,8 +19,8 @@ release packaging and audits.
 
 | Script | Platform | What it does |
 |---|---|---|
-| `export_release.ps1` | Windows (PowerShell) | Exports Windows Portable, Steam Windows and Linux Server into `dist/` with preflight checks; `-OutputRoot`, `-LogDir`, `-Presets`, `-SkipServer`, `-Godot`. |
-| `package_release.ps1` | Windows | Full release pipeline: export → BUILD_INFO → Windows zip → Linux server zip → NSIS installer → Steam gate → SHA256SUMS → release audit. `-IncludeMacOS` opt-in lane; see `docs/BUILD_AND_RELEASE.md §3`. |
+| `export_release.ps1` | Windows (PowerShell) | Exports Windows Portable, Steam Windows, Linux Desktop and Linux Server into `dist/` with preflight checks; `-OutputRoot`, `-LogDir`, `-Presets`, `-SkipLinuxClient`, `-SkipServer`, `-Godot`. |
+| `package_release.ps1` | Windows | Full release pipeline: export → BUILD_INFO → Windows zip → Linux Desktop zip (`0755`) → Linux server zip (`0755`) → NSIS installer → Steam gate → SHA256SUMS → release audit. `-IncludeMacOS` opt-in lane; see `docs/BUILD_AND_RELEASE.md §3`. |
 | `installer.nsi` | Windows (NSIS 3.13) | NSIS installer script (used by `package_release.ps1`). |
 | `clean_install.ps1` | Windows | Real install/uninstall/upgrade + `--qa-smoke` clean-install regression harness (49 checks on 1.0.0). |
 | `export_macos.ps1` | Windows host (PowerShell) | Windows cross-export of the macOS Universal preset + structural/PCK audit (`-VerifyOnly` re-audits). Part of the 1.0.0 Windows-built release lane. |

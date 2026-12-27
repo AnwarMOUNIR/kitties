@@ -7,10 +7,12 @@ the repository root.
 **Stack in one paragraph:** Godot **4.7.2** (standard, GDScript), Forward+ renderer, Jolt physics,
 60 Hz physics. The project starts at `core/boot.tscn` → `core/app.gd`, which loads
 `ui/app_shell.gd`. `AppShell` owns one live 3D world layer (`MenuStage`, `GameplayWorld`, or
-`LoungeWorld`) plus the UI/HUD. Seven autoloads hold the domain state. Content is data-driven from
-`content/catalog.gd`. The game is entirely procedural 3D: geometry is built in GDScript at runtime
-from authored primitives/materials (no hand-modelled level scenes), the only imported model is the
-shared kitten GLB. There is no server-side account, no telemetry and no internet requirement for play.
+`LoungeWorld`) plus the UI/HUD. Eight autoloads hold the domain state and optional standalone
+Windows updater. Content is data-driven from `content/catalog.gd`. The game is procedural 3D:
+level geometry is built in GDScript at runtime from authored primitives/materials, while the cats
+use the shared downy-fur kitten GLB (`kitten_recolored.glb`) plus a custom 3D-painted GLB for
+Banana Cat (`banana_cat.glb`). There is no server-side account, no telemetry and no internet
+requirement for play.
 
 ---
 
@@ -54,6 +56,7 @@ project.godot  (main scene = res://core/boot.tscn)
 | `Save` | `core/save_store.gd` | Profile schema v1 (`Save.data`): coins, owned/equipped cats/costumes/trails, unlocks, checkpoints, loop progress, treats/claims; atomic writes + backup + recovery; batched/deferred writes (`begin_batch`/`end_batch`/`schedule_save`/`flush_pending`). |
 | `AudioDir` | `core/audio.gd` | Runtime audio director: buses, music crossfades, ambience loops, pooled one-shots, contact library, meows, emotes, UI cues, round-robin variation. |
 | `Game` | `core/game.gd` | Application/domain state & signals: current screen, run state (`mode`, `section_index`, checkpoints, rewards), lounge state, coins, contact log, toast/request signals. UI and 3D worlds call into it; `AppShell` binds as `Game.app`. |
+| `AutoUpdater` | `core/auto_updater.gd` | Standalone Windows-only GitHub Releases updater: checks `releases/latest` at launch (silent no-op offline/editor/macOS/Linux), downloads newer Windows ZIP/PCK and relaunches cleanly. |
 
 `Game` is the hub: `AppShell`, HUD and worlds subscribe to its signals (`screen_changed`,
 `run_started`, `section_changed`, `section_cleared`, `loop_completed`, `coins_changed`,
@@ -219,22 +222,23 @@ menu/lounge/studio use and fallbacks, not used for the climb bands.
 
 ## 5. Cats, rig & animation
 
-- **Shared body:** `assets/cats/kitten_clean.glb` (8.26 MB) is the re-exported clean rig of the
-  owner-approved preserved kitten mesh: same geometry/UVs/fur material/skins, with extra child
-  joints (Shin/Foot ±1, Tail2/Tail3) and **19 actions** (18 legacy clips + re-authored `scuba`).
-  `assets/cats/kitten_body.glb` is the untouched preserved legacy body (sha256 `9fa229fb…`); do not
-  replace or modify it. `assets/cats/kitten_clean_Image_*.jpg` are its textures.
+- **Shared downy-fur body (`v0.1.0+`):** `assets/cats/kitten_recolored.glb` is the active shared
+  rig (`KittenRig` armature, uniform 0.8283× scale to 0.82 m with zero body morphing/stretching,
+  matte plush fur shading, fur-matched `Eyelids`, glossy obsidian-espresso `Eyes`, and **19
+  lowercase actions** including 2.4 s `scuba`). `assets/cats/kitten_body.glb` (sha256 `9fa229fb…`)
+  remains untouched in the repository for provenance/audit checks; do not modify it.
+- **Special Banana Cat (`v0.1.1+`):** `assets/cats/banana_cat.glb` (`custom_glb` in `Catalog`,
+  `no_cosmetics: true`) is a crease-locked 3D vertex-color painted banana-suited kitten built via
+  `CatBuilder._build_custom_glb()` (`assets_src/kitten_recolor/paint_banana_cat.py`).
 - `game/cats/kitten_body.gd` wraps loading the shared GLB, skin material swapping, animation
-  playback, morph targets and bone-follow cosmetics anchors. `legacy_cat_smoke.tscn` protects
-  invariants: all 14 cats build on the shared rig, skins/pattern-aware coats, distinct geometry
-  signatures, exactly one tail, 2.4 s Scuba clip present, anchors follow.
-- `game/cats/cat_parts.gd`: per-cat original add-on parts/morphs on top of the shared body — ruffs,
-  cheek fluff, ear extras, ear shells, visor, ear tufts, etc. `cat_builder.gd`: builds the full
-  visual cat (shared body + parts + fur + cosmetics). `cat_fur.gd`: procedural fur finish and
-  painted-marking material tweaks (shader/material work).
-- **Cast:** 12 playable cats (8 starters + 4 unlockables), a companion (Pouf) and Boiler Cat — 14
-  total. IDs/names/colours/lore/favourites/unlock prices live in `content/catalog.gd` (`_build_cats`,
-  `CAT_DEFS`/similar). Skins are painted PNGs under `assets/skins/` (14 including boiler-cat).
+  playback, and bone-follow cosmetics anchors. `legacy_cat_smoke.tscn` protects invariants: all 14
+  standard cats build on the shared rig with 14 distinct hand-painted skins and 6 skeleton-tracking
+  anchors + `scuba`, and `banana-cat` builds from its custom GLB and enforces `no_cosmetics` (15
+  cats total).
+- **Cast:** **13 playable cats** (8 starters + 4 unlockables + special **Banana Cat**, 500 coins),
+  Pouf the companion and Boiler Cat — **15 total**. IDs/names/colours/lore/favourites/unlock prices
+  live in `content/catalog.gd` (`_build_cats`). Skins for the 14 shared-rig cats are hand-painted
+  downy-fur PNGs under `assets/skins/` (source pipeline in `assets_src/kitten_recolor/`).
 - **Animation & the procedural fallback:** all 14 shipped cats go through `CatBuilder.build()` →
   the shared `KittenBody` GLB (the `CatRig` node still provides the structural pivots, animation
   state machine/emote mapping, cosmetic slots and interfaces). `cat_rig.gd` also contains the
@@ -364,9 +368,9 @@ One autoload builds every authored content table and exposes lookups: `Catalog.c
 `Catalog.all_playable_cats()`, `Catalog.total_sections()`, `Catalog.next_section_index(idx)`,
 `Catalog.lounge_for_section(idx)`, `Catalog.theme_sections(theme_id)`, plus arrays/constants for
 themes, lounges, emotes, trails, treats, platters, costume sets/pieces and store offers, and
-`VERSION`/`SAVE_SCHEMA`/`CAT_HEIGHT`. Counts at 1.0.0: 14 cats, 18 prop families, 32 sections,
-4 lounges, 12 costume sets / 26 pieces, 6 trails, 61 offers. **If you add content, add it here
-first**; builders and save validation mostly iterate Catalog. `tests/systems_smoke.gd`,
+`VERSION`/`SAVE_SCHEMA`/`CAT_HEIGHT`. Counts at `0.1.2`: 15 cats (13 playable + Pouf + Boiler Cat),
+18 prop families, 32 sections, 4 lounges, 12 costume sets / 26 pieces, 6 trails, 62 offers. **If you
+add content, add it here first**; builders and save validation mostly iterate Catalog. `tests/systems_smoke.gd`,
 `dump_catalog.tscn` and `legacy_cat_smoke` catch many mismatches.
 
 Authored sections = 8 themes × 4 sections, each with an ordered list of 11 prop family/variant

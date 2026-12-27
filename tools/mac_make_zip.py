@@ -9,15 +9,28 @@ renamed+ad-hoc-signed app, so the archive is rebuilt deterministically here.
 import hashlib
 import json
 import os
+import re
 import shutil
 import time
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def detect_version() -> str:
+    proj = ROOT / "project.godot"
+    if proj.is_file():
+        m = re.search(r'config/version="([^"]+)"', proj.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return m.group(1)
+    return "0.1.2"
+
+
+VERSION = detect_version()
 APP = ROOT / "redo-state" / "macos" / "stage" / "KittenTower.app"
 SUP = ROOT / "tools" / "mac_support"
-OUT = ROOT / "dist" / "KittenTower-1.0.0-macOS-universal.zip"
+OUT = ROOT / "dist" / f"KittenTower-{VERSION}-macOS-universal.zip"
 
 def sha(p: Path) -> str:
     h = hashlib.sha256()

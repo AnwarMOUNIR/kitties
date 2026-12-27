@@ -31,14 +31,16 @@ shared body for the cast, rather than replacing it. Under that scoped exception:
 - `assets/cats/kitten_body.glb` (+ `kitten_body_Image_*.jpg`) is the **untouched preserved legacy
   body**. Its SHA-256 is `9fa229fbf5f8ae4ffe101a1418cef40b72c3aa19b8f9431630c3bc25d45c927b`. **Do
   not replace or modify it.**
-- `assets/cats/kitten_clean.glb` (+ `kitten_clean_Image_*.jpg`) is the same approved mesh/UVs/fur
-  material re-rigged and re-exported with extra child joints and a re-authored `scuba` action
-  (the fourth-pass version; SHA-256 recorded in historical build notes). It is the only cat body
-  loaded in product (the procedural fallback in `cat_rig.gd` is unused when it loads).
-- `assets/skins/*.png` are per-cat 2D skins painted from the same base (14: 12 playable cats,
-  companion, Boiler Cat).
-- Everything else — the 14-cat silhouettes/parts, fur finish, animations except legacy clips carried
-  on the clean rig, cosmetics, props, rooms, audio, code — is original work created for this build.
+- `assets/cats/kitten_recolored.glb` (`v0.1.0+` active shared rig) and `assets/cats/kitten_clean.glb`
+  (fourth-pass rig) derive from the owner's kitten source (`assets_src/kitten_recolor/kitten_recolored.blend`
+  and `assets_src/cat3/kitten_clean.blend`) with all 19 lowercase game clips and uniform 0.82 m
+  proportions.
+- `assets/cats/banana_cat.glb` (`v0.1.1+`) is the special Banana Cat variant generated in-house by
+  crease-locked 3D vertex painting (`assets_src/kitten_recolor/paint_banana_cat.py`).
+- `assets/skins/*.png` are 14 hand-painted downy-fur 2D skins (`assets_src/kitten_recolor/paint_all_cast_skins.py`)
+  covering the 12 standard playable cats, Pouf the companion, and Boiler Cat.
+- Everything else — Banana Cat's suit painting, animations, cosmetics, props, rooms, audio, UI and
+  code — is original work created for Kitten Tower.
 
 The editable Blender source for the clean rig/Scuba is `assets_src/cat3/kitten_clean.blend` with
 instructions in `assets_src/cat3/README.md`. No other file may be imported from `_legacy/`.

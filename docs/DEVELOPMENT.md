@@ -27,6 +27,7 @@ python3 tools/dev.py test pass4_smoke       # one/more named suites
 python3 tools/dev.py test --verbose         # echo full Godot output
 python3 tools/dev.py build                  # macOS→builds/mac/KittenTower.zip; Windows→builds/windows/KittenTower.exe
 python3 tools/dev.py build --preset "Windows Portable" --out builds/win/KittenTower.exe
+python3 tools/dev.py build --preset "Linux Desktop"     # → builds/linux/KittenTower.x86_64 + .pck
 python3 tools/dev.py build --preset "Linux Server"      # → builds/linux-server/KittenTowerServer.x86_64 + .pck
 ```
 
@@ -55,6 +56,7 @@ python3 tools/dev.py build --preset "Linux Server"      # → builds/linux-serve
 - macOS (on a Mac): `builds/mac/KittenTower.zip` — raw **unsigned** Godot export. For a signed
   `.app`, DMG, pkg and zip use `python3 tools/macos_package_native.py` (see
   [`BUILD_AND_RELEASE.md`](BUILD_AND_RELEASE.md#macos)).
+- `Linux Desktop`: Linux x86_64 player client `KittenTower.x86_64` + `.pck`.
 - `Linux Server`: headless server binary `KittenTowerServer.x86_64` + `.pck` (not a player build).
 - `Steam Windows`: a config-gated depot variant; Steam is **not configured**. Nothing to do here.
 - After exporting from the editor/CLI, run the exe directly to test the real packaged game

@@ -15,7 +15,7 @@ Each runnable script normally has a tiny `.tscn` wrapper (`SceneTree`/`Node` sce
 |---|---|---|
 | `pass4_smoke` | `pass4_smoke.gd/.tscn` | Fast — boot, single streamed world, same-node section advance & wrap, quiet HUD, respawn, Save batching. Marker `PASS4_SMOKE_PASS`. |
 | `controls` | `controls_checkpoint_test.gd/.tscn` | Fast — camera look/recenter, camera-relative movement, safe-pad checkpoints/respawn/reload. `CONTROLS_CHECKPOINT_PASS`. |
-| `legacy_cat` | `legacy_cat_smoke.gd/.tscn` | Fast — 14 cats on shared clean rig, distinct silhouettes, one tail, skins, Scuba clip, anchors. |
+| `legacy_cat` | `legacy_cat_smoke.gd/.tscn` | Fast — 15 cats (14 shared downy-fur rig + special Banana Cat), distinct skins, `no_cosmetics`, Scuba clip, anchors. |
 | `systems` | `systems_smoke.gd/.tscn` | Fast — save/recovery, economy, equip/buy, settings persistence, EN/FR parity, InputMap, Steam stub. |
 | `prop_extra` | `prop_extra_smoke.gd/.tscn` | Fast — builds all extra prop variants/themes, colliders/footprints/labels/state keys/contact behaviours (63 builds, 4265 checks). |
 | `ui_aux` | `ui_aux_smoke.gd/.tscn` | Fast — Settings, Credits, Error/Retry, Lounges screens, controls, persistence, contrast/reflow (318 checks). |
