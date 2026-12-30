@@ -22,9 +22,9 @@ If you only read one other document after this, read [`ARCHITECTURE.md`](ARCHITE
 > to "runtime verified". Thank you!
 >
 > **Koda's personal hub — current access, what changed since 23 Dec, first v0.1.2 checklist, links:**
-> [`KODA_START_HERE.md`](KODA_START_HERE.md). (Your first invite was sent 23 Dec and expired; a fresh
-> **write/push** invite was sent **2026-12-30 19:10 UTC** — accept it from your GitHub
-> notifications/email or <https://github.com/AnwarMOUNIR/kitties/invitations>.)
+> [`KODA_START_HERE.md`](KODA_START_HERE.md). (Your first invite expired; a fresh **write/push**
+> invite was **re-sent 2026-12-30 19:10 UTC and accepted** — write access is active and issue #1 is
+> assigned to you.)
 
 ---
 
@@ -37,16 +37,17 @@ checkpoints, collectible coins, cats and costumes, four walkable lounges and loc
 The product is feature-complete; your job is to help maintain it, fix issues and add improvements.
 
 The repository is **public** now, owned by **Anwar Mounir** (`AnwarMOUNIR` on GitHub), so you can
-clone and read everything immediately. To **push**, accept the fresh collaborator invitation
-(**write/push**, sent **2026-12-30 19:10 UTC**; the 23 Dec invite expired): after accepting it you
-can push directly to `main` (no branch protection, no required reviews), create branches if you
-want, and publish releases. (GitHub doesn't allow admin on an outside collaborator of a personal
-repo; repo settings stay with Anwar — nothing about contributing is restricted.) See
+clone and read everything immediately. Your first collaborator invitation expired, so a fresh
+**write/push** invite was **re-sent 2026-12-30 19:10 UTC and accepted** — write access is active.
+You can push directly to `main` (no branch protection, no required reviews), create branches if you
+want, and publish releases; issue #1 is assigned to you. (GitHub doesn't allow admin on an outside
+collaborator of a personal repo; repo settings stay with Anwar — nothing about contributing is
+restricted.) See
 [`KODA_START_HERE.md`](KODA_START_HERE.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 | Item | Value |
 |---|---|
-| GitHub repo | https://github.com/AnwarMOUNIR/kitties (**public** — clone now; accept the fresh invite to push) |
+| GitHub repo | https://github.com/AnwarMOUNIR/kitties (**public** — your write access is active) |
 | Personal start-here | [`KODA_START_HERE.md`](KODA_START_HERE.md) — koda41518's access, current state, v0.1.2 Mac checklist |
 | Default branch | `main` (unprotected; direct pushes allowed) |
 | Engine | **Godot 4.7.2-stable, standard build (non-.NET)** — not 4.6, not 4.8, not C# |
@@ -63,14 +64,13 @@ repo; repo settings stay with Anwar — nothing about contributing is restricted
 
 ---
 
-## 1. Accept your GitHub invitation & clone (macOS)
+## 1. Your GitHub access & clone (macOS)
 
-1. Open your GitHub notifications or email and accept the **fresh** invitation to
-   **`AnwarMOUNIR/kitties`** (write/push; sent **2026-12-30 19:10 UTC**; the first one expired). You
-   can also use <https://github.com/AnwarMOUNIR/kitties/invitations> while logged in as
-   **`koda41518`**. The repo is public, so you can clone before accepting — you just need the
-   accepted invite to push. (If the fresh invite has also gone missing, comment on onboarding issue #1
-   or ping @AnwarMOUNIR.)
+1. **Your invitation is already accepted** — the fresh write/push invite was re-sent 2026-12-30
+   19:10 UTC after the first one expired, and accepted; collaborator `koda41518` has write access.
+   The repo is public, so cloning works any time. Just make sure your terminal is logged in as
+   **`koda41518`** (for HTTPS git credential / `gh auth status`) when you push. If access ever
+   lapses, <https://github.com/AnwarMOUNIR/kitties/invitations> or comment on issue #1.
 2. Open **Terminal** (Applications → Utilities → Terminal, or iTerm). Install Apple's command-line
    tools if you don't have them yet — they provide `git`, `python3`, `codesign`, `ditto`, `hdiutil`
    and `pkgbuild`:
@@ -329,7 +329,7 @@ is not protected.
 | `hdiutil: create failed` / resource busy | Make sure no previous `Kitten Tower` volume is mounted (`hdiutil detach "/Volumes/Kitten Tower"`), then retry. |
 | `pkgbuild: error: Cannot write package …` | Check the output folder is writable (`builds/mac/release/`) and you are not signing a path that is still open; re-run `python3 tools/macos_package_native.py --skip-dmg` to isolate. |
 | Import errors on first open | Run `python3 tools/dev.py import` again; deleting `.godot/` is always safe (it is regenerated). |
-| `git push` 403 | The repo is public for cloning, but pushing needs the fresh collaborator invite accepted (write/push, re-sent 2026-12-30), and the right GitHub account (`koda41518`). Check `git remote -v`; `gh auth status` if using gh; accept at <https://github.com/AnwarMOUNIR/kitties/invitations>. |
+| `git push` 403 | Your collaborator write access is active (fresh invite re-sent & accepted 2026-12-30), so this is usually the wrong GitHub account in your terminal. Check `git remote -v` and `gh auth status` (should be `koda41518`). If access truly lapsed, re-accept at <https://github.com/AnwarMOUNIR/kitties/invitations> or comment on issue #1. |
 | `git status` shows tons of files in `redo-state/`, `_legacy/`… | They should be ignored. Make sure you're on the latest `main`; never force-add them. |
 | Tests pass but no sound | Expected: test runs use `--audio-driver Dummy` on purpose. Run the game normally to hear audio. |
 | Game shows old art after asset change | `python3 tools/dev.py import` to refresh Godot's `.godot/` cache. |

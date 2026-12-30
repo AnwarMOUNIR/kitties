@@ -7,10 +7,11 @@ this is the human-readable history.
 ## Unreleased — onboarding & repo maintenance (2026-12-30)
 
 - **Fresh collaborator invitation for koda41518** — the 2026-12-23 write/push invite expired before
-  use; a fresh write (push) invitation was sent 2026-12-30 19:10 UTC. The repo is public, `main`
-  remains unprotected (no branch protection/rulesets), so after accepting koda can push directly to
-  `main`, manage issues/PRs and publish releases. (GitHub still rejects `admin` for an outside
-  collaborator on a personal repo; write is the maximum available.)
+  use; a fresh write (push) invitation was sent 2026-12-30 19:10 UTC and **accepted** the same day —
+  write access is active and onboarding issue #1 is assigned to koda. The repo is public, `main`
+  remains unprotected (no branch protection/rulesets), so koda can push directly to `main`, manage
+  issues/PRs and publish releases. (GitHub still rejects `admin` for an outside collaborator on a
+  personal repo; write is the maximum available.)
 - **Onboarding refresh for the public v0.1.x beta** — added [`docs/KODA_START_HERE.md`](docs/KODA_START_HERE.md)
   (personal hub: access, current state, what changed since 23 Dec, v0.1.2 Mac verification checklist,
   workflow, links); refreshed `README.md`, `CONTRIBUTING.md`, `docs/ONBOARDING.md`,

@@ -12,8 +12,8 @@ original costume sets, and keep climbing — the tower never loads you out.
 > **New developer? Start here → [`docs/ONBOARDING.md`](docs/ONBOARDING.md).**
 > It takes you from a fresh clone to running the game, passing tests and making your first change.
 > **koda41518 (Mac-based teammate):** your personal hub is
-> **[`docs/KODA_START_HERE.md`](docs/KODA_START_HERE.md)** — current access (fresh invite sent
-> 2026-12-30), what changed in v0.1.0–v0.1.2, first real-Mac checklist and
+> **[`docs/KODA_START_HERE.md`](docs/KODA_START_HERE.md)** — active write access (fresh invite
+> re-sent & accepted 2026-12-30), what changed in v0.1.0–v0.1.2, first real-Mac checklist and
 > [issue #1](https://github.com/AnwarMOUNIR/kitties/issues/1).
 
 ## What is in the game?
@@ -162,8 +162,8 @@ is in [`docs/REPO_MAP.md`](docs/REPO_MAP.md).
 ## Working on the project
 
 - **The repo is public.** Cloning and releases need no special access; **pushing** needs the
-  collaborator invite accepted (write/push). koda41518's fresh invitation was sent **2026-12-30**
-  after the first one expired — see [`docs/KODA_START_HERE.md`](docs/KODA_START_HERE.md).
+  collaborator invite accepted (write/push). koda41518's first invitation expired, so it was re-sent
+  **2026-12-30** and accepted — write access is active. See [`docs/KODA_START_HERE.md`](docs/KODA_START_HERE.md).
 - **`main` is the working branch and is not protected.** Everyone with write access can push to it
   directly and publish releases. Feature branches are welcome if you prefer them, but not required.
 - Run `python tools/dev.py test` before you push; `--full` before a release. If you touched art or an

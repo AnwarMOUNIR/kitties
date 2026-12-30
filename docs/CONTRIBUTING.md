@@ -8,12 +8,12 @@ Welcome aboard. This page is the short, practical "how we work" contract. If you
 - **Repo:** [`AnwarMOUNIR/kitties`](https://github.com/AnwarMOUNIR/kitties) — **public** since
   2026-12-26, so anyone can clone, browse and download releases.
 - **Your access:** `koda41518` was invited as a collaborator with **write (push)** access on
-  2026-12-23; that invitation expired before it was used, so it was **re-sent on 2026-12-30 19:10 UTC**.
-  Accept the fresh invite from your GitHub notifications/email (or
-  <https://github.com/AnwarMOUNIR/kitties/invitations>) and you can push directly to `main`,
-  create/delete branches, manage issues/PRs and publish releases. GitHub personal repositories don't
-  allow granting admin to an outside collaborator; repo settings stay with Anwar. **Nothing about
-  contributing is restricted**: no branch protection, no reviews, no CI gates.
+  2026-12-23; that invitation expired before it was used, so it was **re-sent on 2026-12-30 19:10 UTC
+  and accepted — write access is active** (confirmed in the repo's collaborator list, and issue #1 is
+  assigned to you). You can push directly to `main`, create/delete branches, manage issues/PRs and
+  publish releases. GitHub personal repositories don't allow granting admin to an outside
+  collaborator; repo settings stay with Anwar. **Nothing about contributing is restricted**: no
+  branch protection, no reviews, no CI gates.
 - **Personal hub:** [`KODA_START_HERE.md`](KODA_START_HERE.md) — current state (v0.1.2), what changed
   since the first invite, Mac setup, first v0.1.2 real-Mac checklist, links.
 - **`main` is unprotected.** No required reviews, no required status checks, no force-push
@@ -115,7 +115,7 @@ git push origin main                 # direct push is allowed
 - **GitHub Issues:** best for bugs, ideas, tasks and "I'm stuck". Include what you ran, expected vs
   actual, exact error/log snippet, OS + Godot version, and whether deleting `.godot/` changes it.
 - **Onboarding / access:** [issue #1 — Welcome koda41518](https://github.com/AnwarMOUNIR/kitties/issues/1)
-  is your onboarding thread; comment there with your first-day Mac test results (sw_vers, uname -m,
+  is your onboarding thread (assigned to you); comment there with your first-day Mac test results (sw_vers, uname -m,
   what worked/failed). Start with [`KODA_START_HERE.md`](KODA_START_HERE.md).
 - **Urgent/blocking:** ping **@AnwarMOUNIR** directly on GitHub (or whatever channel you already
   use with him). Don't wait on an issue if something prevents you from working.

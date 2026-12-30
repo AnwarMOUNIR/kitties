@@ -1,17 +1,16 @@
 # Contributing
 
 Short version: **`main` is unprotected and you can push directly to it** — no required reviews or CI
-gates. The repo is now **public**; koda41518's collaborator invitation (write/push) was **re-sent on
-2026-12-30** after the first one expired — accept it and you can push to `main`, manage issues/PRs
-and publish releases. Until you accept, you can still clone and read everything (public repo), just
-not push.
+gates. The repo is **public**; koda41518's first collaborator invitation expired, so it was **re-sent
+on 2026-12-30 19:10 UTC and accepted — write (push) access is active**. You can push to `main`,
+manage issues/PRs and publish releases.
 
 - **Starting out?** Read **[`docs/KODA_START_HERE.md`](docs/KODA_START_HERE.md)** — the personal hub
-  for koda41518: access, what changed in v0.1.0–v0.1.2, Mac setup, first v0.1.2 real-Mac checklist,
+  for koda41518: active access, what changed in v0.1.0–v0.1.2, Mac setup, first v0.1.2 real-Mac checklist,
   workflow and links. Then [`docs/ONBOARDING.md`](docs/ONBOARDING.md) (macOS-first setup) and
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
-- **Onboarding thread:** [issue #1 — Welcome koda41518](https://github.com/AnwarMOUNIR/kitties/issues/1).
-  Post your first Mac run/test results there.
+- **Onboarding thread:** [issue #1 — Welcome koda41518](https://github.com/AnwarMOUNIR/kitties/issues/1)
+  (assigned to koda41518). Post your first Mac run/test results there.
 - **Full workflow, expectations, release rules and communication:** **[`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)**.
 - **Before pushing:** `python3 tools/dev.py test` (`--full` if you touched world/props/lounges/cats;
   `build` + run the export if you touched export settings). Current release: **v0.1.2** (multi-platform

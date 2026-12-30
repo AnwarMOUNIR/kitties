@@ -5,7 +5,7 @@ is reference you can read in any order or search.
 
 | Document | Read when you want to… |
 |---|---|
-| [KODA_START_HERE.md](KODA_START_HERE.md) | **You're koda41518:** accept your fresh invite, see current v0.1.2 state, run on your Mac, take the first real-Mac checklist, contribute, and find every link. |
+| [KODA_START_HERE.md](KODA_START_HERE.md) | **You're koda41518:** write access is active; see current v0.1.2 state, run on your Mac, take the first real-Mac checklist, contribute, and find every link. |
 | [ONBOARDING.md](ONBOARDING.md) | Install Godot on your Mac, clone, run, test, make a first change; Mac first-run checklist; glossary; snags. |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Understand how the game works: boot/autoloads, screen flow, the streaming climb, tactile props, cats/rig, player/camera, UI, save/economy, audio, co-op, content catalog, assets. |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Find the file for a change (camera, route, prop, cat, UI text, save, audio…), run/debug, conventions, asset generators. |

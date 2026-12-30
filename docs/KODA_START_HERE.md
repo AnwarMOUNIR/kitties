@@ -7,9 +7,10 @@ Mac, what to test first, how to contribute, and where everything lives. The deta
 [`docs/`](README.md); this page is the shortest path.
 
 > **TL;DR**
-> 1. **Accept your fresh GitHub invitation** — sent **2026-12-30 19:10 UTC** with **write (push)**
->    access. It is pending in your GitHub notifications/email:
->    <https://github.com/AnwarMOUNIR/kitties/invitations>. (The earlier invite expired; this is a new one.)
+> 1. **You're in ✅** — the fresh **write (push)** invitation was sent **2026-12-30 19:10 UTC**
+>    after the first one expired, and you accepted it. Collaborator **write** access is active
+>    (`koda41518` → write, confirmed on the repo), and [issue #1](https://github.com/AnwarMOUNIR/kitties/issues/1)
+>    is assigned to you.
 > 2. Clone the now-**public** repo: `git clone https://github.com/AnwarMOUNIR/kitties.git`
 > 3. Run `python3 tools/dev.py doctor` → `import` → `run` → `test` on your Mac (details below).
 > 4. First mission: **be our first real-Mac runtime test on v0.1.2** and report results on
@@ -26,7 +27,7 @@ Mac, what to test first, how to contribute, and where everything lives. The deta
 | **Repo** | <https://github.com/AnwarMOUNIR/kitties> — **public** now (was private at your first invite) |
 | **Latest release** | [**v0.1.2** — Kitten Tower v0.1.2](https://github.com/AnwarMOUNIR/kitties/releases/tag/v0.1.2), published 2026-12-27 |
 | **Default branch** | `main` — **unprotected** (no branch protection, no rulesets, no required CI) |
-| **Your access** | **write (push)** collaborator — **fresh invitation sent 2026-12-30 19:10 UTC, pending your acceptance** |
+| **Your access** | **write (push)** collaborator — **active** (fresh invite re-sent 2026-12-30 19:10 UTC after the first expired, then accepted; confirmed in the repo collaborator list) |
 | **Engine** | **Godot 4.7.2-stable, standard (non-.NET)** — not 4.6, not 4.8, not C# |
 | **Version in `project.godot`** | `0.1.2` |
 | **Platforms (v0.1.2)** | Windows 10/11 x64 · macOS Universal 2 (Apple Silicon 11+ / Intel 10.15+) · Linux Desktop x86_64 · Linux headless co-op server |
@@ -38,11 +39,12 @@ Mac, what to test first, how to contribute, and where everything lives. The deta
 the maximum available and is everything you need to work normally: push directly to `main`, create
 branches, manage issues/PRs and publish releases. Repo settings stay with Anwar. There are **no
 restrictions on `main`** — no reviews, no status checks, no force-push block, no linear-history rule.
+You accepted the re-sent invite on 2026-12-30, so write access and issue #1 assignment are active.
 
-**Invitation check:** if the fresh invite is not visible in your notifications, accept it from
-<https://github.com/AnwarMOUNIR/kitties/invitations> while logged in as `koda41518`, or reply on
-[issue #1](https://github.com/AnwarMOUNIR/kitties/issues/1) / ping **@AnwarMOUNIR** and ask for another
-re-send. Once you accept, `git push --dry-run origin main` should print `Everything up-to-date`.
+**Access check:** after cloning, `git pull --rebase origin main && git push --dry-run origin main`
+should print `Everything up-to-date` (not 403). If something looks off, check `gh auth status` /
+`git remote -v` (wrong GitHub account is the usual cause) and comment on
+[issue #1](https://github.com/AnwarMOUNIR/kitties/issues/1) or ping **@AnwarMOUNIR**.
 
 **Why you were invited / what changed since 23 Dec:** the repo went public, and the game moved from
 the local 1.0.0 rebuild baseline to the first public beta line **v0.1.0 → v0.1.2**. You can read the
@@ -76,7 +78,7 @@ controller / interactive installer checks remain open manual items. See
 `tools/dev.py` finds it automatically.
 
 ```bash
-# 1. Accept the GitHub invite first (see above), then:
+# 1. Clone (public repo; your write access is active — verify with `git push --dry-run origin main`):
 git clone https://github.com/AnwarMOUNIR/kitties.git
 cd kitties
 
