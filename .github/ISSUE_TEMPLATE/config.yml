@@ -1,8 +1,11 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Onboarding & first Mac test (koda41518)
+  - name: Koda — start here (issue #1: invite, v0.1.2 Mac checklist, questions)
     url: https://github.com/AnwarMOUNIR/kitties/issues/1
-    about: Start here — setup checklist, first real-Mac runtime report, questions while onboarding.
+    about: Accept your fresh invite, read the current state, run the v0.1.2 real-Mac checklist and post your results here.
+  - name: Koda — personal hub (docs/KODA_START_HERE.md)
+    url: https://github.com/AnwarMOUNIR/kitties/blob/main/docs/KODA_START_HERE.md
+    about: Access, what changed in v0.1.0–v0.1.2, Mac setup, first task, contribution workflow and all quick links.
   - name: Read the developer docs first
     url: https://github.com/AnwarMOUNIR/kitties/blob/main/docs/ONBOARDING.md
     about: macOS-first setup, architecture, development recipes, testing, release guide and repo map.

@@ -44,11 +44,12 @@ python3 tools/dev.py test --full
 python3 tools/dev.py run
 ```
 
-This is the highest-value thing on a Mac right now: the public 1.0.0 Mac binaries were cross-built on
-Windows and **have not been launched on a real Mac yet**. Your result (pass/fail per test suite;
-whether the game boots, renders, plays audio, accepts mouse/keyboard/pad, pauses, enters a lounge,
-wraps) is the first real-Mac runtime evidence. Report `sw_vers`, `uname -m` and exact errors on the
-onboarding issue.
+This is the highest-value thing on a Mac right now: the public **v0.1.2** Mac binaries (and the
+Linux Desktop build) were cross-built on Windows and **have not been launched on a real Mac** yet.
+Your result (pass/fail per test suite; whether the game boots, renders, plays audio, accepts
+mouse/keyboard/pad, pauses, enters a lounge, wraps) is the first real-Mac runtime evidence. Report
+`sw_vers`, `uname -m` and exact errors on [issue #1](https://github.com/AnwarMOUNIR/kitties/issues/1);
+see also [`KODA_START_HERE.md`](KODA_START_HERE.md#3-first-mission-real-mac-verification-of-v012).
 
 ### 2.2 Build and package natively with `tools/macos_package_native.py`
 
@@ -77,10 +78,12 @@ What it does on the Mac (Apple tools only — no rcodesign/embala needed):
    - `SHA256SUMS-macOS.txt`, `mac_native_manifest.json`.
 
 > **Status of this helper:** written for the Mac-based developer, first run expected on a Mac. It
-> has **not** been executed on the Windows machine that produced the 1.0.0 release. If a step trips
-> (`ditto`/`hdiutil`/`pkgbuild` flags, Godot export name, etc.), paste the output in the onboarding
-> issue; it is plain Python and easy to adjust. `python3 tools/dev.py build` alone gives you the raw
-> unsigned Godot zip if you prefer to inspect/sign manually.
+> has **not** been executed on the Windows machine that produces the releases (v0.1.2 at time of
+> writing); it reads the current version dynamically. If a step trips (`ditto`/`hdiutil`/`pkgbuild`
+> flags, Godot export name, etc.), paste the output in
+> [issue #1](https://github.com/AnwarMOUNIR/kitties/issues/1) or commit a fix; it is plain Python and
+> easy to adjust. `python3 tools/dev.py build` alone gives you the raw unsigned Godot zip if you
+> prefer to inspect/sign manually.
 
 Manual signing of a raw export: unzip `builds/mac/KittenTower.zip` (you'll get `Kitten Tower.app`),
 optionally rename as above, then `codesign --force --deep --sign - KittenTower.app` and run it
@@ -95,7 +98,7 @@ locally. For a one-off local test you can also leave it ad-hoc signed and clear 
   route), or clear quarantine: `xattr -dr com.apple.quarantine /Applications/KittenTower.app`.
 - For the `.pkg`: it is an **unsigned** installer package built with `pkgbuild` (or embala on
   Windows). Gatekeeper will ask for approval similarly; Terminal alternative:
-  `sudo installer -pkg KittenTower-1.0.0-macOS-universal.pkg -target /`. Once installed, the
+  `sudo installer -pkg KittenTower-0.1.2-macOS-universal.pkg -target /`. Once installed, the
   postinstall script clears quarantine on the app and re-signs it ad-hoc with `codesign`.
 - For the `.zip`: extract, then run `Install KittenTower.command` (Control-click → Open if blocked).
   It copies to `/Applications`, clears quarantine, re-signs locally and opens the game.
@@ -107,7 +110,7 @@ locally. For a one-off local test you can also leave it ad-hoc signed and clear 
   notarized.**
 - Minimum supported macOS: **11 Big Sur on Apple Silicon**, **10.15 Catalina on Intel** (from the
   app's `LSMinimumSystemVersionByArchitecture`); Rosetta is not required (Universal 2).
-- The 1.0.0 release artifacts in `dist/` were produced on Windows with:
+- The current v0.1.2 release artifacts in `dist/` were produced on Windows with:
   Godot 4.7.2 official macOS template (`macos.zip` from the official export templates TPZ), bundle
   rename + Info.plist patch, **rcodesign 0.29.0** ad-hoc signing of both slices (flags `ADHOC`,
   `_CodeSignature/CodeResources`), and **embala 0.17.1** to write the native flat `.pkg`. The
@@ -132,7 +135,7 @@ Run the produced exe directly. For a distributable installer you need the packag
 
 ### 3.2 Full Windows release pipeline (PowerShell, Windows host)
 
-The 1.0.0 release was built with the scripts in `tools/`. They are PowerShell 5.1+ compatible and
+The v0.1.2 multi-platform release (and earlier v0.1.x builds) were built with the scripts in `tools/`. They are PowerShell 5.1+ compatible and
 write logs into `redo-state/coop/` (ignored). From the repo root:
 
 ```powershell
@@ -161,8 +164,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\clean_install.ps1
 - `tools/clean_install.ps1` — real installer `/S /TEST` install into an isolated AppData, launch
   `--qa-smoke` on a hidden desktop with Dummy audio, check screens `home,cat-select,gameplay` and no
   errors/leak, sentinel save preservation, in-place upgrade, uninstall, portable ZIP test. Parameters
-  documented in its header. The 1.0.0 run passed **49/49** checks; the last full evidence lives in
-  the maintainer's `redo-state/coop/clean_install*` (not in a clone).
+  documented in its header. The pre-beta 1.0.0 clean-install run passed **49/49** checks; re-run
+  `clean_install.ps1` after any installer/release changes. Local evidence lives in the maintainer's
+  `redo-state/coop/clean_install*` (not in a clone).
 - These scripts assume a Windows release host (NSIS, Windows exe templates, cached tools). On a
   Mac, use the native macOS path (§2); to produce a Windows installer from macOS you would need
   NSIS for macOS and `makensis` wired to `tools/installer.nsi` — not currently scripted. **Ask
@@ -235,8 +239,8 @@ gh release create v0.1.2 \
   `--qa-smoke` on the exported build; rebuild; regenerate `SHA256SUMS.txt`; publish; then update
   the downloads table in `README.md` and the "Current release" line here.
 - **Checksums** must be generated from the final files after the last copy/packaging step
-  (lowercase SHA-256, `<hash>  <filename>`); never hand-edit with a stale hash. `SHA256SUMS.txt`
-  in the 1.0.0 release has 24 entries (public archives plus per-platform build metadata).
+  (lowercase SHA-256, `<hash>  <filename>`); never hand-edit with a stale hash. The v0.1.2
+  `SHA256SUMS.txt` has 31 entries (8 public assets plus per-platform build metadata), all verified.
 - **Never** publish `_legacy/`, `inspirations/`, `redo-kit/`, `redo-state/`, `.env`, certificates,
   or the Windows/macOS raw staging folder.
 
@@ -253,24 +257,33 @@ relevant tests after replacing any shipped asset.
 
 ---
 
-## 7. Known release caveats (1.0.0)
+## 7. Known release caveats (v0.1.2)
 
 - **macOS runtime on a real Mac is not yet verified in the Windows build env** — it is structurally
   audited (Universal 2 Mach-O, PCK audit, pkg payload/modes/scripts, zip permissions, ad-hoc
   signatures/CodeResources) and the native Mac helper is ready for a Mac-based developer to run;
   the public binaries still need a real-Mac launch/play report. A Mac developer can test from source
-  and rebuild natively. Notarization needs an owner Apple Developer ID.
+  and rebuild natively. Notarization needs an owner Apple Developer ID. See
+  [`KODA_START_HERE.md`](KODA_START_HERE.md#3-first-mission-real-mac-verification-of-v012).
+- **Linux Desktop / Linux server runtime on real Linux hardware is still pending** — the v0.1.2
+  Linux x86_64 player + headless server are PCK-audited and mode-checked on Windows and need a
+  native run (Vulkan-capable GPU/driver for the player). Server and Linux ZIPs ship executables
+  `0755`.
 - **Windows installer is unsigned** (SmartScreen may warn); NSIS default installer icon (the app
   exe/icon is custom); interactive installer and non-`/TEST` uninstall are manual checks. Clean
-  install was tested on one Windows host; Linux server binary hasn't run on Linux.
+  install was tested on one Windows host for 1.0.0; re-run the harness for release changes.
+  **Auto-updater:** standalone Windows builds check GitHub Releases on launch; the v0.1.2 asset
+  filter fix prevents picking macOS/Linux/server assets. Confirm a real cross-version update on a
+  Windows machine when testing a new release.
 - **Steam is not configured** — no SDK/credentials, no upload; preset is fail-closed.
-- **Full cosmetic matrix** (`tests/cosmetic_smoke.tscn`, 504 builds) was not re-run on the final tree;
-  legacy smoke (14/14), systems, prop/UI suites and the 12-cat wardrobe fit sheet cover the shipped
-  rig/cosmetics. Run `cosmetic_smoke` if you make broad cosmetic changes.
-- **Performance:** on the reference RTX 4060 laptop at 1080p vsync-off, start scene: avg 324.9 fps,
-  p95-low 276.9, 1%-low 240.4 (start pad idle; does not include prop-spawn hitches). Route bot:
-  boundary frames 8 ms avg / 14 ms max; prop spawn frames avg 48 / max 156 ms (documented residual
-  micro-stutter; see `ARCHITECTURE.md §3`). Re-measure on your hardware with `perf_runner`.
-- **Steam review, human audio listening, physical controller, interactive installer, Linux-host
-  execution** are open manual/owner checks. Details and the full honest list live in `RELEASE_NOTES.md`
-  and in the historical `redo-state/redo.json` on the maintainer machine.
+- **Full cosmetic matrix** (`tests/cosmetic_smoke.tscn`, 504 builds) has not been re-run on every
+  release/rig change; current curated gates are `legacy_cat_smoke` (15 cats incl. Banana Cat +
+  no-cosmetics rule), `systems`, `prop_extra`, `ui_aux`, `tactile`, `route`, `lounge_walk`, plus the
+  wardrobe fit checks. Run `cosmetic_smoke` if you make broad cosmetic changes.
+- **Performance numbers** in docs/notes (e.g. 324.9 fps avg on the reference RTX 4060 laptop at
+  1080p vsync-off for the 1.0.0 start scene; route boundary 8 ms avg / 14 ms max; prop spawn frames
+  avg 48 / max 156 ms) are from the 1.0.0 baseline. v0.1.x changed the rig/cast and expanded the
+  route ring; re-measure with `tests/perf_runner.tscn` and `route_test` on current hardware.
+- **Steam review, human audio listening, physical controllers, interactive installer, and
+  native Linux/Mac execution** are open manual/owner checks; teammate Mac verification is the
+  current first priority. Details live in `RELEASE_NOTES.md`.

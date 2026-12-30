@@ -9,10 +9,10 @@ game in under an hour. Most of that time is a couple of downloads.
 If you only read one other document after this, read [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 > ### You're on macOS — you're also our first real-Mac tester 🎉
-> The game's 1.0.0 Mac build was cross-compiled and structurally audited on a Windows machine; it
-> has **not yet been launched on a real Mac**. You can change that on day one:
+> The current **v0.1.2** Mac build was cross-exported and structurally audited on a Windows machine;
+> it has **not yet been launched on a real Mac**. You can change that on day one:
 > 1. Run the game from source (`python3 tools/dev.py run` — Section 3).
-> 2. Try the published `KittenTower-1.0.0-macOS-universal.pkg` (or the `.zip`) from the GitHub
+> 2. Try the published `KittenTower-0.1.2-macOS-universal.pkg` (or the `.zip`) from the GitHub
 >    Releases page: did Gatekeeper let you through, did it install to `/Applications`, does it
 >    launch and play? (See [`BUILD_AND_RELEASE.md`](BUILD_AND_RELEASE.md#macos) for the install steps.)
 > 3. Try the native rebuild helper `python3 tools/macos_package_native.py` (exports, ad-hoc signs
@@ -20,27 +20,34 @@ If you only read one other document after this, read [`ARCHITECTURE.md`](ARCHITE
 > Report **macOS version (`sw_vers`), chip (`uname -m`: arm64 or x86_64), and the exact result or
 > error text** on the onboarding issue. That single report moves macOS from "structurally verified"
 > to "runtime verified". Thank you!
+>
+> **Koda's personal hub — current access, what changed since 23 Dec, first v0.1.2 checklist, links:**
+> [`KODA_START_HERE.md`](KODA_START_HERE.md). (Your first invite was sent 23 Dec and expired; a fresh
+> **write/push** invite was sent **2026-12-30 19:10 UTC** — accept it from your GitHub
+> notifications/email or <https://github.com/AnwarMOUNIR/kitties/invitations>.)
 
 ---
 
 ## 0. What you are joining
 
-Kitten Tower is a **finished, playable 1.0.0 cozy 3D platformer** made in **Godot 4.7.2** (GDScript,
+Kitten Tower is a **finished, playable v0.1.2 public-beta cozy 3D platformer** made in **Godot 4.7.2** (GDScript,
 Forward+ renderer, Jolt physics). A tiny cat climbs one endless tower made of giant household toys:
 pop-its that invert, butter that squishes under its paws, chocolate that cracks, a rising lava chase,
 checkpoints, collectible coins, cats and costumes, four walkable lounges and local co-op rooms.
 The product is feature-complete; your job is to help maintain it, fix issues and add improvements.
 
-The repository is **private**, owned by **Anwar Mounir** (`AnwarMOUNIR` on GitHub). You've been
-sent a collaborator invitation with **write (push) access**: after accepting it you can push
-directly to `main` (no branch protection, no required reviews), create branches if you want, and
-publish releases. (GitHub doesn't allow admin on an outside collaborator of a personal repo;
-repo settings stay with Anwar — nothing about contributing is restricted.) See
-[`CONTRIBUTING.md`](CONTRIBUTING.md).
+The repository is **public** now, owned by **Anwar Mounir** (`AnwarMOUNIR` on GitHub), so you can
+clone and read everything immediately. To **push**, accept the fresh collaborator invitation
+(**write/push**, sent **2026-12-30 19:10 UTC**; the 23 Dec invite expired): after accepting it you
+can push directly to `main` (no branch protection, no required reviews), create branches if you
+want, and publish releases. (GitHub doesn't allow admin on an outside collaborator of a personal
+repo; repo settings stay with Anwar — nothing about contributing is restricted.) See
+[`KODA_START_HERE.md`](KODA_START_HERE.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 | Item | Value |
 |---|---|
-| GitHub repo | https://github.com/AnwarMOUNIR/kitties (private — accept your invite first) |
+| GitHub repo | https://github.com/AnwarMOUNIR/kitties (**public** — clone now; accept the fresh invite to push) |
+| Personal start-here | [`KODA_START_HERE.md`](KODA_START_HERE.md) — koda41518's access, current state, v0.1.2 Mac checklist |
 | Default branch | `main` (unprotected; direct pushes allowed) |
 | Engine | **Godot 4.7.2-stable, standard build (non-.NET)** — not 4.6, not 4.8, not C# |
 | Main language | GDScript (tabs, typed where practical); Python 3 / a little PowerShell for tooling |
@@ -58,8 +65,12 @@ repo settings stay with Anwar — nothing about contributing is restricted.) See
 
 ## 1. Accept your GitHub invitation & clone (macOS)
 
-1. Open your GitHub notifications or email and accept the invitation to **`AnwarMOUNIR/kitties`**.
-   (If it expired, ask Anwar to re-send it.) Your GitHub handle is **`koda41518`**.
+1. Open your GitHub notifications or email and accept the **fresh** invitation to
+   **`AnwarMOUNIR/kitties`** (write/push; sent **2026-12-30 19:10 UTC**; the first one expired). You
+   can also use <https://github.com/AnwarMOUNIR/kitties/invitations> while logged in as
+   **`koda41518`**. The repo is public, so you can clone before accepting — you just need the
+   accepted invite to push. (If the fresh invite has also gone missing, comment on onboarding issue #1
+   or ping @AnwarMOUNIR.)
 2. Open **Terminal** (Applications → Utilities → Terminal, or iTerm). Install Apple's command-line
    tools if you don't have them yet — they provide `git`, `python3`, `codesign`, `ditto`, `hdiutil`
    and `pkgbuild`:
@@ -179,7 +190,8 @@ release lane natively:
 
 ```bash
 python3 tools/macos_package_native.py
-# → builds/mac/release/KittenTower-1.0.0-macOS-universal.{zip,dmg,pkg} + SHA256SUMS-macOS.txt
+# → builds/mac/release/KittenTower-<version>-macOS-universal.{zip,dmg,pkg} + SHA256SUMS-macOS.txt
+#   (current version: KittenTower-0.1.2-macOS-universal.*)
 ```
 
 It exports with Godot, renames `Kitten Tower.app` → `KittenTower.app` (and executable/PCK to match),
@@ -193,9 +205,10 @@ export templates (above).
 **Real-Mac test checklist (please do this on day one):**
 1. `python3 tools/dev.py run` → does the game boot to Home? Climb 2–3 sections. Does audio play?
    Mouse look, jump, crouch, pause, emote (`R`), settings, lounge door?
-2. Download the published `KittenTower-1.0.0-macOS-universal.pkg` and/or `.zip` from GitHub Releases
-   (or the one Anwar sent): follow [`BUILD_AND_RELEASE.md`](BUILD_AND_RELEASE.md#macos) Gatekeeper
-   steps. Does it install to `/Applications`, launch, and play?
+2. Download the published **v0.1.2** `KittenTower-0.1.2-macOS-universal.pkg` and/or `.zip` from
+   [GitHub Releases](https://github.com/AnwarMOUNIR/kitties/releases/tag/v0.1.2): follow
+   [`BUILD_AND_RELEASE.md`](BUILD_AND_RELEASE.md#macos) Gatekeeper steps. Does it install to
+   `/Applications`, launch, and play?
 3. `python3 tools/dev.py test --full` → do all headless suites pass on Apple Silicon?
 4. (Optional) `python3 tools/macos_package_native.py` → do the DMG/pkg it produces open/install?
 5. Report: `sw_vers`, `uname -m`, pass/fail per item, exact error window text if any.
@@ -316,7 +329,7 @@ is not protected.
 | `hdiutil: create failed` / resource busy | Make sure no previous `Kitten Tower` volume is mounted (`hdiutil detach "/Volumes/Kitten Tower"`), then retry. |
 | `pkgbuild: error: Cannot write package …` | Check the output folder is writable (`builds/mac/release/`) and you are not signing a path that is still open; re-run `python3 tools/macos_package_native.py --skip-dmg` to isolate. |
 | Import errors on first open | Run `python3 tools/dev.py import` again; deleting `.godot/` is always safe (it is regenerated). |
-| `git push` 403 | Invite not accepted, or wrong GitHub account. Check `git remote -v`; `gh auth status` if using gh. |
+| `git push` 403 | The repo is public for cloning, but pushing needs the fresh collaborator invite accepted (write/push, re-sent 2026-12-30), and the right GitHub account (`koda41518`). Check `git remote -v`; `gh auth status` if using gh; accept at <https://github.com/AnwarMOUNIR/kitties/invitations>. |
 | `git status` shows tons of files in `redo-state/`, `_legacy/`… | They should be ignored. Make sure you're on the latest `main`; never force-add them. |
 | Tests pass but no sound | Expected: test runs use `--audio-driver Dummy` on purpose. Run the game normally to hear audio. |
 | Game shows old art after asset change | `python3 tools/dev.py import` to refresh Godot's `.godot/` cache. |

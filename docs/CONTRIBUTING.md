@@ -5,12 +5,17 @@ Welcome aboard. This page is the short, practical "how we work" contract. If you
 
 ## Access & trust
 
-- **Repo:** [`AnwarMOUNIR/kitties`](https://github.com/AnwarMOUNIR/kitties) (private).
-- **Your access:** `koda41518` has been invited as a collaborator with **write (push)** access — after
-  you accept the GitHub invitation you can push directly to `main`, create/delete branches, manage
-  issues/PRs, and publish releases. GitHub personal repositories don't allow granting admin to an
-  outside collaborator; repo settings stay with Anwar. **Nothing about contributing is restricted**:
-  no branch protection, no reviews, no CI gates.
+- **Repo:** [`AnwarMOUNIR/kitties`](https://github.com/AnwarMOUNIR/kitties) — **public** since
+  2026-12-26, so anyone can clone, browse and download releases.
+- **Your access:** `koda41518` was invited as a collaborator with **write (push)** access on
+  2026-12-23; that invitation expired before it was used, so it was **re-sent on 2026-12-30 19:10 UTC**.
+  Accept the fresh invite from your GitHub notifications/email (or
+  <https://github.com/AnwarMOUNIR/kitties/invitations>) and you can push directly to `main`,
+  create/delete branches, manage issues/PRs and publish releases. GitHub personal repositories don't
+  allow granting admin to an outside collaborator; repo settings stay with Anwar. **Nothing about
+  contributing is restricted**: no branch protection, no reviews, no CI gates.
+- **Personal hub:** [`KODA_START_HERE.md`](KODA_START_HERE.md) — current state (v0.1.2), what changed
+  since the first invite, Mac setup, first v0.1.2 real-Mac checklist, links.
 - **`main` is unprotected.** No required reviews, no required status checks, no force-push
   restriction, no linear-history rule. Push directly to `main` for normal work. If you prefer a
   feature branch or a PR for a bigger change, that's welcome but entirely your call — nobody will
@@ -80,7 +85,10 @@ git push origin main                 # direct push is allowed
 - Change the Godot version, physics engine (Jolt), renderer (Forward+), or add engine extensions/C#
   without discussing with Anwar first — the product is pinned to Godot 4.7.2 for reproducible
   Windows/macOS builds.
-- Modify the frozen legacy cat body `assets/cats/kitten_body.glb` or add per-cat bodies/tails.
+- Modify the preserved legacy cat body `assets/cats/kitten_body.glb`, the shared downy-fur rig
+  (`assets/cats/kitten_recolored.glb`) or per-cat skins without reading
+  [`ASSET_PROVENANCE.md`](ASSET_PROVENANCE.md) first; don't add extra per-cat bodies/tails (the one
+  special case is Banana Cat's `banana_cat.glb` + `no_cosmetics` rule — keep it).
 - Break PCK hygiene (loosening export exclude filters so tests/tools/references/archive leak into a
   build). Run `audit_pck.py` if you touch presets.
 - Play games with ownership or pay-to-win stats — cosmetics are cosmetic and prices are fixed.
@@ -94,19 +102,21 @@ git push origin main                 # direct push is allowed
   create` both work.
 - Attach only the public artifacts listed there. Never upload `dist/macos/KittenTower.zip` (unsigned
   staging), `dist/clean-install/`, archives, or credentials.
-- Bump version strings consistently (`project.godot`, `content/catalog.gd`, `export_presets.cfg`,
-  notes/changelog), run full tests + a real launch/smoke, and publish checksums generated from the
-  final files. Tag format: `vMAJOR.MINOR.PATCH` (e.g. `v1.0.0`).
+- Bump version strings consistently (`project.godot` `config/version`, `content/catalog.gd`,
+  `export_presets.cfg`, release/audit scripts read it dynamically), run full tests + a real
+  launch/smoke, and publish checksums generated from the final files. Tag format:
+  `vMAJOR.MINOR.PATCH` (current: `v0.1.2`).
 - **Be honest in release notes and docs:** note what was tested on which OS, known limitations,
-  unsigned/notarization status, and anything you couldn't verify. The 1.0.0 notes and
-  `BUILD_AND_RELEASE.md §7` are the model.
+  unsigned/notarization status, and anything you couldn't verify. The current
+  [`RELEASE_NOTES.md`](../RELEASE_NOTES.md) + `BUILD_AND_RELEASE.md §7` are the model.
 
 ## Communication
 
 - **GitHub Issues:** best for bugs, ideas, tasks and "I'm stuck". Include what you ran, expected vs
   actual, exact error/log snippet, OS + Godot version, and whether deleting `.godot/` changes it.
-- **Onboarding / access:** there's a pinned onboarding issue for you; comment there with your
-  first-day Mac test results (sw_vers, uname -m, what worked/failed).
+- **Onboarding / access:** [issue #1 — Welcome koda41518](https://github.com/AnwarMOUNIR/kitties/issues/1)
+  is your onboarding thread; comment there with your first-day Mac test results (sw_vers, uname -m,
+  what worked/failed). Start with [`KODA_START_HERE.md`](KODA_START_HERE.md).
 - **Urgent/blocking:** ping **@AnwarMOUNIR** directly on GitHub (or whatever channel you already
   use with him). Don't wait on an issue if something prevents you from working.
 - **Status:** short updates are appreciated — what you're on, what's blocked, what's next.
@@ -115,12 +125,14 @@ git push origin main                 # direct push is allowed
 
 ## Mac-specific notes for our current developer
 
-- You are the first **Mac-based** developer and the first real-Mac runtime tester. See the checklist
-  in [`ONBOARDING.md`](ONBOARDING.md#youre-on-macos--youre-also-our-first-real-mac-tester-).
+- You are the first **Mac-based** developer and the first real-Mac runtime tester. See
+  [`KODA_START_HERE.md`](KODA_START_HERE.md) and the Mac checklist in
+  [`ONBOARDING.md`](ONBOARDING.md#youre-on-macos--youre-also-our-first-real-mac-tester-).
 - `tools/macos_package_native.py` is your native build/sign/DMG/pkg helper; it needs its first Mac
-  run. If it needs a tweak, commit the fix (that's real contribution!).
-- You can run and test the game on your machine directly — remember to report whether published
-  1.0.0 Mac artifacts launch. Owner still approves final Windows/gameplay feel.
+  run. It reads the current version dynamically (v0.1.2 now). If it needs a tweak, commit the fix
+  (that's real contribution!).
+- You can run and test the game on your machine directly — remember to report whether the published
+  **v0.1.2** Mac artifacts launch. Owner still approves final Windows/gameplay feel.
 - Windows-only tooling (NSIS installer, `package_release.ps1`, clean-install harness) is optional
   for you; ask before cutting a Windows installer from a Mac.
 

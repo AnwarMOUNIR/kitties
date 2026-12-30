@@ -140,6 +140,7 @@ capture/QA harnesses and historical runners — `tests/README.md` categorises ea
 
 | Doc | Purpose |
 |---|---|
+| `docs/KODA_START_HERE.md` | koda41518's personal hub: fresh invite/access, current v0.1.2 state, what changed since 23 Dec, first real-Mac checklist, contribution workflow, links. |
 | `README.md` (root) | Public project overview, feature summary, quick start, screenshot gallery, download table. |
 | `docs/ONBOARDING.md` | Day-one Mac-based setup, first commands, first task, glossary, snags. |
 | `docs/ARCHITECTURE.md` | How the game works (boot/autoloads, flow, streaming climb, props/tactile, cats, player/camera, UI, save/economy, audio, coop, catalog, art). |

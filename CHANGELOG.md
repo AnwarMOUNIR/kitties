@@ -4,6 +4,20 @@ All notable releases and rebuild milestones of Kitten Tower. Player-facing detai
 release lives in [`RELEASE_NOTES.md`](RELEASE_NOTES.md). Old rebuild evidence/logs are not tracked;
 this is the human-readable history.
 
+## Unreleased — onboarding & repo maintenance (2026-12-30)
+
+- **Fresh collaborator invitation for koda41518** — the 2026-12-23 write/push invite expired before
+  use; a fresh write (push) invitation was sent 2026-12-30 19:10 UTC. The repo is public, `main`
+  remains unprotected (no branch protection/rulesets), so after accepting koda can push directly to
+  `main`, manage issues/PRs and publish releases. (GitHub still rejects `admin` for an outside
+  collaborator on a personal repo; write is the maximum available.)
+- **Onboarding refresh for the public v0.1.x beta** — added [`docs/KODA_START_HERE.md`](docs/KODA_START_HERE.md)
+  (personal hub: access, current state, what changed since 23 Dec, v0.1.2 Mac verification checklist,
+  workflow, links); refreshed `README.md`, `CONTRIBUTING.md`, `docs/ONBOARDING.md`,
+  `docs/CONTRIBUTING.md`, `docs/BUILD_AND_RELEASE.md`, `docs/TESTING.md`, `docs/REPO_MAP.md`,
+  `docs/README.md` and the issue templates for the public repo and v0.1.2 state; updated the
+  welcome issue (#1).
+
 ## v0.1.2 — current release (2026-12-27)
 
 - **Full multi-platform GitHub Release support** — ships **Windows 10/11 x64** (`Setup.exe` NSIS

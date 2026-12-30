@@ -57,7 +57,7 @@ They may need an actual window/desktop (not `--headless`), real time, or externa
 | Tool | How | What it does / notes |
 |---|---|---|
 | Co-op room loopback | `python3 tools/coop_test.py` / `python3 tools/coop_rooms_ui_test.py` | Spawns the real room server + 4 real clients (ENet loopback), tests create/join/state/claims/shared climb and the Rooms UI. See `docs/OPERATIONS.md` §3.4. Requires Godot; writes logs to `redo-state/coop/` (ignored). |
-| Cosmetic matrix | `res://tests/cosmetic_smoke.tscn` | Full 504-build cosmetics matrix. Historically ~long and **not re-run on the final 1.0.0 tree**; `legacy_cat_smoke` + the 12-cat fit sheet cover the shared-rig/cosmetic anchors. Run it if you touch cosmetics broadly; budget time. |
+| Cosmetic matrix | `res://tests/cosmetic_smoke.tscn` | Full 504-build cosmetics matrix. Long, and not re-run on every release; `legacy_cat_smoke` (15 cats incl. Banana Cat + `no_cosmetics`) + the wardrobe fit checks cover the shipped anchors. Run it if you touch cosmetics broadly; budget time. |
 | Performance probe | `res://tests/perf_runner.tscn` (windowed, vsync off) | ~6 s measurement on the start scene → `redo-state/evidence/perf/perf.json`; last 1.0.0 reading on the RTX 4060 laptop: avg 324.9 / p95-low 276.9 / 1%-low 240.4 fps. Use it to compare your machine before/after changes. Does not measure prop-spawn hitches. |
 | Save bench | `res://tests/save_bench.tscn` | Micro-benchmark of save paths (batched vs direct); useful if touching `core/save_store.gd`. |
 | Golden room/camera | `-- --qa-golden --out <dir> --tag golden --mode chase` | `tests/golden_runner.gd` drives the real start + first landings and writes screenshots + `golden-contacts.json` (start/landing camera measurements, bot drive results). Needs a window; `--out` under ignored `redo-state/` by default conventions. |
@@ -111,11 +111,12 @@ update the test deliberately and say so in the commit — never weaken a test ju
 
 - **Visual quality, art direction and feel** — these need eyes on the running game (and the
   owner's taste is the final gate). Use `golden_runner`/captures + actually play.
-- **Runtime on macOS** — the 1.0.0 Mac build was cross-compiled and structurally audited on a
-  Windows machine; it had not been launched on a real Mac at publication. Mac-based developers:
-  your first run is the real test (see ONBOARDING checklist). `dev.py test --full` on your Mac will
-  tell us whether the logic suites pass on Apple Silicon; `dev.py run` whether rendering/audio/input
-  work.
+- **Runtime on macOS / Linux Desktop** — the v0.1.2 Mac and Linux builds were cross-exported and
+  structurally audited on a Windows machine; they had not been launched on real Mac/Linux hardware
+  at publication. koda41518 (Mac-based) is our first real-Mac runtime tester — see
+  [`KODA_START_HERE.md`](KODA_START_HERE.md#3-first-mission-real-mac-verification-of-v012) and the
+  onboarding checklist. `dev.py test --full` on a Mac tells us whether the logic suites pass on
+  Apple Silicon; `dev.py run` whether rendering/audio/input work. Linux Desktop needs a Vulkan GPU.
 - **Real audio output** — tests use Dummy audio; human listening is required for sound changes.
 - **Physical controllers, real installer GUI, Gatekeeper behavior, Steam integration** (Steam
   credentials/cert not supplied; stub is fail-closed), **Linux-host execution** of the server PCK.

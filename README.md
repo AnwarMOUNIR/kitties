@@ -11,6 +11,10 @@ original costume sets, and keep climbing — the tower never loads you out.
 
 > **New developer? Start here → [`docs/ONBOARDING.md`](docs/ONBOARDING.md).**
 > It takes you from a fresh clone to running the game, passing tests and making your first change.
+> **koda41518 (Mac-based teammate):** your personal hub is
+> **[`docs/KODA_START_HERE.md`](docs/KODA_START_HERE.md)** — current access (fresh invite sent
+> 2026-12-30), what changed in v0.1.0–v0.1.2, first real-Mac checklist and
+> [issue #1](https://github.com/AnwarMOUNIR/kitties/issues/1).
 
 ## What is in the game?
 
@@ -117,7 +121,7 @@ kitties/
 │  ├─ tower/        gameplay_world.gd — the streaming endless climb
 │  ├─ rooms/        section layout/ring route, safe pads, themed tower shaft, room shell
 │  ├─ props/        prop builders + tactile behaviours (pop-it, breakables, weight-squish)
-│  ├─ cats/         shared clean-rig kitten, 14-cat cast builder, costumes, fur
+│  ├─ cats/         shared downy-fur kitten rig, 15-cat cast builder (incl. Banana Cat), costumes, fur
 │  ├─ player/       third-person controller + reference-locked chase camera
 │  ├─ social/       walkable lounges       ├─ stage/  live 3D menu stages
 │  ├─ coop/         room/client adapter    └─ steam/  config-gated Steam stub
@@ -142,6 +146,7 @@ is in [`docs/REPO_MAP.md`](docs/REPO_MAP.md).
 
 | Document | What it answers |
 |---|---|
+| [`docs/KODA_START_HERE.md`](docs/KODA_START_HERE.md) | **koda41518's personal onboarding hub:** invite/access, v0.1.2 state, first real-Mac checklist, workflow, links. |
 | [`docs/ONBOARDING.md`](docs/ONBOARDING.md) | "I just joined. What do I install, and how do I run/test/edit something today?" |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the game works: scene flow, streaming world, props, cats, UI, save, audio, co-op, content data. |
 | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | Daily commands, coding conventions, recipes for common changes, debugging tips, asset generation. |
@@ -156,6 +161,9 @@ is in [`docs/REPO_MAP.md`](docs/REPO_MAP.md).
 
 ## Working on the project
 
+- **The repo is public.** Cloning and releases need no special access; **pushing** needs the
+  collaborator invite accepted (write/push). koda41518's fresh invitation was sent **2026-12-30**
+  after the first one expired — see [`docs/KODA_START_HERE.md`](docs/KODA_START_HERE.md).
 - **`main` is the working branch and is not protected.** Everyone with write access can push to it
   directly and publish releases. Feature branches are welcome if you prefer them, but not required.
 - Run `python tools/dev.py test` before you push; `--full` before a release. If you touched art or an
