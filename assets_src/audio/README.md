@@ -27,7 +27,8 @@ The WAV one-shots in `audio/` are themselves lossless 48 kHz/16-bit masters. Eve
 - **Contact tails:** non-crackle contact files ≤ 300 ms; crackle-class (`heart-chocolate-crack` snap/creak/warn) ≤ 600 ms; numeric piano/xylophone/honey notes are short percussive notes so they fit the budget. Sustained musical ring is carried by the music/ambience beds.
 - **Loudness consistency:** category peak ceilings plus a density guard (loudest 50 ms RMS cap) so bells/buzzes/whistles/piano notes do not dominate transients; UI is two-sided balanced to −17.5 dBFS 50 ms RMS under a −6 dBFS peak ceiling.
 - **Round-robin:** named events get `-01..-03`; numeric lists are exact (`playable-piano/note-01..12`, `giant-keyboard/note-01..06`, `rainbow-xylophone/bar-01..08`, `pop-it-panel/pop-01..05`, `honeycomb-keys/note-01..06`).
-- **Meow mapping:** tigrou=meow-01 (chirp), mochi=02 (squeak), flocon=03 (purr), button=04 (mew), citron=05 (yowl), ombre=06 (trill), miette=07 (cluck), pistache=08 (gurgle), msemen-kitty=09 (hum), couscous-cat=10 (happy), microwave-kitty=11 (beep), boba-cat=12 (grumble), boiler-cat=13 (gruff, optional bonus); companion=meow-01.
+- **Meow mapping:** tigrou=meow-04 (mew, default; previously meow-01 chirp — retired 2026-12-31), mochi=02 (squeak), flocon=03 (purr), button=04 (mew), citron=05 (yowl), ombre=06 (trill), miette=07 (cluck), pistache=08 (gurgle), msemen-kitty=09 (hum), couscous-cat=10 (happy), microwave-kitty=11 (beep), boba-cat=12 (grumble), boiler-cat=13 (gruff, optional bonus); companion=meow-04 (mew).
+
 - **No human listening:** no agent can audition audio. The reports record `human_audition_performed: false` and label owner listening as pending; see the checklist in the evidence pack. Nothing here claims sonic acceptance.
 
 **Regenerate**

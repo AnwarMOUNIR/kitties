@@ -4,7 +4,7 @@
 Deterministic NumPy synthesis for every sound in the game:
   * 6 seamless music loops (title, 4 lounges, chase)
   * 8 theme ambience loops
-  * 12 (+1 optional Boser Cat) cute formant-synth meows
+  * 11 (+1 optional Boiler Cat) cute formant-synth meows (12 WAV: meow-02..13; meow-01 chirp retired)
   * 12 emote cues
   * 18 prop-family contact libraries (175 files)
   * SFX (jumps, lands, footsteps, safepad, economy, doors, loops)
@@ -181,9 +181,11 @@ AMBIENCE_SPEC = [
     ("larrys-boiler", "Larry's Boiler", 20.0, "D minor", "furnace drone, steam pulses, piston pump, distant metal pings"),
 ]
 
-# Cat -> meow mapping (01..12 required + 13 optional Boiler Cat)
+# Cat -> meow mapping (02..12 regular + 13 optional Boiler Cat).
+# meow-01 (chirp) was retired by owner feedback 2026-12-31: Tigrou and companion Pouf
+# now use the existing polite 'mew' (meow-04) instead.
 CAT_MEOWS = [
-    ("tigrou", "Tigrou", "meow-01", "chirp"),
+    ("tigrou", "Tigrou", "meow-04", "mew"),
     ("mochi", "Mochi", "meow-02", "squeak"),
     ("flocon", "Flocon", "meow-03", "purr"),
     ("button", "Button", "meow-04", "mew"),
@@ -198,7 +200,6 @@ CAT_MEOWS = [
     ("boiler-cat", "Boiler Cat", "meow-13", "gruff"),
 ]
 MEOW_TYPES = {
-    "meow-01": "chirp - short curious rising mrr-ip",
     "meow-02": "squeak - tiny high kitten squeak-mew",
     "meow-03": "purr - contented purr with a soft mrrp",
     "meow-04": "mew - polite soft single mew",
@@ -1654,15 +1655,8 @@ def vocal_note(dur: float, f0_pts, vowel_pts, rng: np.random.Generator, **kw) ->
 
 
 def render_meow(meow_id: str, rng: np.random.Generator) -> np.ndarray:
-    """Raw (pre-room) mono meow signal for meow-01..meow-13."""
-    # 01 chirp - Tigrou
-    if meow_id == "meow-01":
-        return vocal_render(
-            0.36,
-            [(0.0, 540.0), (0.16, 850.0), (0.42, 800.0), (0.74, 640.0), (1.0, 540.0)],
-            [(0.0, "m"), (0.14, "i"), (0.42, "e"), (0.72, "i"), (0.93, "e")],
-            rng, formant_scale=1.16, breath=0.14, tilt=1.12, vib_rate=6.2, vib_cents=16.0,
-            amp_pts=[(0.0, 0.0), (0.06, 0.8), (0.22, 1.0), (0.62, 0.9), (0.86, 0.55), (1.0, 0.0)])
+    """Raw (pre-room) mono meow signal for meow-02..meow-13 (meow-01 chirp retired 2026-12-31)."""
+    # 01 chirp - retired 2026-12-31 by owner feedback; Tigrou + companion now use meow-04 mew.
     # 02 squeak - Mochi
     if meow_id == "meow-02":
         return vocal_render(
@@ -4255,10 +4249,9 @@ AMBIENCE_RECIPES = {
 }
 
 MEOW_RECIPES = {
-    "meow-01": "chirp (Tigrou): f0 540→850→800→640→540 Hz, vowels m→i→e→i→e, formant scale 1.16, vibrato 6.2 Hz/16¢, breath 0.14, 0.36 s + small room.",
     "meow-02": "squeak (Mochi): f0 760→1080→990→860→740 Hz, m→i→e→i, formant scale 1.28, vibrato 8 Hz/18¢, breath 0.18, 0.34 s — highest kitten voice.",
     "meow-03": "purr (Flocon): 26.5 Hz pulse-modulated body/rattle/breath purr with 0.62 Hz breath sway + 0.46 s contented mrrp overlay (f0 350→505→470→395→345 Hz, m→r→u→o), 1.55 s + room.",
-    "meow-04": "mew (Button): f0 480→655→625→560→465 Hz, m→i→e→u, formant scale 1.16, vibrato 5.4 Hz/13¢, breath 0.12, 0.55 s — polite single mew.",
+    "meow-04": "mew (Button; also the default voice for Tigrou and companion Pouf since meow-01 chirp was retired 2026-12-31): f0 480→655→625→560→465 Hz, m→i→e→u, formant scale 1.16, vibrato 5.4 Hz/13¢, breath 0.12, 0.55 s — polite single mew.",
     "meow-05": "yowl (Citron): f0 420→690→830→770→640→520 Hz, m→a→a→o→o→u, formant scale 1.16, vibrato 5.2 Hz/24¢, breath 0.15, 1.15 s — theatrical 'meoooow', not distressed.",
     "meow-06": "trill (Ombre): f0 560→770→720→600 Hz with 21 Hz trill (±13%) and amplitude trill, m→r→i→e→i, formant scale 1.20, 0.66 s — spooky-cute brrrp.",
     "meow-07": "cluck (Miette): two nasal m-cluck syllables (55 ms vocal + 36 ms 600–2600 Hz resonant click) at 0 and 0.13 s, then a 0.24 s dainty mew (690→860→800→720→680 Hz, m→i→e→i), 0.57 s.",
@@ -4655,7 +4648,7 @@ def build_mappings() -> dict:
         row = dict(row)
         if row["cat_id"] == "boiler-cat":
             row["optional"] = True
-            row["note"] = "Optional 13th meow beyond the 12 required; Boiler Cat antagonist voice."
+            row["note"] = "Optional bonus voice beyond the 11 regular meows; Boiler Cat antagonist voice."
         cats.append(row)
     emotes = [{"id": eid, "file": f"audio/emotes/emote-{eid}.wav", "animation": EMOTE_ANIMATION[eid],
                "description": EMOTE_DESC[eid], "recipe": EMOTE_RECIPES[eid]} for eid in EMOTE_IDS]
@@ -4681,8 +4674,8 @@ def build_mappings() -> dict:
     ui = {nm: {"file": f"audio/ui/{nm}.wav", "description": desc, "use": "UI bus"} for nm, desc in UI_CUES}
     return {
         "cats": cats,
-        "companion": {"meow_id": "meow-01", "file": "audio/meows/meow-01.wav",
-                      "note": "Companion uses the starter/Tigrou meow (01) unless the runtime selects another owned cat's voice."},
+        "companion": {"meow_id": "meow-04", "file": "audio/meows/meow-04.wav",
+                      "note": "Companion uses the default mew (meow-04) shared with Tigrou (and Button); former meow-01 chirp retired 2026-12-31."},
         "emotes": emotes,
         "families": fams,
         "themes": themes,
@@ -4751,7 +4744,8 @@ def build_mix_plan() -> dict:
             "chase": "lava-loop.ogg while lava is active; steam-loop.ogg in boiler stretches/lounge steam; purr-loop.ogg for cozy cat idle/purr moments",
             "ui": {"hover": "hover.wav", "press": "click.wav", "back": "back.wav", "error": "error.wav", "success": "success.wav", "toggle": "toggle.wav", "pause": "pause.wav"},
             "contact": "See audio/audio_manifest.json mappings.families[].events for exact family/event -> files and triggers.",
-            "meows": "See mappings.cats: tigrou=meow-01, mochi=meow-02, flocon=meow-03, button=meow-04, citron=meow-05, ombre=meow-06, miette=meow-07, pistache=meow-08, msemen-kitty=meow-09, couscous-cat=meow-10, microwave-kitty=meow-11, boba-cat=meow-12, boiler-cat=meow-13 (optional), companion=meow-01.",
+            "meows": "See mappings.cats: tigrou=meow-04 (mew, default; replaces retired meow-01 chirp), mochi=meow-02, flocon=meow-03, button=meow-04, citron=meow-05, ombre=meow-06, miette=meow-07, pistache=meow-08, msemen-kitty=meow-09, couscous-cat=meow-10, microwave-kitty=meow-11, boba-cat=meow-12, boiler-cat=meow-13 (optional); companion=meow-04 (mew).",
+
             "emotes": "One file per emote id: audio/emotes/emote-<id>.wav; play with the emote animation; cancel on move/jump as per emote rules.",
             "music": "title.ogg at Home; lounge-<lounge>.ogg in the 4 lounges; chase.ogg during Larry Chase.",
             "ambience": "theme-<theme>.ogg while climbing the corresponding theme.",
@@ -4859,10 +4853,10 @@ def run_checks(expected: list[dict], wav_m: dict, loop_m: dict, log=None) -> tup
         "sfx": len(sfx_wav_paths) + len(sfx_loop_paths), "ui": len(ui_paths),
         "total_files": len(E), "wav_files": len(all_wav), "ogg_files": len(loop_ogg_paths),
     }
-    exp_counts = {"music": 6, "ambience": 8, "meows": 13, "emotes": 12, "contact": 175, "sfx": 35, "ui": 7,
-                  "total_files": 256, "wav_files": 239, "ogg_files": 17}
+    exp_counts = {"music": 6, "ambience": 8, "meows": 12, "emotes": 12, "contact": 175, "sfx": 35, "ui": 7,
+                  "total_files": 255, "wav_files": 238, "ogg_files": 17}
     _chk(checks, "inventory.counts", counts == exp_counts,
-         f"music {counts['music']}, ambience {counts['ambience']}, meows {counts['meows']} (12 required + 1 optional Boiler Cat), "
+         f"music {counts['music']}, ambience {counts['ambience']}, meows {counts['meows']} (11 regular + 1 optional Boiler Cat; retired meow-01), "
          f"emotes {counts['emotes']}, contact {counts['contact']}, sfx {counts['sfx']} (32 WAV + 3 OGG loops), ui {counts['ui']}; total {counts['total_files']} ({counts['wav_files']} WAV + {counts['ogg_files']} OGG)")
 
     fams_present = sorted({e["family"] for e in expected if e["category"] == "contact"})
@@ -4937,7 +4931,7 @@ def run_checks(expected: list[dict], wav_m: dict, loop_m: dict, log=None) -> tup
     meow_win = [wav_m[p]["win50_rms_dbfs"] for p in meow_paths if p in wav_m]
     meow_pk = [wav_m[p]["peak_dbfs"] for p in meow_paths if p in wav_m]
     _chk(checks, "levels.meows", all(-11.8 <= v <= -9.3 for v in meow_win) and max(meow_pk) <= -1.0,
-         f"13 meows: 50 ms loudness {min(meow_win):.2f}..{max(meow_win):.2f} dBFS (density cap -9.5; short peak-limited mews sit lower, within 2 dB), peak {min(meow_pk):.2f}..{max(meow_pk):.2f} dBFS")
+         f"{len(meow_paths)} meows: 50 ms loudness {min(meow_win):.2f}..{max(meow_win):.2f} dBFS (density cap -9.5; short peak-limited mews sit lower, within 2 dB), peak {min(meow_pk):.2f}..{max(meow_pk):.2f} dBFS")
     emo_win = [wav_m[p]["win50_rms_dbfs"] for p in emote_paths if p in wav_m]
     emo_pk = [wav_m[p]["peak_dbfs"] for p in emote_paths if p in wav_m]
     _chk(checks, "levels.emotes", all(-13.5 <= v <= -10.8 for v in emo_win) and max(emo_pk) <= -2.0,
@@ -5006,8 +5000,8 @@ def run_checks(expected: list[dict], wav_m: dict, loop_m: dict, log=None) -> tup
     want_cats = ["tigrou", "mochi", "flocon", "button", "citron", "ombre", "miette", "pistache",
                  "msemen-kitty", "couscous-cat", "microwave-kitty", "boba-cat", "boiler-cat"]
     cat_files_ok = all((ROOT / f"audio/meows/{mid}.wav").is_file() for _c, _n, mid, _t in CAT_MEOWS)
-    _chk(checks, "mappings.cats_meows", cat_ids == want_cats and cat_files_ok and all(f"meow-{i:02d}" in MEOW_TYPES for i in range(1, 13)),
-         "cats -> meows: " + ", ".join(f"{c}={m}" for c, _n, m, _t in CAT_MEOWS) + "; companion=meow-01; 12 required + optional boiler-cat=meow-13")
+    _chk(checks, "mappings.cats_meows", cat_ids == want_cats and cat_files_ok and all(f"meow-{i:02d}" in MEOW_TYPES for i in range(2, 14)),
+         "cats -> meows: " + ", ".join(f"{c}={m}" for c, _n, m, _t in CAT_MEOWS) + "; companion=meow-04 (mew); 11 regular + optional boiler-cat=meow-13 (meow-01 chirp retired)")
     _chk(checks, "mappings.emotes", EMOTE_IDS == ["wave", "spin", "sit", "clap", "keys", "pose", "stretch", "bow", "cheer", "groom", "sleepy", "meow"] and all((ROOT / f"audio/emotes/emote-{e}.wav").is_file() for e in EMOTE_IDS),
          "12 emotes: wave, spin, sit, clap, keys, pose, stretch, bow, cheer, groom, sleepy, meow -> audio/emotes/emote-<id>.wav")
     _chk(checks, "mappings.themes_lounges", all((ROOT / f"audio/ambience/theme-{t}.ogg").is_file() for t in THEME_IDS) and all((ROOT / v[0]).is_file() for v in LOUNGE_MUSIC.values()),
@@ -5240,7 +5234,7 @@ def build_report_json(expected, wav_m, loop_m, loop_meta, mappings, checks, summ
             "Ogg Vorbis is lossy: decoded length/peaks/seams were measured on the actual files; OGG byte hashes can differ across libvorbis versions, while WAV synthesis is byte-deterministic (verified for two samples).",
             "Piano/xylophone/honey-key notes are intentionally short percussive notes (~280 ms) so every non-crackle contact cue stays within the 300 ms tail budget; sustained musical ring lives in the music/ambience beds.",
             "Music/ambience aesthetic balance (melody, instrumentation, width, brightness) is designed and measured structurally/spectrally but not auditioned; owner may request per-track tweaks.",
-            "Boiler Cat's meow-13 is an optional bonus beyond the required 12 meows; companion defaults to meow-01.",
+            "Boiler Cat's meow-13 is an optional bonus beyond the 11 regular meows; companion defaults to meow-04 (mew), the same polite single mew Tigrou now uses (meow-01 chirp retired 2026-12-31).",
             "Ambience beds sit ~6 LUFS below music and contact cue peaks sit above both by design; recommended bus gains in assets_src/audio/mix_plan.json are starting points that need owner listening.",
         ],
     }
@@ -5297,7 +5291,7 @@ def write_markdown_report(report: dict, mappings: dict, mix_plan: dict, evidence
     rows = [
         ["Music loops", "6", "`audio/music/`", "title.ogg, lounge-warm-laundry.ogg, lounge-rooftop-cafe.ogg, lounge-aquarium.ogg, lounge-piano-den.ogg, chase.ogg", "48 kHz stereo OGG Vorbis q7; seamless exact-period; 28–40 s"],
         ["Ambience theme beds", "8", "`audio/ambience/`", "theme-<theme>.ogg for the 8 theme ids", "48 kHz stereo OGG q6; seamless; 20.0 s each"],
-        ["Meows", "13 (12 required + 1 optional)", "`audio/meows/`", "meow-01.wav … meow-12.wav + optional meow-13.wav (Boiler Cat)", "48 kHz mono 16-bit WAV; formant-synth vocal"],
+        ["Meows", "12 (11 regular + 1 optional Boiler Cat)", "`audio/meows/`", "meow-02.wav … meow-12.wav + optional meow-13.wav (Boiler Cat); meow-01 chirp retired", "48 kHz mono 16-bit WAV; formant-synth vocal"],
         ["Emote cues", "12", "`audio/emotes/`", "emote-wave … emote-meow", "48 kHz mono 16-bit WAV"],
         ["Contact library", "175 across 18 families", "`audio/contact/<family>/`", "exact event names from task-1; 3 round-robin variants for non-numeric events; numeric lists exact", "48 kHz mono 16-bit WAV; ≤300 ms (crackle-class ≤600 ms)"],
         ["Gameplay SFX", "35 (32 WAV + 3 OGG loops)", "`audio/sfx/`", "jump, land, 6 footstep surfaces, safepad, coin, purchase, deny, treat, respawn, door, whoosh; lava-loop.ogg, steam-loop.ogg, purr-loop.ogg", "WAV one-shots + 48 kHz stereo OGG loops"],
@@ -5376,7 +5370,7 @@ def write_markdown_report(report: dict, mappings: dict, mix_plan: dict, evidence
     w("")
     w("Evidence: [loop-seams.png](../redo-state/evidence/audio/loop-seams.png) shows the last 80 ms → first 80 ms across the wrap for all 17 loops; [music-overview.png](../redo-state/evidence/audio/music-overview.png) and [ambience-overview.png](../redo-state/evidence/audio/ambience-overview.png) show the complete waveforms with seam zooms.")
     w("")
-    w("## 5. Meows (12 required + 1 optional Boiler Cat)")
+    w("## 5. Meows (11 regular + 1 optional Boiler Cat; meow-01 chirp retired 2026-12-31)")
     w("")
     w("All meows are original formant/additive vocal synthesis: a glottal harmonic stack shaped by a gliding 3-formant vowel tract (F1/F2/F3 scaled for a small kitten vocal tract), with f0 contour, vibrato, jitter, optional trill/roughness, amplitude contour, breath noise and a short warm room. No recordings, no meme sounds, no distressed vocalisations; all are short, cute and distinct by type.")
     w("")
@@ -5388,7 +5382,8 @@ def write_markdown_report(report: dict, mappings: dict, mix_plan: dict, evidence
     for m in R["meows"]:
         w(f"- **`{m['id']}` · {m['type']}** ({', '.join(m['cats'])}) — {m['recipe']}")
     w("")
-    w("Cat mapping: " + "; ".join(f"`{c['cat_id']}` → `{c['meow_id']}` ({c['meow_type']})" for c in mappings["cats"]) + "; companion → `meow-01` (starter/Tigrou voice; runtime may remap to another owned cat's voice). `meow-13` is an optional 13th bonus for Boiler Cat beyond the 12 required meows.")
+    w("Cat mapping: " + "; ".join(f"`{c['cat_id']}` → `{c['meow_id']}` ({c['meow_type']})" for c in mappings["cats"]) + "; companion → `meow-04` (mew, same default as Tigrou). `meow-01` (chirp) was retired 2026-12-31: Tigrou and Pouf now use the existing `meow-04` mew. `meow-13` is an optional bonus for Boiler Cat.")
+
     w("")
     w("Evidence: [meows-overview.png](../redo-state/evidence/audio/meows-overview.png) (waveform + 60 Hz–8 kHz spectrogram per meow, showing the rising/falling formant and pitch contours).")
     w("")
@@ -5466,7 +5461,7 @@ def write_markdown_report(report: dict, mappings: dict, mix_plan: dict, evidence
     rows.append(["Ambience (8 OGG)", "-2.0 dBFS ceiling", "−24.5 dBFS RMS target", "n/a", f"LUFS-I {min(m['lufs_i'] for m in R['ambience']):.1f}…{max(m['lufs_i'] for m in R['ambience']):.1f}; RMS {min(m['rms_dbfs'] for m in R['ambience']):.1f}…{max(m['rms_dbfs'] for m in R['ambience']):.1f}; peak ≤ {max(m['peak_dbfs'] for m in R['ambience']):.2f} dBFS"])
     rows.append(["SFX loops (3 OGG)", "-3.0 dBFS ceiling", "lava −19.5, steam −24.0, purr −21.0 dBFS RMS", "n/a", f"peak {min(m['peak_dbfs'] for m in R['sfx_loops']):.2f}…{max(m['peak_dbfs'] for m in R['sfx_loops']):.2f} dBFS"])
     rows.append(["Contact (175 WAV)", "-2.0 dBFS ceiling", "density cap: 50 ms RMS ≤ −11.5 dBFS", "onset ≤ 20 ms", f"peak {wav_m_peak(R, 'contact', 'min'):.2f}…{wav_m_peak(R, 'contact', 'max'):.2f} dBFS; 50 ms RMS ≤ {wav_m_win(R, 'contact'):.1f} dBFS"])
-    rows.append(["Meows (13 WAV)", "-1.5 dBFS ceiling", "50 ms RMS = −9.5 dBFS cap", "n/a", f"peak {min(m['peak_dbfs'] for m in R['meows']):.2f}…{max(m['peak_dbfs'] for m in R['meows']):.2f} dBFS; 50 ms RMS {min(m['win50_rms_dbfs'] for m in R['meows']):.1f}…{max(m['win50_rms_dbfs'] for m in R['meows']):.1f}"])
+    rows.append(["Meows (12 WAV)", "-1.5 dBFS ceiling", "50 ms RMS = −9.5 dBFS cap", "n/a", f"peak {min(m['peak_dbfs'] for m in R['meows']):.2f}…{max(m['peak_dbfs'] for m in R['meows']):.2f} dBFS; 50 ms RMS {min(m['win50_rms_dbfs'] for m in R['meows']):.1f}…{max(m['win50_rms_dbfs'] for m in R['meows']):.1f}"])
     rows.append(["Emotes (12 WAV)", "-2.0 dBFS ceiling", "50 ms RMS cap −11.0 dBFS", "n/a", f"peak {min(m['peak_dbfs'] for m in R['emotes']):.2f}…{max(m['peak_dbfs'] for m in R['emotes']):.2f} dBFS"])
     rows.append(["SFX WAV (32)", "-2.0 dBFS ceiling", "50 ms RMS cap −11.0 dBFS", "n/a", f"peak {min(m['peak_dbfs'] for m in R['sfx']):.2f}…{max(m['peak_dbfs'] for m in R['sfx']):.2f} dBFS"])
     rows.append(["UI (7 WAV)", "-6.0 dBFS ceiling", "50 ms RMS target −17.5 dBFS (two-sided, peak-limited)", "n/a", f"peak {min(m['peak_dbfs'] for m in R['ui']):.2f}…{max(m['peak_dbfs'] for m in R['ui']):.2f} dBFS; 50 ms RMS {min(m['win50_rms_dbfs'] for m in R['ui']):.1f}…{max(m['win50_rms_dbfs'] for m in R['ui']):.1f}"])
@@ -5480,7 +5475,8 @@ def write_markdown_report(report: dict, mappings: dict, mix_plan: dict, evidence
     w("")
     w("- **Music slots:** `title` → `audio/music/title.ogg`; `chase` → `audio/music/chase.ogg`; lounges: " + "; ".join(f"`{k}` → `{v[0]}`" for k, v in LOUNGE_MUSIC.items()) + ".")
     w("- **Themes → ambience:** " + "; ".join(f"`{t['theme_id']}` → `{t['ambience']}`" for t in mappings["themes"]) + ".")
-    w("- **Cats → meows:** " + "; ".join(f"`{c['cat_id']}` → `{c['meow_id']}` ({c['meow_type']})" for c in mappings["cats"]) + "; `companion` → `meow-01`.")
+    w("- **Cats → meows:** " + "; ".join(f"`{c['cat_id']}` → `{c['meow_id']}` ({c['meow_type']})" for c in mappings["cats"]) + "; `companion` → `meow-04` (mew).")
+
     w("- **Emotes → files:** " + "; ".join(f"`{e['id']}` → `{e['file']}`" for e in mappings["emotes"]) + ".")
     w("- **Contact families:** each family's `events` map gives event → ordered files (`-01..N` round robin); `triggers` explains when to play each event; `crackle_class_events` marks cues allowed ≤ 600 ms and used for crack/telegraph warnings. See `audio/audio_manifest.json` → `mappings.families`.")
     w("- **SFX groups:** jump (`jump-01..02`), land (`land-01..03`), footstep surfaces (`footstep-soft|wood|paper|jelly|honey|metal-01..03`), checkpoint (`safepad`), economy (`coin-01..02`, `purchase`, `deny`, `treat`), flow (`respawn`, `door`, `whoosh`), chase (`lava-loop.ogg`), boiler/ambience (`steam-loop.ogg`), cozy (`purr-loop.ogg`).")
@@ -5618,7 +5614,8 @@ The WAV one-shots in `audio/` are themselves lossless 48 kHz/16-bit masters. Eve
 - **Contact tails:** non-crackle contact files ≤ 300 ms; crackle-class (`heart-chocolate-crack` snap/creak/warn) ≤ 600 ms; numeric piano/xylophone/honey notes are short percussive notes so they fit the budget. Sustained musical ring is carried by the music/ambience beds.
 - **Loudness consistency:** category peak ceilings plus a density guard (loudest 50 ms RMS cap) so bells/buzzes/whistles/piano notes do not dominate transients; UI is two-sided balanced to −17.5 dBFS 50 ms RMS under a −6 dBFS peak ceiling.
 - **Round-robin:** named events get `-01..-03`; numeric lists are exact (`playable-piano/note-01..12`, `giant-keyboard/note-01..06`, `rainbow-xylophone/bar-01..08`, `pop-it-panel/pop-01..05`, `honeycomb-keys/note-01..06`).
-- **Meow mapping:** tigrou=meow-01 (chirp), mochi=02 (squeak), flocon=03 (purr), button=04 (mew), citron=05 (yowl), ombre=06 (trill), miette=07 (cluck), pistache=08 (gurgle), msemen-kitty=09 (hum), couscous-cat=10 (happy), microwave-kitty=11 (beep), boba-cat=12 (grumble), boiler-cat=13 (gruff, optional bonus); companion=meow-01.
+- **Meow mapping:** tigrou=meow-04 (mew, default; previously meow-01 chirp — retired 2026-12-31), mochi=02 (squeak), flocon=03 (purr), button=04 (mew), citron=05 (yowl), ombre=06 (trill), miette=07 (cluck), pistache=08 (gurgle), msemen-kitty=09 (hum), couscous-cat=10 (happy), microwave-kitty=11 (beep), boba-cat=12 (grumble), boiler-cat=13 (gruff, optional bonus); companion=meow-04 (mew).
+
 - **No human listening:** no agent can audition audio. The reports record `human_audition_performed: false` and label owner listening as pending; see the checklist in the evidence pack. Nothing here claims sonic acceptance.
 
 **Regenerate**
@@ -6138,15 +6135,14 @@ Listen for: each matches its theme's mood; sits well under music (bed, not foreg
 | `theme-midnight-kitchen.ogg` | fridge hum, sparse celesta, clock ticks, plum pad (D minor) | ☐ pass ☐ tweak: |
 | `theme-larrys-boiler.ogg` | furnace drone, steam pulses, piston pump, distant metal (D minor) | ☐ pass ☐ tweak: |
 
-## 3. Meows (12 + optional 13) — `audio/meows/`
+## 3. Meows (11 regular + optional 13; `meow-01` chirp retired) — `audio/meows/`
 Listen for: cute, kitten-like, distinct; **not distressed or creepy**; each matches its cat's personality; round-robin variety; no odd artifacts.
 
 | Meow | Type → cat | Listen for | Verdict / notes |
 |---|---|---|---|
-| `meow-01.wav` | chirp → Tigrou | short curious rising mrr-ip | ☐ pass ☐ tweak: |
 | `meow-02.wav` | squeak → Mochi | tiny high squeak-mew | ☐ pass ☐ tweak: |
 | `meow-03.wav` | purr → Flocon | contented purr + soft mrrp, not buzzy/harsh | ☐ pass ☐ tweak: |
-| `meow-04.wav` | mew → Button | polite soft single mew | ☐ pass ☐ tweak: |
+| `meow-04.wav` | mew → Button, Tigrou, Pouf (default) | polite soft single mew; now the default voice after meow-01 chirp was retired | ☐ pass ☐ tweak: |
 | `meow-05.wav` | yowl → Citron | theatrical long meoooow, cute not distressed | ☐ pass ☐ tweak: |
 | `meow-06.wav` | trill → Ombre | brrrp trill, spooky-cute | ☐ pass ☐ tweak: |
 | `meow-07.wav` | cluck → Miette | dainty m-clk m-clk + little mew | ☐ pass ☐ tweak: |
@@ -6235,7 +6231,7 @@ def write_evidence_readme(report: dict, files: list[str], elapsed_s: float) -> N
         "| `music-overview.png` | Full waveforms of the 6 music loops, wrap-seam zooms, duration/peak/true-peak/RMS/LUFS/seam/correlation/centroid metrics |",
         "| `ambience-overview.png` | Same board for the 8 theme ambience beds |",
         "| `loop-seams.png` | Last 80 ms → first 80 ms across the wrap for all 17 OGG loops, with step and second-difference ratios vs internal 99.9th percentiles |",
-        "| `meows-overview.png` | 13 meow waveforms + 60 Hz–8 kHz log spectrograms + metrics (pitch/formant contours visible) |",
+        "| `meows-overview.png` | 12 meow waveforms + 60 Hz–8 kHz log spectrograms + metrics (pitch/formant contours visible) |",
         "| `emotes-overview.png` | 12 emote cue waveforms + spectrograms + metrics |",
         "| `contact-overview.png` | All 175 contact cues grouped by family: mini waveform, duration, peak, −40 dB tail, onset, crackle-class borders |",
         "| `contact/<family>.png` | One detailed card sheet per prop family (18 files): per-cue waveform + full metrics + triggers |",
@@ -6319,7 +6315,7 @@ def generate_evidence(report: dict, expected: list[dict], wav_m: dict, loop_m: d
             "env_max": emax, "env_min": emin,
             "note": m["description"] + " Recipe: " + m["recipe"],
         })
-    draw_voice_board(meow_entries, EVID / "meows-overview.png", "Meows — 12 required + 1 optional Boiler Cat (original formant synthesis)",
+    draw_voice_board(meow_entries, EVID / "meows-overview.png", "Meows — 11 regular + 1 optional Boiler Cat (original formant synthesis; meow-01 chirp retired)",
                      "Waveform + 60 Hz–8 kHz spectrogram + metrics · 48 kHz mono 16-bit WAV · cute/distinct design; no recordings; no human listening pass yet", "meow")
     emote_entries = []
     for e in report["emotes"]:

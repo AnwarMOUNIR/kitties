@@ -91,8 +91,9 @@ climbing — the tower never loads you out.
 - **Wardrobe & Shop** — 12 sets / 26 zero-power cosmetic pieces, 6 trails and unlockable cats, all
   bought with coins earned by climbing. Try any item on the live 3D cat before buying, toggle
   Try On / Equip / Remove cleanly, and buy pieces individually or at fixed bundle prices.
-- **Original audio** — 256 synthesised cues across music, theme ambiences, meows, emotes, 175
-  contact layers, effects and UI sounds.
+- **Original audio** — 255 synthesised cues across music, theme ambiences, meows, emotes, 175
+  contact layers, effects and UI sounds. The default cat meow (Tigrou / companion Pouf) is now the
+  polite single **mew** (`meow-04`); the earlier default chirp was retired after owner feedback.
 - **Comfort & accessibility** — reduced effects, reduced motion, text sizing, camera
   sensitivity/invert, full mute and per-bus volume sliders, keyboard and controller support, EN/FR.
 

@@ -4,6 +4,20 @@ All notable releases and rebuild milestones of Kitten Tower. Player-facing detai
 release lives in [`RELEASE_NOTES.md`](RELEASE_NOTES.md). Old rebuild evidence/logs are not tracked;
 this is the human-readable history.
 
+## Unreleased — default meow swap (2026-12-31)
+
+- **Default cat voice changed (owner feedback):** the original default `meow-01` "chirp" was retired.
+  Default cat **Tigrou** and companion **Pouf** now use the existing polite single **`mew`**
+  (`meow-04`), which already matches Tigrou's displayed meow type ("mew"); Button's voice is unchanged
+  (it also uses `meow-04`). `audio/meows/meow-01.wav` (+ `.import`) removed; the meow bank is now 12
+  files (`meow-02` … `meow-13`, with `meow-13` the optional Boiler Cat bonus). Runtime default/fallback
+  in `content/catalog.gd::cat_meow_index` is now 4; a new `systems_smoke` block verifies every cat maps
+  to an existing meow, Tigrou/Pouf use the replacement, and `meow-01` is gone.
+- **Audio metadata regenerated from the actual files** via `python tools/build_audio.py --verify-only`:
+  `audio/audio_manifest.json`, `assets_src/audio/{audio_spec,mix_plan}.json`, `assets_src/audio/README.md`,
+  `docs/AUDIO_REPORT.md` and the evidence boards now describe the 255-cue bank (12 meows; 11 regular +
+  optional Boiler Cat). Mechanical audio verification: **28/28 PASS** (owner listening still pending).
+
 ## Unreleased — onboarding & repo maintenance (2026-12-30)
 
 - **Fresh collaborator invitation for koda41518** — the 2026-12-23 write/push invite expired before

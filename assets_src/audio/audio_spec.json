@@ -1,7 +1,7 @@
 {
   "schema": "kitten-tower.audio-spec.v1",
   "project": "Kitten Tower (total redo)",
-  "generated_at": "2026-12-16T16:03:03+00:00",
+  "generated_at": "2026-12-31T22:58:09+00:00",
   "generator": "tools/build_audio.py",
   "originality": "All sounds synthesized from scratch by tools/build_audio.py using NumPy oscillators, additive/modal synthesis, formant synthesis and shaped noise. No recorded, reference, legacy, library or meme audio is read or sampled.",
   "sample_rate": 48000,
@@ -274,9 +274,9 @@
     {
       "cat_id": "tigrou",
       "name": "Tigrou",
-      "meow_id": "meow-01",
-      "meow_type": "chirp",
-      "file": "audio/meows/meow-01.wav",
+      "meow_id": "meow-04",
+      "meow_type": "mew",
+      "file": "audio/meows/meow-04.wav",
       "role": "original / hero"
     },
     {
@@ -375,16 +375,15 @@
       "file": "audio/meows/meow-13.wav",
       "role": "antagonist (optional meow-13 bonus)",
       "optional": true,
-      "note": "Optional 13th meow beyond the 12 required; Boiler Cat antagonist voice."
+      "note": "Optional bonus voice beyond the 11 regular meows; Boiler Cat antagonist voice."
     }
   ],
   "companion": {
-    "meow_id": "meow-01",
-    "file": "audio/meows/meow-01.wav",
-    "note": "Companion uses the starter/Tigrou meow (01) unless the runtime selects another owned cat's voice."
+    "meow_id": "meow-04",
+    "file": "audio/meows/meow-04.wav",
+    "note": "Companion uses the default mew (meow-04) shared with Tigrou (and Button); former meow-01 chirp retired 2026-12-31."
   },
   "meow_types": {
-    "meow-01": "chirp - short curious rising mrr-ip",
     "meow-02": "squeak - tiny high kitten squeak-mew",
     "meow-03": "purr - contented purr with a soft mrrp",
     "meow-04": "mew - polite soft single mew",
@@ -399,10 +398,9 @@
     "meow-13": "gruff - optional deeper Boiler Cat mrrrow (bonus, not part of the 12)"
   },
   "meow_recipes": {
-    "meow-01": "chirp (Tigrou): f0 540→850→800→640→540 Hz, vowels m→i→e→i→e, formant scale 1.16, vibrato 6.2 Hz/16¢, breath 0.14, 0.36 s + small room.",
     "meow-02": "squeak (Mochi): f0 760→1080→990→860→740 Hz, m→i→e→i, formant scale 1.28, vibrato 8 Hz/18¢, breath 0.18, 0.34 s — highest kitten voice.",
     "meow-03": "purr (Flocon): 26.5 Hz pulse-modulated body/rattle/breath purr with 0.62 Hz breath sway + 0.46 s contented mrrp overlay (f0 350→505→470→395→345 Hz, m→r→u→o), 1.55 s + room.",
-    "meow-04": "mew (Button): f0 480→655→625→560→465 Hz, m→i→e→u, formant scale 1.16, vibrato 5.4 Hz/13¢, breath 0.12, 0.55 s — polite single mew.",
+    "meow-04": "mew (Button; also the default voice for Tigrou and companion Pouf since meow-01 chirp was retired 2026-12-31): f0 480→655→625→560→465 Hz, m→i→e→u, formant scale 1.16, vibrato 5.4 Hz/13¢, breath 0.12, 0.55 s — polite single mew.",
     "meow-05": "yowl (Citron): f0 420→690→830→770→640→520 Hz, m→a→a→o→o→u, formant scale 1.16, vibrato 5.2 Hz/24¢, breath 0.15, 1.15 s — theatrical 'meoooow', not distressed.",
     "meow-06": "trill (Ombre): f0 560→770→720→600 Hz with 21 Hz trill (±13%) and amplitude trill, m→r→i→e→i, formant scale 1.20, 0.66 s — spooky-cute brrrp.",
     "meow-07": "cluck (Miette): two nasal m-cluck syllables (55 ms vocal + 36 ms 600–2600 Hz resonant click) at 0 and 0.13 s, then a 0.24 s dainty mew (690→860→800→720→680 Hz, m→i→e→i), 0.57 s.",
@@ -1420,13 +1418,13 @@
   "counts": {
     "music": 6,
     "ambience": 8,
-    "meows": 13,
+    "meows": 12,
     "emotes": 12,
     "contact": 175,
     "sfx": 35,
     "ui": 7,
-    "total_files": 256,
-    "wav_files": 239,
+    "total_files": 255,
+    "wav_files": 238,
     "ogg_files": 17
   },
   "manifest": "audio/audio_manifest.json",

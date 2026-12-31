@@ -1,7 +1,7 @@
 {
   "schema": "kitten-tower.audio-manifest.v1",
   "project": "Kitten Tower (total redo)",
-  "generated_at": "2026-12-16T16:03:03+00:00",
+  "generated_at": "2026-12-31T22:58:09+00:00",
   "generator": "build_audio.py",
   "sample_rate": 48000,
   "originality": "100% original NumPy synthesis (additive/modal/FM/formant/noise); no reference, legacy, library, recorded or copyrighted audio is read or sampled.",
@@ -10,16 +10,16 @@
   "counts": {
     "music": 6,
     "ambience": 8,
-    "meows": 13,
+    "meows": 12,
     "emotes": 12,
     "contact": 175,
     "sfx": 35,
     "ui": 7,
-    "total_files": 256,
-    "wav_files": 239,
+    "total_files": 255,
+    "wav_files": 238,
     "ogg_files": 17,
-    "total_size_bytes": 16365551,
-    "total_size_mb": 15.61
+    "total_size_bytes": 16303165,
+    "total_size_mb": 15.55
   },
   "buses": [
     "Master",
@@ -340,31 +340,6 @@
       "notes": "D minor, 20.0 s. Furnace drone 36.7/55/73.4/110 Hz + circular low/mid noise; Dm–Bb–Gm–A pads; piston pump every 2.5 s (low kick + tick + small steam puff); four larger steam releases; distant inharmonic metal pings; sparse felt low motif and glock pings."
     },
     {
-      "path": "audio/meows/meow-01.wav",
-      "category": "meows",
-      "id": "meow-01",
-      "family": null,
-      "event": null,
-      "variant": null,
-      "format": "wav",
-      "codec": "pcm_s16le",
-      "sample_rate": 48000,
-      "channels": 1,
-      "duration_s": 0.6494,
-      "peak_dbfs": -1.5,
-      "true_peak_dbfs": -1.5,
-      "rms_dbfs": -17.21,
-      "lufs_i": -15.6,
-      "win50_rms_dbfs": -9.58,
-      "onset_10pct_ms": null,
-      "tail_t40_ms": null,
-      "loop": false,
-      "seam_pass": null,
-      "bus": "Voice",
-      "mapped_to": "meow-01",
-      "notes": "chirp - short curious rising mrr-ip. Recipe: chirp (Tigrou): f0 540→850→800→640→540 Hz, vowels m→i→e→i→e, formant scale 1.16, vibrato 6.2 Hz/16¢, breath 0.14, 0.36 s + small room."
-    },
-    {
       "path": "audio/meows/meow-02.wav",
       "category": "meows",
       "id": "meow-02",
@@ -437,7 +412,7 @@
       "seam_pass": null,
       "bus": "Voice",
       "mapped_to": "meow-04",
-      "notes": "mew - polite soft single mew. Recipe: mew (Button): f0 480→655→625→560→465 Hz, m→i→e→u, formant scale 1.16, vibrato 5.4 Hz/13¢, breath 0.12, 0.55 s — polite single mew."
+      "notes": "mew - polite soft single mew. Recipe: mew (Button; also the default voice for Tigrou and companion Pouf since meow-01 chirp was retired 2026-12-31): f0 480→655→625→560→465 Hz, m→i→e→u, formant scale 1.16, vibrato 5.4 Hz/13¢, breath 0.12, 0.55 s — polite single mew."
     },
     {
       "path": "audio/meows/meow-05.wav",
@@ -6561,9 +6536,9 @@
       {
         "cat_id": "tigrou",
         "name": "Tigrou",
-        "meow_id": "meow-01",
-        "meow_type": "chirp",
-        "file": "audio/meows/meow-01.wav",
+        "meow_id": "meow-04",
+        "meow_type": "mew",
+        "file": "audio/meows/meow-04.wav",
         "role": "original / hero"
       },
       {
@@ -6662,13 +6637,13 @@
         "file": "audio/meows/meow-13.wav",
         "role": "antagonist (optional meow-13 bonus)",
         "optional": true,
-        "note": "Optional 13th meow beyond the 12 required; Boiler Cat antagonist voice."
+        "note": "Optional bonus voice beyond the 11 regular meows; Boiler Cat antagonist voice."
       }
     ],
     "companion": {
-      "meow_id": "meow-01",
-      "file": "audio/meows/meow-01.wav",
-      "note": "Companion uses the starter/Tigrou meow (01) unless the runtime selects another owned cat's voice."
+      "meow_id": "meow-04",
+      "file": "audio/meows/meow-04.wav",
+      "note": "Companion uses the default mew (meow-04) shared with Tigrou (and Button); former meow-01 chirp retired 2026-12-31."
     },
     "emotes": [
       {

@@ -31,6 +31,7 @@ func _run() -> void:
 	_test_settings()
 	_test_localization()
 	_test_input_device()
+	_test_meow_voices()
 	await _test_save_recovery()
 	_test_steam_and_coop_notes()
 	var out_dir := ProjectSettings.globalize_path("res://redo-state/evidence/systems")
@@ -269,6 +270,25 @@ func _test_save_recovery() -> void:
 	chk("corrupt archive kept", DirAccess.dir_exists_absolute("user://") and Save.recovery_note != "")
 	Save.reset_profile()
 	Save.save_now()
+
+func _test_meow_voices() -> void:
+	# Owner feedback 2026-12-31: the default meow (old meow-01 chirp) was retired and
+	# Tigrou + companion Pouf now use the existing polite "mew" (meow-04) instead.
+	var missing: Array = []
+	for cat in Catalog.CATS:
+		var mid := "meow-%02d.wav" % Catalog.cat_meow_index(str(cat.get("id", "")))
+		if not FileAccess.file_exists("res://audio/meows/" + mid):
+			missing.append("%s->%s" % [cat.get("id", "?"), mid])
+	chk("meow voices: every cat maps to an existing audio/meows file", missing.is_empty(), ", ".join(missing))
+	chk("default cat Tigrou uses existing mew (meow-04) replacement", Catalog.cat_meow_index("tigrou") == 4, "index=" + str(Catalog.cat_meow_index("tigrou")))
+	chk("companion Pouf uses existing mew (meow-04) replacement", Catalog.cat_meow_index("companion") == 4, "index=" + str(Catalog.cat_meow_index("companion")))
+	chk("retired meow-01 chirp is gone from audio/meows", not FileAccess.file_exists("res://audio/meows/meow-01.wav"))
+	var f := FileAccess.open("res://audio/meows/meow-04.wav", FileAccess.READ)
+	var mew_len := f.get_length() if f != null else 0
+	if f != null:
+		f.close()
+	chk("replacement mew file (meow-04) is present and non-empty", mew_len > 10000, "bytes=" + str(mew_len))
+	chk("unknown-cat fallback resolves to existing mew (meow-04)", Catalog.cat_meow_index("__unknown__") == 4 and FileAccess.file_exists("res://audio/meows/meow-04.wav"))
 
 func _test_steam_and_coop_notes() -> void:
 	var steam_ok := FileAccess.file_exists("res://game/steam/steam_bridge.gd")

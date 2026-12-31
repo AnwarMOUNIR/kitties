@@ -87,8 +87,9 @@ func all_playable_cats() -> Array:
 func cat_meow_index(id: String) -> int:
 	var c := cat(id)
 	if c.is_empty():
-		return 1
-	return int(c.get("meow_index", 1))
+		# Default voice = existing polite "mew" (meow-04); meow-01 chirp was retired 2026-12-31.
+		return 4
+	return int(c.get("meow_index", 4))
 
 func meet_cat_for_unlock() -> String:
 	return "mochi"
@@ -122,7 +123,7 @@ func is_finale_section(idx: int) -> bool:
 func _build_cats() -> void:
 	CATS = [
 		{
-			"id": "tigrou", "name": "Tigrou", "kind": "original", "meow": "mew", "meow_index": 1,
+			"id": "tigrou", "name": "Tigrou", "kind": "original", "meow": "mew", "meow_index": 4,
 			"subtitle": "The Crayon Curious", "subtitle_fr": "Le curieux des crayons",
 			"personality": "Gentle, inquisitive, always first to touch the wax.",
 			"personality_fr": "Doux, curieux, toujours le premier à toucher la cire.",
@@ -364,7 +365,7 @@ func _build_cats() -> void:
 			},
 		},
 		{
-			"id": "companion", "name": "Pouf", "kind": "companion", "meow": "chirp", "meow_index": 1,
+			"id": "companion", "name": "Pouf", "kind": "companion", "meow": "mew", "meow_index": 4,
 			"subtitle": "Your Tiny Shadow", "subtitle_fr": "Votre petite ombre",
 			"personality": "A pocket-sized cream-and-peach pal who follows you around the tower and lounges. Can wear any owned cat's look.",
 			"personality_fr": "Un minuscule compagnon crème et pêche qui vous suit dans la tour et les salons. Peut prendre l'apparence de n'importe quel chat possédé.",

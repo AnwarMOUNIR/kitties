@@ -112,7 +112,7 @@
       "pause": "pause.wav"
     },
     "contact": "See audio/audio_manifest.json mappings.families[].events for exact family/event -> files and triggers.",
-    "meows": "See mappings.cats: tigrou=meow-01, mochi=meow-02, flocon=meow-03, button=meow-04, citron=meow-05, ombre=meow-06, miette=meow-07, pistache=meow-08, msemen-kitty=meow-09, couscous-cat=meow-10, microwave-kitty=meow-11, boba-cat=meow-12, boiler-cat=meow-13 (optional), companion=meow-01.",
+    "meows": "See mappings.cats: tigrou=meow-04 (mew, default; replaces retired meow-01 chirp), mochi=meow-02, flocon=meow-03, button=meow-04, citron=meow-05, ombre=meow-06, miette=meow-07, pistache=meow-08, msemen-kitty=meow-09, couscous-cat=meow-10, microwave-kitty=meow-11, boba-cat=meow-12, boiler-cat=meow-13 (optional); companion=meow-04 (mew).",
     "emotes": "One file per emote id: audio/emotes/emote-<id>.wav; play with the emote animation; cancel on move/jump as per emote rules.",
     "music": "title.ogg at Home; lounge-<lounge>.ogg in the 4 lounges; chase.ogg during Larry Chase.",
     "ambience": "theme-<theme>.ogg while climbing the corresponding theme."
